@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Application Layer/">
+    <Project Path="Adita.Varesma.Application/Adita.Varesma.Application.csproj" />
+  </Folder>
+  <Folder Name="/Common/" />
+  <Folder Name="/Domain Layer/">
+    <Project Path="Adita.Varesma.Domain/Adita.Varesma.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure Layer/">
+    <Project Path="Adita.Varesma.Infrastructure/Adita.Varesma.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Presentation Layer/">
+    <Project Path="Adita.Varesma/Adita.Varesma.csproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+</Solution>

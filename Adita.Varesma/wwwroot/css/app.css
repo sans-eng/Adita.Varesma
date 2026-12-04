@@ -1,0 +1,6 @@
+/* Single CSS entry point. Order matters: later files override earlier ones. */
+@import url("theme.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("sidebar.css");
+@import url("components.css");

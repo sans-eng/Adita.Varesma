@@ -1,0 +1,42 @@
+/* Fluent-ish overrides for Bootstrap controls */
+.btn {
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--fl-accent);
+    --bs-btn-border-color: var(--fl-accent);
+    --bs-btn-hover-bg: var(--fl-accent-hover);
+    --bs-btn-hover-border-color: var(--fl-accent-hover);
+    --bs-btn-active-bg: #0c3b5e;
+    --bs-btn-active-border-color: #0c3b5e;
+}
+
+.form-control,
+.form-select {
+    border-radius: 4px;
+    border-color: rgba(0, 0, 0, 0.12);
+    border-bottom-color: rgba(0, 0, 0, 0.45);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-bottom-color: var(--fl-accent);
+        box-shadow: none;
+    }
+
+.card {
+    border-radius: var(--fl-radius);
+    border-color: var(--fl-stroke);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
