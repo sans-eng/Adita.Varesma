@@ -1,4 +1,4 @@
-﻿namespace Adita.Varesma.Domain.Entities
+﻿namespace Adita.Varesma.Domain.Households
 {
     public enum FamilyRole
     {

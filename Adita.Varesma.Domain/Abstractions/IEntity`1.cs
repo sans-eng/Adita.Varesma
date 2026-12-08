@@ -1,13 +1,13 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Adita.Varesma.Domain.Abstractions.Entities
+namespace Adita.Varesma.Domain.Abstractions
 {
     public interface IEntity<TKey> : IEntity
-        where TKey : IEquatable<TKey>
+       where TKey : notnull
     {
         #region Properties
         [Key]
-        TKey Id { get; set; }
+        TKey Id { get; }
         #endregion Properties
     }
 }
