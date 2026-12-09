@@ -1,0 +1,81 @@
+﻿using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Resources;
+
+namespace Adita.Varesma.Domain.Operations.Complaints
+{
+    public class Complaint : Entity<Guid>
+    {
+        #region Constructors
+        private Complaint() { }
+
+        public Complaint(
+            Guid residentId,
+            ComplaintCategory category,
+            string title,
+            string description,
+            string? locationNote = null,
+            string? photoPath = null) : base(Guid.CreateVersion7())
+        {
+            if (string.IsNullOrWhiteSpace(title))
+                throw new DomainException(DomainMessages.ComplaintEmptyTitle, DomainExceptionCodes.ComplaintEmptyTitle);
+
+            if (string.IsNullOrWhiteSpace(description))
+                throw new DomainException(DomainMessages.ComplaintEmptyDescription, DomainExceptionCodes.ComplaintEmptyDescription);
+
+            ResidentId = residentId;
+            Category = category;
+            Title = title.Trim();
+            Description = description.Trim();
+            LocationNote = string.IsNullOrWhiteSpace(locationNote) ? null : locationNote.Trim();
+            PhotoPath = string.IsNullOrWhiteSpace(photoPath) ? null : photoPath.Trim();
+            Status = ComplaintStatus.Submitted;
+            CreatedAtUtc = DateTime.UtcNow;
+        }
+        #endregion Constructors
+
+        #region Public properties
+        public Guid ResidentId { get; private set; }
+        public ComplaintCategory Category { get; private set; }
+        public string Title { get; private set; } = null!;
+        public string Description { get; private set; } = null!;
+        public string? LocationNote { get; private set; }
+        public string? PhotoPath { get; private set; }
+        public ComplaintStatus Status { get; private set; }
+        public string? AdminResponse { get; private set; }
+        public DateTime CreatedAtUtc { get; private set; }
+        public DateTime? ResolvedAtUtc { get; private set; }
+        #endregion Public properties
+
+        #region Public methods
+        public void MarkInProgress(string? response = null)
+        {
+            if (Status is ComplaintStatus.Resolved or ComplaintStatus.Rejected)
+                throw new DomainException(DomainMessages.ComplaintAlreadyClosed, DomainExceptionCodes.ComplaintAlreadyClosed);
+
+            Status = ComplaintStatus.InProgress;
+            if (!string.IsNullOrWhiteSpace(response))
+                AdminResponse = response.Trim();
+        }
+
+        public void Resolve(string resolutionNote)
+        {
+            if (string.IsNullOrWhiteSpace(resolutionNote))
+                throw new DomainException(DomainMessages.ComplaintEmptyResolution, DomainExceptionCodes.ComplaintEmptyResolution);
+
+            Status = ComplaintStatus.Resolved;
+            AdminResponse = resolutionNote.Trim();
+            ResolvedAtUtc = DateTime.UtcNow;
+        }
+
+        public void Reject(string reason)
+        {
+            if (string.IsNullOrWhiteSpace(reason))
+                throw new DomainException(DomainMessages.ComplaintEmptyRejection, DomainExceptionCodes.ComplaintEmptyRejection);
+
+            Status = ComplaintStatus.Rejected;
+            AdminResponse = reason.Trim();
+            ResolvedAtUtc = DateTime.UtcNow;
+        }
+        #endregion Public methods
+    }
+}

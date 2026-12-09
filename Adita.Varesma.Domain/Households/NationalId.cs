@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Households
 {
@@ -9,7 +10,7 @@ namespace Adita.Varesma.Domain.Households
         public NationalId(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || value.Length != 16 || !value.All(char.IsDigit))
-                throw new DomainException("NIK harus terdiri dari 16 digit angka.", "RESIDENT.INVALID_NIK");
+                throw new DomainException(DomainMessages.ResidentInvalidNik, DomainExceptionCodes.ResidentInvalidNik);
 
             Value = value;
         }

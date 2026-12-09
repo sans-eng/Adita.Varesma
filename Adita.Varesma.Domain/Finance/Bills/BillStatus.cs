@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Adita.Varesma.Domain.Finances.Bills
+namespace Adita.Varesma.Domain.Finance.Bills
 {
     public enum BillStatus
     {

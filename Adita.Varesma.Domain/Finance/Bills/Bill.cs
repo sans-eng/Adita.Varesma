@@ -1,7 +1,8 @@
 ﻿using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Resources;
 
-namespace Adita.Varesma.Domain.Finances.Bills
+namespace Adita.Varesma.Domain.Finance.Bills
 {
     public class Bill : Entity<Guid>
     {
@@ -19,19 +20,19 @@ namespace Adita.Varesma.Domain.Finances.Bills
             Guid? recurringBillId = null)
         {
             if (householdId == Guid.Empty)
-                throw new DomainException("Rumah tangga wajib dipilih.", "BILL.INVALID_HOUSEHOLD");
+                throw new DomainException(DomainMessages.BillInvalidHousehold, DomainExceptionCodes.BillInvalidHousehold);
 
             if (string.IsNullOrWhiteSpace(billNumber))
-                throw new DomainException("Nomor tagihan wajib diisi.", "BILL.EMPTY_NUMBER");
+                throw new DomainException(DomainMessages.BillEmptyNumber, DomainExceptionCodes.BillEmptyNumber);
 
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException("Judul tagihan wajib diisi.", "BILL.EMPTY_TITLE");
+                throw new DomainException(DomainMessages.BillEmptyTitle, DomainExceptionCodes.BillEmptyTitle);
 
             if (periodMonth is < 1 or > 12)
-                throw new DomainException("Bulan periode tagihan tidak valid.", "BILL.INVALID_PERIOD_MONTH");
+                throw new DomainException(DomainMessages.BillInvalidPeriodMonth, DomainExceptionCodes.BillInvalidPeriodMonth);
 
             if (amount <= 0)
-                throw new DomainException("Nominal tagihan harus lebih dari 0.", "BILL.INVALID_AMOUNT");
+                throw new DomainException(DomainMessages.BillInvalidAmount, DomainExceptionCodes.BillInvalidAmount);
 
             HouseholdId = householdId;
             RecurringBillId = recurringBillId;
@@ -65,13 +66,13 @@ namespace Adita.Varesma.Domain.Finances.Bills
         public void ApplyPayment(decimal paymentAmount)
         {
             if (Status is BillStatus.Paid or BillStatus.Cancelled)
-                throw new DomainException("Tagihan sudah lunas atau dibatalkan.", "BILL.ALREADY_CLOSED");
+                throw new DomainException(DomainMessages.BillAlreadyClosed, DomainExceptionCodes.BillAlreadyClosed);
 
             if (paymentAmount <= 0)
-                throw new DomainException("Nominal pembayaran harus lebih dari 0.", "BILL.INVALID_PAYMENT_AMOUNT");
+                throw new DomainException(DomainMessages.BillInvalidPaymentAmount, DomainExceptionCodes.BillInvalidPaymentAmount);
 
             if (PaidAmount + paymentAmount > Amount)
-                throw new DomainException("Total pembayaran melebihi sisa tagihan.", "BILL.OVERPAYMENT");
+                throw new DomainException(DomainMessages.BillOverpayment, DomainExceptionCodes.BillOverpayment);
 
             PaidAmount += paymentAmount;
             Status = PaidAmount == Amount ? BillStatus.Paid : BillStatus.PartiallyPaid;
@@ -80,10 +81,10 @@ namespace Adita.Varesma.Domain.Finances.Bills
         public void Cancel()
         {
             if (Status == BillStatus.Cancelled)
-                throw new DomainException("Tagihan sudah dibatalkan sebelumnya.", "BILL.ALREADY_CANCELLED");
+                throw new DomainException(DomainMessages.BillAlreadyCancelled, DomainExceptionCodes.BillAlreadyCancelled);
 
             if (PaidAmount > 0)
-                throw new DomainException("Tagihan yang sudah memiliki pembayaran tidak bisa dibatalkan.", "BILL.HAS_PAYMENTS");
+                throw new DomainException(DomainMessages.BillHasPayments, DomainExceptionCodes.BillHasPayments);
 
             Status = BillStatus.Cancelled;
         }

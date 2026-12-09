@@ -1,0 +1,162 @@
+﻿using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Resources;
+
+namespace Adita.Varesma.Domain.Inventory.Loans
+{
+    public class AssetLoan : AggregateRoot<Guid>
+    {
+        #region Constants
+
+        public const int MaxLoanNumberLength = 50;
+        public const int MaxPurposeLength = 250;
+        public const int MaxRejectionReasonLength = 250;
+
+        #endregion Constants
+
+        #region Private Fields
+
+        private readonly List<AssetLoanItem> _items = [];
+
+        #endregion Private Fields
+
+        #region Constructors
+
+        public AssetLoan(
+            string loanNumber,
+            Guid borrowerResidentId,
+            string purpose,
+            DateOnly borrowDate,
+            DateOnly expectedReturnDate) : base(Guid.CreateVersion7())
+        {
+            if (string.IsNullOrWhiteSpace(loanNumber) || loanNumber.Trim().Length > MaxLoanNumberLength)
+                throw new DomainException(string.Format(DomainMessages.LoanInvalidNumber, MaxLoanNumberLength), DomainExceptionCodes.LoanInvalidNumber);
+
+            if (borrowerResidentId == Guid.Empty)
+                throw new DomainException(DomainMessages.LoanInvalidBorrower, DomainExceptionCodes.LoanInvalidBorrower);
+
+            if (string.IsNullOrWhiteSpace(purpose) || purpose.Trim().Length > MaxPurposeLength)
+                throw new DomainException(string.Format(DomainMessages.LoanInvalidPurpose, MaxPurposeLength), DomainExceptionCodes.LoanInvalidPurpose);
+
+            if (expectedReturnDate < borrowDate)
+                throw new DomainException(DomainMessages.LoanInvalidDateRange, DomainExceptionCodes.LoanInvalidDateRange);
+
+            LoanNumber = loanNumber.Trim();
+            BorrowerResidentId = borrowerResidentId;
+            Purpose = purpose.Trim();
+            BorrowDate = borrowDate;
+            ExpectedReturnDate = expectedReturnDate;
+            Status = LoanStatus.Requested;
+        }
+
+        private AssetLoan() { }
+
+        #endregion Constructors
+
+        #region Public Properties
+
+        public string LoanNumber { get; private set; } = null!;
+        public Guid BorrowerResidentId { get; private set; }
+        public string Purpose { get; private set; } = null!;
+        public DateOnly BorrowDate { get; private set; }
+        public DateOnly ExpectedReturnDate { get; private set; }
+        public DateTime? ActualReturnedAtUtc { get; private set; }
+        public LoanStatus Status { get; private set; }
+        public string? RejectionReason { get; private set; }
+        public Guid? ApprovedByUserId { get; private set; }
+        public IReadOnlyCollection<AssetLoanItem> Items => _items.AsReadOnly();
+
+        #endregion Public Properties
+
+        #region Public Methods
+
+        public void AddItem(Guid assetId, int quantity)
+        {
+            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanItemEditLocked);
+
+            if (_items.Any(i => i.AssetId == assetId))
+                throw new DomainException(DomainMessages.LoanDuplicateItem, DomainExceptionCodes.LoanDuplicateItem);
+
+            _items.Add(new AssetLoanItem(Id, assetId, quantity));
+        }
+
+        public void RemoveItem(Guid assetId)
+        {
+            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanItemRemoveLocked);
+
+            var item = _items.FirstOrDefault(i => i.AssetId == assetId)
+                ?? throw new DomainException(DomainMessages.LoanItemNotFoundInList, DomainExceptionCodes.LoanItemNotFound);
+
+            _items.Remove(item);
+        }
+
+        public void Approve(Guid approverUserId)
+        {
+            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanInvalidStatusForApproval);
+
+            if (approverUserId == Guid.Empty)
+                throw new DomainException(DomainMessages.LoanInvalidApprover, DomainExceptionCodes.LoanInvalidApprover);
+
+            if (_items.Count == 0)
+                throw new DomainException(DomainMessages.LoanEmptyItems, DomainExceptionCodes.LoanEmptyItems);
+
+            Status = LoanStatus.Approved;
+            ApprovedByUserId = approverUserId;
+        }
+
+        public void MarkAsBorrowed()
+        {
+            EnsureStatus(LoanStatus.Approved, DomainMessages.LoanNotApproved);
+            Status = LoanStatus.Borrowed;
+        }
+
+        public void ReturnItem(Guid assetId, int goodQuantity, int damagedQuantity, string? conditionNote = null)
+        {
+            EnsureStatus(LoanStatus.Borrowed, DomainMessages.LoanNotBorrowed);
+
+            var item = _items.FirstOrDefault(i => i.AssetId == assetId)
+                ?? throw new DomainException(DomainMessages.LoanItemNotFound, DomainExceptionCodes.LoanItemNotFound);
+
+            item.RecordReturn(goodQuantity, damagedQuantity, conditionNote);
+        }
+
+        public void CompleteReturn()
+        {
+            EnsureStatus(LoanStatus.Borrowed, DomainMessages.LoanInvalidStatusForCompletion);
+
+            if (_items.Any(i => (i.ReturnedGoodQuantity + i.ReturnedDamagedQuantity) != i.RequestedQuantity))
+                throw new DomainException(DomainMessages.LoanIncompleteReturn, DomainExceptionCodes.LoanIncompleteReturn);
+
+            Status = LoanStatus.Returned;
+            ActualReturnedAtUtc = DateTime.UtcNow;
+        }
+
+        public void Reject(string reason)
+        {
+            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanInvalidStatusForRejection);
+
+            if (string.IsNullOrWhiteSpace(reason) || reason.Trim().Length > MaxRejectionReasonLength)
+                throw new DomainException(string.Format(DomainMessages.LoanInvalidRejection, MaxRejectionReasonLength), DomainExceptionCodes.LoanInvalidRejection);
+
+            Status = LoanStatus.Rejected;
+            RejectionReason = reason.Trim();
+        }
+
+        public void Cancel()
+        {
+            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanCannotCancel);
+            Status = LoanStatus.Cancelled;
+        }
+
+        #endregion Public Methods
+
+        #region Private Methods
+
+        private void EnsureStatus(LoanStatus expected, string errorMessage)
+        {
+            if (Status != expected)
+                throw new DomainException(errorMessage, DomainExceptionCodes.LoanInvalidStatus);
+        }
+
+        #endregion Private Methods
+    }
+}

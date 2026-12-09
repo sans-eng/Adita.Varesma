@@ -1,4 +1,4 @@
-﻿namespace Adita.Varesma.Domain.Finances.CashAccounts
+﻿namespace Adita.Varesma.Domain.Finance.CashAccounts
 {
     public enum TransactionType
     {

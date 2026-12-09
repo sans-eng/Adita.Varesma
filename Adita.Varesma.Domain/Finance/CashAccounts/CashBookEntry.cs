@@ -1,6 +1,7 @@
-﻿using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Resources;
 
-namespace Adita.Varesma.Domain.Finances.CashAccounts
+namespace Adita.Varesma.Domain.Finance.CashAccounts
 {
     public class CashBookEntry : Entity<Guid>
     {
@@ -16,13 +17,13 @@ namespace Adita.Varesma.Domain.Finances.CashAccounts
             string? referenceCode = null)
         {
             if (cashAccountId == Guid.Empty)
-                throw new DomainException("Akun kas wajib dipilih.", "CASHBOOK.INVALID_ACCOUNT");
+                throw new DomainException(DomainMessages.CashBookInvalidAccount, DomainExceptionCodes.CashBookInvalidAccount);
 
             if (amount <= 0)
-                throw new DomainException("Nominal mutasi harus lebih dari 0.", "CASHBOOK.INVALID_AMOUNT");
+                throw new DomainException(DomainMessages.CashBookInvalidAmount, DomainExceptionCodes.CashBookInvalidAmount);
 
             if (string.IsNullOrWhiteSpace(description))
-                throw new DomainException("Keterangan mutasi wajib diisi.", "CASHBOOK.EMPTY_DESCRIPTION");
+                throw new DomainException(DomainMessages.CashBookEmptyDescription, DomainExceptionCodes.CashBookEmptyDescription);
 
             CashAccountId = cashAccountId;
             Type = type;

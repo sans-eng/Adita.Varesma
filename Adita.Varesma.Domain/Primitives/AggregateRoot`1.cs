@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Domain.Abstractions;
+using System.Security.Cryptography;
 
 namespace Adita.Varesma.Domain.Primitives
 {
@@ -7,6 +8,11 @@ namespace Adita.Varesma.Domain.Primitives
         #region Private Fields
         private readonly List<IDomainEvent> _domainEvents = [];
         #endregion Private Fields
+
+        #region Constructors
+        protected AggregateRoot() { }
+        protected AggregateRoot(TKey id) : base(id) { }
+        #endregion
 
         #region Public Properties
         public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents;
@@ -17,6 +23,7 @@ namespace Adita.Varesma.Domain.Primitives
         #endregion Public Methods
 
         #region Protected Methods
+        protected void AddDomainEvent(IDomainEvent domainEvent) => _domainEvents.Add(domainEvent);
         protected void Raise(IDomainEvent e) => _domainEvents.Add(e);
         #endregion Protected Methods
     }

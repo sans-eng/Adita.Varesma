@@ -1,9 +1,10 @@
 ﻿using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Resources;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Adita.Varesma.Domain.Finances.CashAccounts
+namespace Adita.Varesma.Domain.Finance.CashAccounts
 {
     public class CashAccount : Entity<Guid>
     {
@@ -14,7 +15,7 @@ namespace Adita.Varesma.Domain.Finances.CashAccounts
         public CashAccount(string name, decimal initialBalance = 0, string? accountNumber = null)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException("Nama akun kas wajib diisi.");
+                throw new DomainException(DomainMessages.CashEmptyName);
 
             Name = name;
             CurrentBalance = initialBalance;
@@ -34,7 +35,7 @@ namespace Adita.Varesma.Domain.Finances.CashAccounts
         public void UpdateInfo(string name, string? accountNumber)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException("Nama akun kas wajib diisi.", "CASH.EMPTY_NAME");
+                throw new DomainException(DomainMessages.CashEmptyName, DomainExceptionCodes.CashEmptyName);
 
             Name = name.Trim();
             AccountNumber = string.IsNullOrWhiteSpace(accountNumber) ? null : accountNumber.Trim();
@@ -43,10 +44,10 @@ namespace Adita.Varesma.Domain.Finances.CashAccounts
         public void Deposit(decimal amount)
         {
             if (!IsActive)
-                throw new DomainException("Akun kas sudah tidak aktif.", "CASH.INACTIVE_ACCOUNT");
+                throw new DomainException(DomainMessages.CashInactiveAccount, DomainExceptionCodes.CashInactiveAccount);
 
             if (amount <= 0)
-                throw new DomainException("Nominal pemasukan harus lebih dari 0.", "CASH.INVALID_AMOUNT");
+                throw new DomainException(DomainMessages.CashInvalidIncomeAmount, DomainExceptionCodes.CashInvalidAmount);
 
             CurrentBalance += amount;
         }
@@ -54,13 +55,13 @@ namespace Adita.Varesma.Domain.Finances.CashAccounts
         public void Withdraw(decimal amount)
         {
             if (!IsActive)
-                throw new DomainException("Akun kas sudah tidak aktif.", "CASH.INACTIVE_ACCOUNT");
+                throw new DomainException(DomainMessages.CashInactiveAccount, DomainExceptionCodes.CashInactiveAccount);
 
             if (amount <= 0)
-                throw new DomainException("Nominal pengeluaran harus lebih dari 0.", "CASH.INVALID_AMOUNT");
+                throw new DomainException(DomainMessages.CashInvalidExpenseAmount, DomainExceptionCodes.CashInvalidAmount);
 
             if (CurrentBalance < amount)
-                throw new DomainException("Saldo kas tidak mencukupi.", "CASH.INSUFFICIENT_BALANCE");
+                throw new DomainException(DomainMessages.CashInsufficientBalance, DomainExceptionCodes.CashInsufficientBalance);
 
             CurrentBalance -= amount;
         }

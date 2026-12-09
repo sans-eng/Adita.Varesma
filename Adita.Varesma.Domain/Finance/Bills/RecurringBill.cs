@@ -1,6 +1,7 @@
 ﻿using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Resources;
 
-namespace Adita.Varesma.Domain.Finances.Bills
+namespace Adita.Varesma.Domain.Finance.Bills
 {
     public class RecurringBill : Entity<Guid>
     {
@@ -10,13 +11,13 @@ namespace Adita.Varesma.Domain.Finances.Bills
         public RecurringBill(string title, decimal defaultAmount, int dueDayOfMonth)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException("Judul tagihan berulang wajib diisi.", "RECURRING_BILL.EMPTY_TITLE");
+                throw new DomainException(DomainMessages.RecurringBillEmptyTitle, DomainExceptionCodes.RecurringBillEmptyTitle);
 
             if (defaultAmount <= 0)
-                throw new DomainException("Nominal tagihan harus lebih dari 0.", "RECURRING_BILL.INVALID_AMOUNT");
+                throw new DomainException(DomainMessages.RecurringBillInvalidAmount, DomainExceptionCodes.RecurringBillInvalidAmount);
 
             if (dueDayOfMonth is < 1 or > 28)
-                throw new DomainException("Tanggal jatuh tempo harus antara tanggal 1 sampai 28.", "RECURRING_BILL.INVALID_DUE_DAY");
+                throw new DomainException(DomainMessages.RecurringBillInvalidDueDay, DomainExceptionCodes.RecurringBillInvalidDueDay);
 
             Title = title.Trim();
             DefaultAmount = defaultAmount;
@@ -36,13 +37,13 @@ namespace Adita.Varesma.Domain.Finances.Bills
         public void Update(string title, decimal defaultAmount, int dueDayOfMonth)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException("Judul tagihan berulang wajib diisi.", "RECURRING_BILL.EMPTY_TITLE");
+                throw new DomainException(DomainMessages.RecurringBillEmptyTitle, DomainExceptionCodes.RecurringBillEmptyTitle);
 
             if (defaultAmount <= 0)
-                throw new DomainException("Nominal tagihan harus lebih dari 0.", "RECURRING_BILL.INVALID_AMOUNT");
+                throw new DomainException(DomainMessages.RecurringBillInvalidAmount, DomainExceptionCodes.RecurringBillInvalidAmount);
 
             if (dueDayOfMonth is < 1 or > 28)
-                throw new DomainException("Tanggal jatuh tempo harus antara tanggal 1 sampai 28.", "RECURRING_BILL.INVALID_DUE_DAY");
+                throw new DomainException(DomainMessages.RecurringBillInvalidDueDay, DomainExceptionCodes.RecurringBillInvalidDueDay);
 
             Title = title.Trim();
             DefaultAmount = defaultAmount;
