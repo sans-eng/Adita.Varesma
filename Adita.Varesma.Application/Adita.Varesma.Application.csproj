@@ -10,4 +10,8 @@
     <PackageReference Include="MediatR" Version="15.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Adita.Varesma.Domain\Adita.Varesma.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
