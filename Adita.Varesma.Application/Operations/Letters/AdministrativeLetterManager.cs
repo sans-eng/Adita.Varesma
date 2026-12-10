@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Abstractions.Operations.Letters;
 using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Operations.Letters;
 using Adita.Varesma.Domain.Primitives;

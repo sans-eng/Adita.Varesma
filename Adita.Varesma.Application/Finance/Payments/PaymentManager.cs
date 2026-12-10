@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Abstractions.Finance.Payments;
 using Adita.Varesma.Domain.Finance.Bills;
 using Adita.Varesma.Domain.Finance.CashAccounts;
 using Adita.Varesma.Domain.Finance.Payments;

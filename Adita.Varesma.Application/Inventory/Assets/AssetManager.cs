@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Abstractions.Inventory.Assets;
 using Adita.Varesma.Domain.Inventory.Assets;
 using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
