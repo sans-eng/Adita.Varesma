@@ -1,7 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Finance.Bills;
 using Adita.Varesma.Domain.Finance.Bills;
 
-namespace Adita.Varesma.Application.Finance.Bills;
+namespace Adita.Varesma.Application.Abstractions.Finance.Bills;
 
 public interface IBillQueryService
 {

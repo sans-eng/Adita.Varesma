@@ -1,7 +1,7 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Domain.Operations.Patrols;
 
-namespace Adita.Varesma.Application.Operations.Patrols;
+namespace Adita.Varesma.Application.Abstractions.Operations.Patrols;
 
 public interface IPatrolScheduleRepository : IRepository<PatrolSchedule>
 {

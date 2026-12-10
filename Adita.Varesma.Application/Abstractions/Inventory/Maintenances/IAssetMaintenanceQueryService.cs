@@ -1,6 +1,7 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Inventory.Maintenances;
 
-namespace Adita.Varesma.Application.Inventory.Maintenances;
+namespace Adita.Varesma.Application.Abstractions.Inventory.Maintenances;
 
 public interface IAssetMaintenanceQueryService
 {

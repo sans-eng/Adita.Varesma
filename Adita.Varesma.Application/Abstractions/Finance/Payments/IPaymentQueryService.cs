@@ -1,7 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Finance.Payments;
 using Adita.Varesma.Domain.Finance.Payments;
 
-namespace Adita.Varesma.Application.Finance.Payments;
+namespace Adita.Varesma.Application.Abstractions.Finance.Payments;
 
 public interface IPaymentQueryService
 {

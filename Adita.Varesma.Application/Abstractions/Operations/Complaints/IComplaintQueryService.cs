@@ -1,7 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Operations.Complaints;
 using Adita.Varesma.Domain.Operations.Complaints;
 
-namespace Adita.Varesma.Application.Operations.Complaints;
+namespace Adita.Varesma.Application.Abstractions.Operations.Complaints;
 
 public interface IComplaintQueryService
 {

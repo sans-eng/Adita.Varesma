@@ -1,7 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Finance.CashAccounts;
 using Adita.Varesma.Domain.Finance.CashAccounts;
 
-namespace Adita.Varesma.Application.Finance.CashAccounts;
+namespace Adita.Varesma.Application.Abstractions.Finance.CashAccounts;
 
 public interface ICashAccountQueryService
 {

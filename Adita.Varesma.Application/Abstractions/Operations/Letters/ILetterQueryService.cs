@@ -1,7 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Operations.Letters;
 using Adita.Varesma.Domain.Operations.Letters;
 
-namespace Adita.Varesma.Application.Operations.Letters;
+namespace Adita.Varesma.Application.Abstractions.Operations.Letters;
 
 public interface ILetterQueryService
 {

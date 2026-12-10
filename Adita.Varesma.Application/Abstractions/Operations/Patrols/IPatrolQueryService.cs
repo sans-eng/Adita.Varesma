@@ -1,6 +1,7 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Operations.Patrols;
 
-namespace Adita.Varesma.Application.Operations.Patrols;
+namespace Adita.Varesma.Application.Abstractions.Operations.Patrols;
 
 public interface IPatrolQueryService
 {

@@ -1,6 +1,7 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Finance.Expenses;
 
-namespace Adita.Varesma.Application.Finance.Expenses;
+namespace Adita.Varesma.Application.Abstractions.Finance.Expenses;
 
 public interface IExpenseQueryService
 {

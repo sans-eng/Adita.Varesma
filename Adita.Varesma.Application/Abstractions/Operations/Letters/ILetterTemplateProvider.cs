@@ -1,4 +1,4 @@
-﻿namespace Adita.Varesma.Application.Operations.Letters;
+﻿namespace Adita.Varesma.Application.Abstractions.Operations.Letters;
 
 public interface ILetterTemplateProvider
 {

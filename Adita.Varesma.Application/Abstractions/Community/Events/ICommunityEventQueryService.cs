@@ -1,16 +1,15 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Community.Events;
 
-namespace Adita.Varesma.Application.Community.Events;
+namespace Adita.Varesma.Application.Abstractions.Community.Events;
 
 public interface ICommunityEventQueryService
 {
     #region Methods
 
     Task<PagedResult<CommunityEventDto>> GetPagedAsync(
-        int page,
-        int pageSize,
-        bool includePast = false,
-        CancellationToken cancellationToken = default);
+             CommunityEventQueryFilter filter,
+             CancellationToken cancellationToken = default);
 
     Task<CommunityEventDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 

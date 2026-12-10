@@ -8,11 +8,8 @@ public interface IAnnouncementQueryService
     #region Methods
 
     Task<PagedResult<AnnouncementListItemDto>> GetPagedAsync(
-        int page,
-        int pageSize,
-        AnnouncementCategory? category = null,
-        string? search = null,
-        CancellationToken cancellationToken = default);
+             AnnouncementQueryFilter filter,
+             CancellationToken cancellationToken = default);
 
     Task<AnnouncementDetailDto?> GetDetailByIdAsync(Guid id, CancellationToken cancellationToken = default);
 

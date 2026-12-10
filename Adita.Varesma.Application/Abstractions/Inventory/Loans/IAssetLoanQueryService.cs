@@ -1,7 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Inventory.Loans;
 using Adita.Varesma.Domain.Inventory.Loans;
 
-namespace Adita.Varesma.Application.Inventory.Loans;
+namespace Adita.Varesma.Application.Abstractions.Inventory.Loans;
 
 public interface IAssetLoanQueryService
 {
