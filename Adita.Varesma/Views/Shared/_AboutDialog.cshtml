@@ -1,0 +1,40 @@
+@using System.Reflection
+@{
+    var assembly = Assembly.GetExecutingAssembly();
+    var product = assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product ?? "Varesma";
+    var developer = assembly.GetCustomAttribute<AssemblyCompanyAttribute>()?.Company ?? "-";
+    // Strip the "+commit" suffix the SDK appends to the informational version.
+    var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion?.Split('+')[0]
+        ?? assembly.GetName().Version?.ToString(3)
+        ?? "-";
+}
+<div class="modal fade about-dialog" id="aboutDialog" tabindex="-1" aria-labelledby="aboutDialogTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="aboutDialogTitle">Tentang</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <div class="about-brand">
+                    <img src="~/images/logo-va.svg" width="64" alt="" />
+                    <div>
+                        <div class="about-app-name">@product</div>
+                        <div class="about-app-tagline">Sistem informasi lingkungan</div>
+                    </div>
+                </div>
+                <dl class="about-details">
+                    <dt>Nama aplikasi</dt>
+                    <dd>@product</dd>
+                    <dt>Versi</dt>
+                    <dd>@version</dd>
+                    <dt>Developer</dt>
+                    <dd>@developer</dd>
+                </dl>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>

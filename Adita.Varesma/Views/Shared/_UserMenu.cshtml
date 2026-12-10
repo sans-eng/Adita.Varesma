@@ -1,0 +1,45 @@
+@{
+    var userName = User.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Pengguna";
+    var userInitials = string.Concat(userName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
+}
+<div class="dropdown user-menu ms-auto">
+    <button type="button" class="user-menu-btn" id="userMenuButton" data-bs-toggle="dropdown" data-bs-offset="0,6" aria-expanded="false" aria-haspopup="true" title="@userName">
+        <span class="user-avatar" aria-hidden="true">@userInitials</span>
+        <span class="user-name">@userName</span>
+        <i class="bi bi-chevron-down user-chevron" aria-hidden="true"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end user-menu-popup" aria-labelledby="userMenuButton">
+        <li class="user-menu-header">
+            <span class="user-avatar user-avatar-lg" aria-hidden="true">@userInitials</span>
+            <span class="user-menu-identity">
+                <span class="user-menu-name">@userName</span>
+            </span>
+        </li>
+        <li><hr class="dropdown-divider" /></li>
+        <li>
+            <a class="dropdown-item" href="#" data-user-action="profile">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <span>Profil</span>
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="#" data-user-action="settings">
+                <i class="bi bi-gear" aria-hidden="true"></i>
+                <span>Pengaturan</span>
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="#" role="button" data-bs-toggle="modal" data-bs-target="#aboutDialog" data-user-action="about">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span>Tentang</span>
+            </a>
+        </li>
+        <li><hr class="dropdown-divider" /></li>
+        <li>
+            <a class="dropdown-item" href="#" data-user-action="logout">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                <span>Keluar</span>
+            </a>
+        </li>
+    </ul>
+</div>

@@ -4,6 +4,9 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Product>Varesma</Product>
+    <Version>1.0.0</Version>
+    <Authors>Setya Adi Kurnia</Authors>
   </PropertyGroup>
 
 </Project>

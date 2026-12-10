@@ -3,3 +3,4 @@ import "./theme-init.js";
 import "./sidebar-init.js";
 import "./theme-toggle.js";
 import "./sidebar-toggle.js";
+import "./user-menu.js";

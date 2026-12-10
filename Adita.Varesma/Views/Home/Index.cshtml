@@ -1,8 +1,183 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using System.Globalization
+@model DashboardViewModel
+@{
+	ViewData["Title"] = "Beranda";
+	var id = CultureInfo.GetCultureInfo("id-ID");
+	string Rupiah(decimal v) => "Rp " + v.ToString("N0", id);
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="dashboard">
+	<div class="dashboard-header">
+		<h1 class="dashboard-title">Beranda</h1>
+		<span class="dashboard-note">Data contoh</span>
+	</div>
+
+	<div class="dashboard-grid">
+		<section class="stat-card stat-card-wide" aria-label="Ringkasan kependudukan">
+			<div class="stat-card-head">
+				<span class="stat-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+				<h2 class="stat-title">Kependudukan</h2>
+			</div>
+			<div class="stat-trio">
+				<div>
+					<div class="stat-value">@Model.TotalResidents.ToString("N0", id)</div>
+					<div class="stat-label">Total penduduk</div>
+				</div>
+				<div>
+					<div class="stat-value">@Model.TotalFamilies.ToString("N0", id)</div>
+					<div class="stat-label">Keluarga (KK)</div>
+				</div>
+				<div>
+					<div class="stat-value">@Model.TotalHouses.ToString("N0", id)</div>
+					<div class="stat-label">Rumah</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="stat-card" aria-label="Persentase iuran">
+			<div class="stat-card-head">
+				<span class="stat-icon stat-icon-success"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+				<h2 class="stat-title">Iuran bulan ini</h2>
+			</div>
+			<div class="stat-value">@Model.DuesPercentage.ToString("0.#", id)%</div>
+			<div class="progress fl-progress" role="progressbar" aria-label="Persentase rumah yang membayar iuran" aria-valuenow="@Model.DuesPercentage.ToString("0.#", CultureInfo.InvariantCulture)" aria-valuemin="0" aria-valuemax="100">
+				<div class="progress-bar" style="width: @Model.DuesPercentage.ToString("0.#", CultureInfo.InvariantCulture)%"></div>
+			</div>
+			<div class="stat-label">@Model.HousesPaidDues dari @Model.TotalHouses rumah &middot; @Rupiah(Model.DuesAmountThisMonth)</div>
+		</section>
+
+		<section class="stat-card" aria-label="Saldo kas">
+			<div class="stat-card-head">
+				<span class="stat-icon stat-icon-accent"><i class="bi bi-wallet2" aria-hidden="true"></i></span>
+				<h2 class="stat-title">Saldo kas</h2>
+			</div>
+			<div class="stat-value">@Rupiah(Model.CashBalance)</div>
+			<div class="stat-label">Saldo saat ini</div>
+		</section>
+
+		<section class="stat-card" aria-label="Acara bulan ini">
+			<div class="stat-card-head">
+				<span class="stat-icon stat-icon-warning"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+				<h2 class="stat-title">Acara bulan ini</h2>
+			</div>
+			<div class="stat-value">@Model.EventsThisMonth</div>
+			<div class="stat-label">Acara terjadwal</div>
+		</section>
+
+		<section class="chart-card" aria-label="Grafik saldo kas per bulan">
+			<h2 class="stat-title">Saldo kas per bulan</h2>
+			<div class="chart-wrap"><canvas id="cashBalanceChart"></canvas></div>
+		</section>
+
+		<section class="chart-card" aria-label="Grafik uang masuk per bulan">
+			<h2 class="stat-title">Uang masuk per bulan</h2>
+			<div class="chart-wrap"><canvas id="incomeChart"></canvas></div>
+		</section>
+
+		<section class="chart-card chart-card-third" aria-label="Grafik penduduk per kelompok usia">
+			<h2 class="stat-title">Penduduk per kelompok usia</h2>
+			<div class="chart-wrap chart-wrap-sm"><canvas id="ageChart"></canvas></div>
+		</section>
+
+		<section class="chart-card chart-card-third" aria-label="Grafik pengeluaran per kategori">
+			<h2 class="stat-title">Pengeluaran bulan ini per kategori</h2>
+			<div class="chart-wrap chart-wrap-sm"><canvas id="expenseChart"></canvas></div>
+		</section>
+
+		<section class="chart-card chart-card-third" aria-label="Grafik status pengaduan">
+			<h2 class="stat-title">Status pengaduan tahun ini</h2>
+			<div class="chart-wrap chart-wrap-sm"><canvas id="complaintChart"></canvas></div>
+		</section>
+
+		<section class="info-card" aria-label="Pengumuman terbaru">
+			<h2 class="stat-title"><i class="bi bi-megaphone" aria-hidden="true"></i> Pengumuman terbaru</h2>
+			<ul class="info-list">
+				@foreach (var a in Model.Announcements)
+				{
+					<li>
+						<div class="info-list-head">
+							<span class="info-list-title">@a.Title</span>
+							<span class="fl-badge">@a.Category</span>
+						</div>
+						<div class="info-list-text">@a.Summary</div>
+						<div class="info-list-meta">@a.PublishedOn.ToString("d MMMM yyyy", id)</div>
+					</li>
+				}
+			</ul>
+		</section>
+
+		<section class="info-card" aria-label="Acara mendatang">
+			<h2 class="stat-title"><i class="bi bi-calendar-event" aria-hidden="true"></i> Acara mendatang</h2>
+			<ul class="info-list">
+				@foreach (var e in Model.UpcomingEvents)
+				{
+					<li class="event-item">
+						<div class="event-date" aria-hidden="true">
+							<span class="event-day">@e.Start.Day</span>
+							<span class="event-month">@e.Start.ToString("MMM", id)</span>
+						</div>
+						<div>
+							<div class="info-list-title">@e.Title</div>
+							<div class="info-list-meta">@e.Start.ToString("dddd", id), @e.Start.ToString("HH.mm", id) WIB &middot; @e.Location</div>
+						</div>
+					</li>
+				}
+			</ul>
+		</section>
+
+		@if (Model.ActivePoll is { } poll)
+		{
+			<section class="info-card" aria-label="Polling aktif">
+				<h2 class="stat-title"><i class="bi bi-ui-radios" aria-hidden="true"></i> Polling warga</h2>
+				<div class="info-list-title">@poll.Question</div>
+				<ul class="poll-list">
+					@foreach (var o in poll.Options)
+					{
+						var pct = poll.TotalVotes == 0 ? 0 : Math.Round(o.Votes * 100d / poll.TotalVotes, 1);
+						var width = pct.ToString("0.#", CultureInfo.InvariantCulture);
+						<li>
+							<div class="poll-row">
+								<span>@o.Text</span>
+								<span class="poll-pct">@pct.ToString("0.#", id)% (@o.Votes)</span>
+							</div>
+							<div class="progress fl-progress" role="progressbar" aria-label="@o.Text" aria-valuenow="@width" aria-valuemin="0" aria-valuemax="100">
+								<div class="progress-bar" style="width: @width%"></div>
+							</div>
+						</li>
+					}
+				</ul>
+				<div class="info-list-meta">@poll.TotalVotes suara &middot; ditutup @poll.ClosesOn.ToString("d MMMM yyyy", id)</div>
+			</section>
+		}
+
+		<section class="info-card" aria-label="Jadwal siskamling">
+			<h2 class="stat-title"><i class="bi bi-shield-check" aria-hidden="true"></i> Jadwal siskamling pekan ini</h2>
+			<ul class="info-list patrol-list">
+				@foreach (var s in Model.PatrolSchedule)
+				{
+					var isToday = s.Date.Date == DateTime.Today;
+					<li class="@(isToday ? "patrol-today" : "")">
+						<span class="patrol-day">@s.Date.ToString("dddd", id)@(isToday ? " (hari ini)" : "")</span>
+						<span>@s.Group</span>
+						<span class="info-list-meta">@s.Area</span>
+					</li>
+				}
+			</ul>
+		</section>
+	</div>
 </div>
+
+<script type="application/json" id="dashboardData">@Json.Serialize(new
+{
+    labels = Model.MonthLabels,
+    balance = Model.CashBalanceByMonth,
+    income = Model.IncomeByMonth,
+    age = new { labels = Model.AgeGroupLabels, male = Model.MaleByAgeGroup, female = Model.FemaleByAgeGroup },
+    expense = new { labels = Model.ExpenseCategoryLabels, values = Model.ExpenseByCategory },
+    complaint = new { labels = Model.ComplaintStatusLabels, values = Model.ComplaintsByStatus }
+})</script>
+
+@section Scripts {
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+	<script src="~/js/dashboard.js" asp-append-version="true"></script>
+}
