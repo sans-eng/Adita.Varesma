@@ -17,6 +17,12 @@ public interface IRepository<TEntity> where TEntity : Entity<Guid>
     void Add(TEntity entity);
     void Update(TEntity entity);
     void Remove(TEntity entity);
+    Task<int> CountAsync(
+        Expression<Func<TEntity, bool>>? predicate = null,
+        CancellationToken cancellationToken = default);
 
+    Task<bool> AnyAsync(
+        Expression<Func<TEntity, bool>> predicate,
+        CancellationToken cancellationToken = default);
     #endregion Methods
 }

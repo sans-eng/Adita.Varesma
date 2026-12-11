@@ -1,4 +1,3 @@
-using Adita.Varesma.Domain.Finance.Expenses;
 using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
 

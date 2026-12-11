@@ -8,12 +8,7 @@ public interface IExpenseQueryService
     #region Methods
 
     Task<PagedResult<ExpenseListItemDto>> GetPagedAsync(
-        int page,
-        int pageSize,
-        Guid? cashAccountId = null,
-        string? category = null,
-        DateOnly? fromDate = null,
-        DateOnly? toDate = null,
+        ExpenseQueryFilter filter,
         CancellationToken cancellationToken = default);
 
     #endregion Methods

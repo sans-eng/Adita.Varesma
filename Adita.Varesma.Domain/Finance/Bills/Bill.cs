@@ -1,5 +1,4 @@
-﻿using Adita.Varesma.Domain.Households;
-using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Finance.Bills

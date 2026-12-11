@@ -11,12 +11,7 @@ public interface IBillQueryService
     Task<IReadOnlyList<RecurringBillDto>> GetAllRecurringBillsAsync(bool? isActive = null, CancellationToken cancellationToken = default);
 
     Task<PagedResult<BillListItemDto>> GetPagedAsync(
-        int page,
-        int pageSize,
-        Guid? householdId = null,
-        BillStatus? status = null,
-        int? periodMonth = null,
-        int? periodYear = null,
+        BillQueryFilter filter,
         CancellationToken cancellationToken = default);
 
     Task<bool> ExistsForRecurringPeriodAsync(

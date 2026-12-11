@@ -5,22 +5,12 @@ using Adita.Varesma.Domain.Community.Polls;
 
 namespace Adita.Varesma.Application.Community.Polls;
 
-public class PollQueryService : IPollQueryService
+public class PollQueryService(IPollRepository repository) : IPollQueryService
 {
     #region Private fields
-
-    private readonly IPollRepository _pollRepository;
+    private readonly IPollRepository _repository = repository;
 
     #endregion Private fields
-
-    #region Constructors
-
-    public PollQueryService(IPollRepository pollRepository)
-    {
-        _pollRepository = pollRepository;
-    }
-
-    #endregion Constructors
 
     #region Public methods
 
@@ -51,7 +41,7 @@ public class PollQueryService : IPollQueryService
             predicate = predicate.And(x => x.ClosesAtUtc <= filter.ClosesToUtc.Value);
         }
 
-        var pagedPolls = await _pollRepository.GetPagedWithVoteCountAsync(
+        var pagedPolls = await _repository.GetPagedWithVoteCountAsync(
             page: filter.Page,
             pageSize: filter.PageSize,
             predicate: predicate,
@@ -80,13 +70,13 @@ public class PollQueryService : IPollQueryService
         Guid? currentResidentId = null,
         CancellationToken cancellationToken = default)
     {
-        var poll = await _pollRepository.GetWithOptionsByIdAsync(id, cancellationToken);
+        var poll = await _repository.GetWithOptionsByIdAsync(id, cancellationToken);
         if (poll is null)
         {
             return default;
         }
 
-        var votes = await _pollRepository.GetVotesByPollIdAsync(id, cancellationToken);
+        var votes = await _repository.GetVotesByPollIdAsync(id, cancellationToken);
         var totalVoters = votes.Select(v => v.ResidentId).Distinct().Count();
         var totalVotes = votes.Count;
 
@@ -137,7 +127,7 @@ public class PollQueryService : IPollQueryService
         Guid residentId,
         CancellationToken cancellationToken = default)
     {
-        return await _pollRepository.HasResidentVotedAsync(pollId, residentId, cancellationToken);
+        return await _repository.HasResidentVotedAsync(pollId, residentId, cancellationToken);
     }
 
     #endregion Public methods
