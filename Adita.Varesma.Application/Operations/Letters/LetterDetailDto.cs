@@ -9,7 +9,7 @@ namespace Adita.Varesma.Application.Operations.Letters
       string TypeTitle,
       Guid ResidentId,
       string ResidentName,
-      string ResidentNik,
+      string ResidentNationalId,
       string HouseNumber,
       string Purpose,
       string Destination,

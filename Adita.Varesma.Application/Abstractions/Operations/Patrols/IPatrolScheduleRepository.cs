@@ -1,5 +1,4 @@
-﻿using Adita.Varesma.Application.Abstractions;
-using Adita.Varesma.Domain.Operations.Patrols;
+﻿using Adita.Varesma.Domain.Operations.Patrols;
 
 namespace Adita.Varesma.Application.Abstractions.Operations.Patrols;
 

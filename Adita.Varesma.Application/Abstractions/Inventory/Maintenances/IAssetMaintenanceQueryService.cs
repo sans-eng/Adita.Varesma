@@ -8,9 +8,7 @@ public interface IAssetMaintenanceQueryService
     #region Methods
 
     Task<PagedResult<AssetMaintenanceListItemDto>> GetPagedAsync(
-        int page,
-        int pageSize,
-        Guid? assetId = null,
+        AssetMaintenanceQueryFilter filter,
         CancellationToken cancellationToken = default);
 
     #endregion Methods
