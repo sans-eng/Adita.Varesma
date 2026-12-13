@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Common.Behaviors;
 using Adita.Varesma.Application.Community.Announcements;
 using Adita.Varesma.Application.Community.Events;
 using Adita.Varesma.Application.Community.Polls;
@@ -16,7 +17,10 @@ using Adita.Varesma.Application.Residency.Households;
 using Adita.Varesma.Application.Residency.Residents;
 using Adita.Varesma.Domain.Finance.Expenses;
 using Adita.Varesma.Domain.Finance.Payments;
+using FluentValidation;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Adita.Varesma.Application.Extensions
 {
@@ -49,6 +53,16 @@ namespace Adita.Varesma.Application.Extensions
 
                 services.AddScoped<IDomainEventHandler<PaymentVerifiedEvent>, PaymentVerifiedEventHandler>();
                 services.AddScoped<IDomainEventHandler<ExpenseRecordedEvent>, ExpenseRecordedEventHandler>();
+
+                var assembly = Assembly.GetExecutingAssembly();
+
+                services.AddValidatorsFromAssembly(assembly);
+
+                services.AddMediatR(cfg =>
+                {
+                    cfg.RegisterServicesFromAssembly(assembly);
+                    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+                });
 
                 return new ApplicationBuilder(services);
             }

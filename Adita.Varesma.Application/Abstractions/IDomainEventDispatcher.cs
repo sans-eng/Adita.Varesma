@@ -6,7 +6,9 @@ public interface IDomainEventDispatcher
 {
     #region Methods
 
-    Task DispatchAsync(IEnumerable<IDomainEvent> domainEvents, CancellationToken cancellationToken = default);
+    Task DispatchAsync(
+        IEnumerable<IDomainEvent> domainEvents,
+        CancellationToken cancellationToken = default);
 
     #endregion Methods
 }
