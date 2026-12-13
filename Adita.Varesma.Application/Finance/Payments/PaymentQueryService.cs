@@ -4,7 +4,7 @@ using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Finance.Bills;
 using Adita.Varesma.Domain.Finance.CashAccounts;
 using Adita.Varesma.Domain.Finance.Payments;
-using Adita.Varesma.Domain.Households;
+using Adita.Varesma.Domain.Residency;
 
 namespace Adita.Varesma.Application.Finance.Payments;
 

@@ -1,38 +1,26 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Operations.Patrols;
-using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Operations.Patrols;
 using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Operations.Patrols;
 
-public sealed class PatrolManager
+public sealed class PatrolManager(
+    IPatrolScheduleRepository scheduleRepository,
+    IRepository<Resident> residentRepository,
+    IPatrolQueryService patrolQueryService,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IPatrolScheduleRepository _scheduleRepository;
-    private readonly IRepository<Resident> _residentRepository;
-    private readonly IPatrolQueryService _patrolQueryService;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IPatrolScheduleRepository _scheduleRepository = scheduleRepository;
+    private readonly IRepository<Resident> _residentRepository = residentRepository;
+    private readonly IPatrolQueryService _patrolQueryService = patrolQueryService;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public PatrolManager(
-        IPatrolScheduleRepository scheduleRepository,
-        IRepository<Resident> residentRepository,
-        IPatrolQueryService patrolQueryService,
-        IUnitOfWork unitOfWork)
-    {
-        _scheduleRepository = scheduleRepository;
-        _residentRepository = residentRepository;
-        _patrolQueryService = patrolQueryService;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

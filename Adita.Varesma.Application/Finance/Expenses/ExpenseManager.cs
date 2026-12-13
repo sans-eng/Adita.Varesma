@@ -6,32 +6,20 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Finance.Expenses;
 
-public sealed class ExpenseManager
+public sealed class ExpenseManager(
+    IRepository<Expense> expenseRepository,
+    IRepository<CashAccount> cashAccountRepository,
+    ICurrentUser currentUser,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IRepository<Expense> _expenseRepository;
-    private readonly IRepository<CashAccount> _cashAccountRepository;
-    private readonly ICurrentUser _currentUser;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<Expense> _expenseRepository = expenseRepository;
+    private readonly IRepository<CashAccount> _cashAccountRepository = cashAccountRepository;
+    private readonly ICurrentUser _currentUser = currentUser;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public ExpenseManager(
-        IRepository<Expense> expenseRepository,
-        IRepository<CashAccount> cashAccountRepository,
-        ICurrentUser currentUser,
-        IUnitOfWork unitOfWork)
-    {
-        _expenseRepository = expenseRepository;
-        _cashAccountRepository = cashAccountRepository;
-        _currentUser = currentUser;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

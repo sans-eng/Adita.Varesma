@@ -1,9 +1,9 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Inventory.Loans;
 using Adita.Varesma.Application.Common;
-using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Inventory.Assets;
 using Adita.Varesma.Domain.Inventory.Loans;
+using Adita.Varesma.Domain.Residency;
 
 namespace Adita.Varesma.Application.Inventory.Loans;
 

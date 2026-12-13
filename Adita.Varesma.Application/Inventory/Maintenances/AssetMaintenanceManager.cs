@@ -7,35 +7,22 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Inventory.Maintenances;
 
-public sealed class AssetMaintenanceManager
+public sealed class AssetMaintenanceManager(
+    IRepository<AssetMaintenance> maintenanceRepository,
+    IRepository<Asset> assetRepository,
+    IRepository<Expense> expenseRepository,
+    ICurrentUser currentUser,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IRepository<AssetMaintenance> _maintenanceRepository;
-    private readonly IRepository<Asset> _assetRepository;
-    private readonly IRepository<Expense> _expenseRepository;
-    private readonly ICurrentUser _currentUser;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<AssetMaintenance> _maintenanceRepository = maintenanceRepository;
+    private readonly IRepository<Asset> _assetRepository = assetRepository;
+    private readonly IRepository<Expense> _expenseRepository = expenseRepository;
+    private readonly ICurrentUser _currentUser = currentUser;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public AssetMaintenanceManager(
-        IRepository<AssetMaintenance> maintenanceRepository,
-        IRepository<Asset> assetRepository,
-        IRepository<Expense> expenseRepository,
-        ICurrentUser currentUser,
-        IUnitOfWork unitOfWork)
-    {
-        _maintenanceRepository = maintenanceRepository;
-        _assetRepository = assetRepository;
-        _expenseRepository = expenseRepository;
-        _currentUser = currentUser;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

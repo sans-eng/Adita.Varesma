@@ -2,7 +2,6 @@
 using Adita.Varesma.Application.Abstractions.Inventory.Loans;
 using Adita.Varesma.Application.Abstractions.Operations.Letters;
 using Adita.Varesma.Application.Abstractions.Operations.Patrols;
-using Adita.Varesma.Application.Households;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Adita.Varesma.Application.Abstractions

@@ -5,24 +5,14 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Finance.Bills;
 
-public sealed class RecurringBillManager
+public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBillRepository, IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IRepository<RecurringBill> _recurringBillRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<RecurringBill> _recurringBillRepository = recurringBillRepository;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public RecurringBillManager(IRepository<RecurringBill> recurringBillRepository, IUnitOfWork unitOfWork)
-    {
-        _recurringBillRepository = recurringBillRepository;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

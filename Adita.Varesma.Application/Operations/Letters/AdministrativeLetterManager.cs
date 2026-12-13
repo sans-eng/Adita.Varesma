@@ -1,47 +1,32 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Operations.Letters;
-using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Operations.Letters;
 using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Operations.Letters;
 
-public sealed class AdministrativeLetterManager
+public sealed class AdministrativeLetterManager(
+    IRepository<AdministrativeLetter> letterRepository,
+    IRepository<Resident> residentRepository,
+    IRepository<Household> householdRepository,
+    ILetterQueryService letterQueryService,
+    ILetterTemplateProvider templateProvider,
+    ICurrentUser currentUser,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IRepository<AdministrativeLetter> _letterRepository;
-    private readonly IRepository<Resident> _residentRepository;
-    private readonly IRepository<Household> _householdRepository;
-    private readonly ILetterQueryService _letterQueryService;
-    private readonly ILetterTemplateProvider _templateProvider;
-    private readonly ICurrentUser _currentUser;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<AdministrativeLetter> _letterRepository = letterRepository;
+    private readonly IRepository<Resident> _residentRepository = residentRepository;
+    private readonly IRepository<Household> _householdRepository = householdRepository;
+    private readonly ILetterQueryService _letterQueryService = letterQueryService;
+    private readonly ILetterTemplateProvider _templateProvider = templateProvider;
+    private readonly ICurrentUser _currentUser = currentUser;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public AdministrativeLetterManager(
-        IRepository<AdministrativeLetter> letterRepository,
-        IRepository<Resident> residentRepository,
-        IRepository<Household> householdRepository,
-        ILetterQueryService letterQueryService,
-        ILetterTemplateProvider templateProvider,
-        ICurrentUser currentUser,
-        IUnitOfWork unitOfWork)
-    {
-        _letterRepository = letterRepository;
-        _residentRepository = residentRepository;
-        _householdRepository = householdRepository;
-        _letterQueryService = letterQueryService;
-        _templateProvider = templateProvider;
-        _currentUser = currentUser;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

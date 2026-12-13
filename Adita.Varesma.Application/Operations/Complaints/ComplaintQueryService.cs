@@ -1,8 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Operations.Complaints;
 using Adita.Varesma.Application.Common;
-using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Operations.Complaints;
+using Adita.Varesma.Domain.Residency;
 
 namespace Adita.Varesma.Application.Operations.Complaints;
 

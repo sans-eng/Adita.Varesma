@@ -63,1694 +63,1431 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Isi informasi wajib diisi..
         /// </summary>
-        public static string AnnouncementEmptyContent
-        {
-            get
-            {
-                return ResourceManager.GetString("AnnouncementEmptyContent", resourceCulture)!;
+        public static string AnnouncementEmptyContent {
+            get {
+                return ResourceManager.GetString("AnnouncementEmptyContent", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Judul informasi wajib diisi..
         /// </summary>
-        public static string AnnouncementEmptyTitle
-        {
-            get
-            {
-                return ResourceManager.GetString("AnnouncementEmptyTitle", resourceCulture)!;
+        public static string AnnouncementEmptyTitle {
+            get {
+                return ResourceManager.GetString("AnnouncementEmptyTitle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Informasi pengumuman tidak ditemukan..
         /// </summary>
-        public static string AnnouncementNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("AnnouncementNotFound", resourceCulture)!;
+        public static string AnnouncementNotFound {
+            get {
+                return ResourceManager.GetString("AnnouncementNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data aset tidak ditemukan..
         /// </summary>
-        public static string AssetDataNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetDataNotFound", resourceCulture)!;
+        public static string AssetDataNotFound {
+            get {
+                return ResourceManager.GetString("AssetDataNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Kode aset '{0}' sudah terdaftar..
+        ///   Looks up a localized string similar to Kode aset &apos;{0}&apos; sudah terdaftar..
         /// </summary>
-        public static string AssetDuplicateCode
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetDuplicateCode", resourceCulture)!;
+        public static string AssetDuplicateCode {
+            get {
+                return ResourceManager.GetString("AssetDuplicateCode", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Stok tersedia '{0}' hanya {1} unit..
+        ///   Looks up a localized string similar to Stok tersedia &apos;{0}&apos; hanya {1} unit..
         /// </summary>
-        public static string AssetInsufficientStock
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInsufficientStock", resourceCulture)!;
+        public static string AssetInsufficientStock {
+            get {
+                return ResourceManager.GetString("AssetInsufficientStock", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jumlah pinjam harus lebih dari 0..
         /// </summary>
-        public static string AssetInvalidBorrowQuantity
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInvalidBorrowQuantity", resourceCulture)!;
+        public static string AssetInvalidBorrowQuantity {
+            get {
+                return ResourceManager.GetString("AssetInvalidBorrowQuantity", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Kode aset wajib diisi (maksimal {0} karakter)..
         /// </summary>
-        public static string AssetInvalidCode
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInvalidCode", resourceCulture)!;
+        public static string AssetInvalidCode {
+            get {
+                return ResourceManager.GetString("AssetInvalidCode", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nama aset wajib diisi (maksimal {0} karakter)..
         /// </summary>
-        public static string AssetInvalidName
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInvalidName", resourceCulture)!;
+        public static string AssetInvalidName {
+            get {
+                return ResourceManager.GetString("AssetInvalidName", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jumlah unit yang diperbaiki melebihi jumlah unit rusak..
         /// </summary>
-        public static string AssetInvalidRepairQty
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInvalidRepairQty", resourceCulture)!;
+        public static string AssetInvalidRepairQty {
+            get {
+                return ResourceManager.GetString("AssetInvalidRepairQty", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jumlah pengembalian aset tidak valid..
         /// </summary>
-        public static string AssetInvalidReturnQty
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInvalidReturnQty", resourceCulture)!;
+        public static string AssetInvalidReturnQty {
+            get {
+                return ResourceManager.GetString("AssetInvalidReturnQty", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jumlah total aset harus lebih dari 0..
         /// </summary>
-        public static string AssetInvalidTotalQuantity
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInvalidTotalQuantity", resourceCulture)!;
+        public static string AssetInvalidTotalQuantity {
+            get {
+                return ResourceManager.GetString("AssetInvalidTotalQuantity", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jumlah unit yang dihapus melebihi jumlah unit rusak..
         /// </summary>
-        public static string AssetInvalidWriteoffQty
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetInvalidWriteoffQty", resourceCulture)!;
+        public static string AssetInvalidWriteoffQty {
+            get {
+                return ResourceManager.GetString("AssetInvalidWriteoffQty", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Lokasi penyimpanan maksimal {0} karakter..
         /// </summary>
-        public static string AssetLocationTooLong
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetLocationTooLong", resourceCulture)!;
+        public static string AssetLocationTooLong {
+            get {
+                return ResourceManager.GetString("AssetLocationTooLong", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Aset '{0}' tidak diperbolehkan untuk dipinjam..
+        ///   Looks up a localized string similar to Aset &apos;{0}&apos; tidak diperbolehkan untuk dipinjam..
         /// </summary>
-        public static string AssetNotBorrowable
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetNotBorrowable", resourceCulture)!;
+        public static string AssetNotBorrowable {
+            get {
+                return ResourceManager.GetString("AssetNotBorrowable", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data aset inventaris tidak ditemukan..
         /// </summary>
-        public static string AssetNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetNotFound", resourceCulture)!;
+        public static string AssetNotFound {
+            get {
+                return ResourceManager.GetString("AssetNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Aset '{0}' tidak tersedia untuk dipinjam..
+        ///   Looks up a localized string similar to Aset &apos;{0}&apos; tidak tersedia untuk dipinjam..
         /// </summary>
-        public static string AssetUnavailableForLoan
-        {
-            get
-            {
-                return ResourceManager.GetString("AssetUnavailableForLoan", resourceCulture)!;
+        public static string AssetUnavailableForLoan {
+            get {
+                return ResourceManager.GetString("AssetUnavailableForLoan", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tagihan sudah dibatalkan sebelumnya..
         /// </summary>
-        public static string BillAlreadyCancelled
-        {
-            get
-            {
-                return ResourceManager.GetString("BillAlreadyCancelled", resourceCulture)!;
+        public static string BillAlreadyCancelled {
+            get {
+                return ResourceManager.GetString("BillAlreadyCancelled", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tagihan sudah lunas atau dibatalkan..
         /// </summary>
-        public static string BillAlreadyClosed
-        {
-            get
-            {
-                return ResourceManager.GetString("BillAlreadyClosed", resourceCulture)!;
+        public static string BillAlreadyClosed {
+            get {
+                return ResourceManager.GetString("BillAlreadyClosed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nomor tagihan wajib diisi..
         /// </summary>
-        public static string BillEmptyNumber
-        {
-            get
-            {
-                return ResourceManager.GetString("BillEmptyNumber", resourceCulture)!;
+        public static string BillEmptyNumber {
+            get {
+                return ResourceManager.GetString("BillEmptyNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Judul tagihan wajib diisi..
         /// </summary>
-        public static string BillEmptyTitle
-        {
-            get
-            {
-                return ResourceManager.GetString("BillEmptyTitle", resourceCulture)!;
+        public static string BillEmptyTitle {
+            get {
+                return ResourceManager.GetString("BillEmptyTitle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tagihan yang sudah memiliki pembayaran tidak bisa dibatalkan..
         /// </summary>
-        public static string BillHasPayments
-        {
-            get
-            {
-                return ResourceManager.GetString("BillHasPayments", resourceCulture)!;
+        public static string BillHasPayments {
+            get {
+                return ResourceManager.GetString("BillHasPayments", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal tagihan harus lebih dari 0..
         /// </summary>
-        public static string BillInvalidAmount
-        {
-            get
-            {
-                return ResourceManager.GetString("BillInvalidAmount", resourceCulture)!;
+        public static string BillInvalidAmount {
+            get {
+                return ResourceManager.GetString("BillInvalidAmount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Rumah tangga wajib dipilih..
         /// </summary>
-        public static string BillInvalidHousehold
-        {
-            get
-            {
-                return ResourceManager.GetString("BillInvalidHousehold", resourceCulture)!;
+        public static string BillInvalidHousehold {
+            get {
+                return ResourceManager.GetString("BillInvalidHousehold", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal pembayaran harus lebih dari 0..
         /// </summary>
-        public static string BillInvalidPaymentAmount
-        {
-            get
-            {
-                return ResourceManager.GetString("BillInvalidPaymentAmount", resourceCulture)!;
+        public static string BillInvalidPaymentAmount {
+            get {
+                return ResourceManager.GetString("BillInvalidPaymentAmount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Bulan periode tagihan tidak valid..
         /// </summary>
-        public static string BillInvalidPeriodMonth
-        {
-            get
-            {
-                return ResourceManager.GetString("BillInvalidPeriodMonth", resourceCulture)!;
+        public static string BillInvalidPeriodMonth {
+            get {
+                return ResourceManager.GetString("BillInvalidPeriodMonth", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data tagihan tidak ditemukan..
         /// </summary>
-        public static string BillNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("BillNotFound", resourceCulture)!;
+        public static string BillNotFound {
+            get {
+                return ResourceManager.GetString("BillNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tagihan tidak ditemukan..
         /// </summary>
-        public static string BillNotFoundOnPayment
-        {
-            get
-            {
-                return ResourceManager.GetString("BillNotFoundOnPayment", resourceCulture)!;
+        public static string BillNotFoundOnPayment {
+            get {
+                return ResourceManager.GetString("BillNotFoundOnPayment", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tagihan tidak ditemukan saat memproses pembayaran..
         /// </summary>
-        public static string BillNotFoundOnPaymentVerified
-        {
-            get
-            {
-                return ResourceManager.GetString("BillNotFoundOnPaymentVerified", resourceCulture)!;
+        public static string BillNotFoundOnPaymentVerified {
+            get {
+                return ResourceManager.GetString("BillNotFoundOnPaymentVerified", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Total pembayaran melebihi sisa tagihan..
         /// </summary>
-        public static string BillOverpayment
-        {
-            get
-            {
-                return ResourceManager.GetString("BillOverpayment", resourceCulture)!;
+        public static string BillOverpayment {
+            get {
+                return ResourceManager.GetString("BillOverpayment", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Keterangan mutasi wajib diisi..
         /// </summary>
-        public static string CashBookEmptyDescription
-        {
-            get
-            {
-                return ResourceManager.GetString("CashBookEmptyDescription", resourceCulture)!;
+        public static string CashBookEmptyDescription {
+            get {
+                return ResourceManager.GetString("CashBookEmptyDescription", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas wajib dipilih..
         /// </summary>
-        public static string CashBookInvalidAccount
-        {
-            get
-            {
-                return ResourceManager.GetString("CashBookInvalidAccount", resourceCulture)!;
+        public static string CashBookInvalidAccount {
+            get {
+                return ResourceManager.GetString("CashBookInvalidAccount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal mutasi harus lebih dari 0..
         /// </summary>
-        public static string CashBookInvalidAmount
-        {
-            get
-            {
-                return ResourceManager.GetString("CashBookInvalidAmount", resourceCulture)!;
+        public static string CashBookInvalidAmount {
+            get {
+                return ResourceManager.GetString("CashBookInvalidAmount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nama akun kas wajib diisi..
         /// </summary>
-        public static string CashEmptyName
-        {
-            get
-            {
-                return ResourceManager.GetString("CashEmptyName", resourceCulture)!;
+        public static string CashEmptyName {
+            get {
+                return ResourceManager.GetString("CashEmptyName", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas sudah tidak aktif..
         /// </summary>
-        public static string CashInactiveAccount
-        {
-            get
-            {
-                return ResourceManager.GetString("CashInactiveAccount", resourceCulture)!;
+        public static string CashInactiveAccount {
+            get {
+                return ResourceManager.GetString("CashInactiveAccount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas sedang tidak aktif..
         /// </summary>
-        public static string CashInactiveAccountForExpense
-        {
-            get
-            {
-                return ResourceManager.GetString("CashInactiveAccountForExpense", resourceCulture)!;
+        public static string CashInactiveAccountForExpense {
+            get {
+                return ResourceManager.GetString("CashInactiveAccountForExpense", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas tujuan sedang tidak aktif..
         /// </summary>
-        public static string CashInactiveDestinationAccount
-        {
-            get
-            {
-                return ResourceManager.GetString("CashInactiveDestinationAccount", resourceCulture)!;
+        public static string CashInactiveDestinationAccount {
+            get {
+                return ResourceManager.GetString("CashInactiveDestinationAccount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Saldo kas tidak mencukupi..
         /// </summary>
-        public static string CashInsufficientBalance
-        {
-            get
-            {
-                return ResourceManager.GetString("CashInsufficientBalance", resourceCulture)!;
+        public static string CashInsufficientBalance {
+            get {
+                return ResourceManager.GetString("CashInsufficientBalance", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Saldo kas tidak mencukupi untuk pengeluaran ini..
         /// </summary>
-        public static string CashInsufficientBalanceForExpense
-        {
-            get
-            {
-                return ResourceManager.GetString("CashInsufficientBalanceForExpense", resourceCulture)!;
+        public static string CashInsufficientBalanceForExpense {
+            get {
+                return ResourceManager.GetString("CashInsufficientBalanceForExpense", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal pengeluaran harus lebih dari 0..
         /// </summary>
-        public static string CashInvalidExpenseAmount
-        {
-            get
-            {
-                return ResourceManager.GetString("CashInvalidExpenseAmount", resourceCulture)!;
+        public static string CashInvalidExpenseAmount {
+            get {
+                return ResourceManager.GetString("CashInvalidExpenseAmount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal pemasukan harus lebih dari 0..
         /// </summary>
-        public static string CashInvalidIncomeAmount
-        {
-            get
-            {
-                return ResourceManager.GetString("CashInvalidIncomeAmount", resourceCulture)!;
+        public static string CashInvalidIncomeAmount {
+            get {
+                return ResourceManager.GetString("CashInvalidIncomeAmount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas tidak ditemukan..
         /// </summary>
-        public static string CashNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("CashNotFound", resourceCulture)!;
+        public static string CashNotFound {
+            get {
+                return ResourceManager.GetString("CashNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas tidak ditemukan saat memproses pengeluaran..
         /// </summary>
-        public static string CashNotFoundOnExpenseRecorded
-        {
-            get
-            {
-                return ResourceManager.GetString("CashNotFoundOnExpenseRecorded", resourceCulture)!;
+        public static string CashNotFoundOnExpenseRecorded {
+            get {
+                return ResourceManager.GetString("CashNotFoundOnExpenseRecorded", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas tidak ditemukan saat memproses pembayaran..
         /// </summary>
-        public static string CashNotFoundOnPaymentVerified
-        {
-            get
-            {
-                return ResourceManager.GetString("CashNotFoundOnPaymentVerified", resourceCulture)!;
+        public static string CashNotFoundOnPaymentVerified {
+            get {
+                return ResourceManager.GetString("CashNotFoundOnPaymentVerified", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas sumber dana tidak ditemukan..
         /// </summary>
-        public static string CashSourceAccountNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("CashSourceAccountNotFound", resourceCulture)!;
+        public static string CashSourceAccountNotFound {
+            get {
+                return ResourceManager.GetString("CashSourceAccountNotFound", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warga tersebut sudah terdaftar sebagai pengurus aktif pada periode ini..
+        /// </summary>
+        public static string CommitteeMemberAlreadyAssigned {
+            get {
+                return ResourceManager.GetString("CommitteeMemberAlreadyAssigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data pengurus tidak ditemukan..
+        /// </summary>
+        public static string CommitteeMemberNotFound {
+            get {
+                return ResourceManager.GetString("CommitteeMemberNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Periode kepengurusan wajib diisi..
+        /// </summary>
+        public static string CommitteePeriodRequired {
+            get {
+                return ResourceManager.GetString("CommitteePeriodRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jabatan pengurus wajib diisi..
+        /// </summary>
+        public static string CommitteePositionRequired {
+            get {
+                return ResourceManager.GetString("CommitteePositionRequired", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Pengaduan yang sudah ditutup tidak bisa diproses ulang..
         /// </summary>
-        public static string ComplaintAlreadyClosed
-        {
-            get
-            {
-                return ResourceManager.GetString("ComplaintAlreadyClosed", resourceCulture)!;
+        public static string ComplaintAlreadyClosed {
+            get {
+                return ResourceManager.GetString("ComplaintAlreadyClosed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Detail pengaduan wajib diisi..
         /// </summary>
-        public static string ComplaintEmptyDescription
-        {
-            get
-            {
-                return ResourceManager.GetString("ComplaintEmptyDescription", resourceCulture)!;
+        public static string ComplaintEmptyDescription {
+            get {
+                return ResourceManager.GetString("ComplaintEmptyDescription", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Alasan penolakan wajib diisi..
         /// </summary>
-        public static string ComplaintEmptyRejection
-        {
-            get
-            {
-                return ResourceManager.GetString("ComplaintEmptyRejection", resourceCulture)!;
+        public static string ComplaintEmptyRejection {
+            get {
+                return ResourceManager.GetString("ComplaintEmptyRejection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Catatan penyelesaian wajib diisi..
         /// </summary>
-        public static string ComplaintEmptyResolution
-        {
-            get
-            {
-                return ResourceManager.GetString("ComplaintEmptyResolution", resourceCulture)!;
+        public static string ComplaintEmptyResolution {
+            get {
+                return ResourceManager.GetString("ComplaintEmptyResolution", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Judul pengaduan wajib diisi..
         /// </summary>
-        public static string ComplaintEmptyTitle
-        {
-            get
-            {
-                return ResourceManager.GetString("ComplaintEmptyTitle", resourceCulture)!;
+        public static string ComplaintEmptyTitle {
+            get {
+                return ResourceManager.GetString("ComplaintEmptyTitle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun pengguna belum terhubung dengan data warga..
         /// </summary>
-        public static string ComplaintNoResidentProfile
-        {
-            get
-            {
-                return ResourceManager.GetString("ComplaintNoResidentProfile", resourceCulture)!;
+        public static string ComplaintNoResidentProfile {
+            get {
+                return ResourceManager.GetString("ComplaintNoResidentProfile", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data pengaduan tidak ditemukan..
         /// </summary>
-        public static string ComplaintNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("ComplaintNotFound", resourceCulture)!;
+        public static string ComplaintNotFound {
+            get {
+                return ResourceManager.GetString("ComplaintNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Acara yang sudah dibatalkan tidak bisa dijadwal ulang..
         /// </summary>
-        public static string EventAlreadyCancelled
-        {
-            get
-            {
-                return ResourceManager.GetString("EventAlreadyCancelled", resourceCulture)!;
+        public static string EventAlreadyCancelled {
+            get {
+                return ResourceManager.GetString("EventAlreadyCancelled", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Lokasi acara wajib diisi..
         /// </summary>
-        public static string EventEmptyLocation
-        {
-            get
-            {
-                return ResourceManager.GetString("EventEmptyLocation", resourceCulture)!;
+        public static string EventEmptyLocation {
+            get {
+                return ResourceManager.GetString("EventEmptyLocation", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nama acara wajib diisi..
         /// </summary>
-        public static string EventEmptyTitle
-        {
-            get
-            {
-                return ResourceManager.GetString("EventEmptyTitle", resourceCulture)!;
+        public static string EventEmptyTitle {
+            get {
+                return ResourceManager.GetString("EventEmptyTitle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Waktu selesai tidak boleh lebih awal dari waktu mulai..
         /// </summary>
-        public static string EventInvalidDateRange
-        {
-            get
-            {
-                return ResourceManager.GetString("EventInvalidDateRange", resourceCulture)!;
+        public static string EventInvalidDateRange {
+            get {
+                return ResourceManager.GetString("EventInvalidDateRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Agenda kegiatan tidak ditemukan..
         /// </summary>
-        public static string EventNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("EventNotFound", resourceCulture)!;
+        public static string EventNotFound {
+            get {
+                return ResourceManager.GetString("EventNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Kategori pengeluaran wajib diisi..
         /// </summary>
-        public static string ExpenseEmptyCategory
-        {
-            get
-            {
-                return ResourceManager.GetString("ExpenseEmptyCategory", resourceCulture)!;
+        public static string ExpenseEmptyCategory {
+            get {
+                return ResourceManager.GetString("ExpenseEmptyCategory", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Keterangan pengeluaran wajib diisi..
         /// </summary>
-        public static string ExpenseEmptyTitle
-        {
-            get
-            {
-                return ResourceManager.GetString("ExpenseEmptyTitle", resourceCulture)!;
+        public static string ExpenseEmptyTitle {
+            get {
+                return ResourceManager.GetString("ExpenseEmptyTitle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas sumber dana wajib dipilih..
         /// </summary>
-        public static string ExpenseInvalidCashAccount
-        {
-            get
-            {
-                return ResourceManager.GetString("ExpenseInvalidCashAccount", resourceCulture)!;
+        public static string ExpenseInvalidCashAccount {
+            get {
+                return ResourceManager.GetString("ExpenseInvalidCashAccount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to ID pencatat tidak valid..
         /// </summary>
-        public static string ExpenseInvalidRecorder
-        {
-            get
-            {
-                return ResourceManager.GetString("ExpenseInvalidRecorder", resourceCulture)!;
+        public static string ExpenseInvalidRecorder {
+            get {
+                return ResourceManager.GetString("ExpenseInvalidRecorder", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data rumah tangga tidak ditemukan..
         /// </summary>
-        public static string HouseholdDataNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdDataNotFound", resourceCulture)!;
+        public static string HouseholdDataNotFound {
+            get {
+                return ResourceManager.GetString("HouseholdDataNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Nomor rumah '{0}' sudah terdaftar..
+        ///   Looks up a localized string similar to Nomor rumah &apos;{0}&apos; sudah terdaftar..
         /// </summary>
-        public static string HouseholdDuplicateHouseNumber
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdDuplicateHouseNumber", resourceCulture)!;
+        public static string HouseholdDuplicateHouseNumber {
+            get {
+                return ResourceManager.GetString("HouseholdDuplicateHouseNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Nomor KK '{0}' sudah terdaftar..
+        ///   Looks up a localized string similar to Nomor KK &apos;{0}&apos; sudah terdaftar..
         /// </summary>
-        public static string HouseholdDuplicateKk
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdDuplicateKk", resourceCulture)!;
+        public static string HouseholdDuplicateKk {
+            get {
+                return ResourceManager.GetString("HouseholdDuplicateKk", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nomor rumah wajib diisi..
         /// </summary>
-        public static string HouseholdEmptyHouseNumber
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdEmptyHouseNumber", resourceCulture)!;
+        public static string HouseholdEmptyHouseNumber {
+            get {
+                return ResourceManager.GetString("HouseholdEmptyHouseNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nomor KK wajib diisi..
         /// </summary>
-        public static string HouseholdEmptyKk
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdEmptyKk", resourceCulture)!;
+        public static string HouseholdEmptyKk {
+            get {
+                return ResourceManager.GetString("HouseholdEmptyKk", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Nomor KK '{0}' sudah digunakan rumah tangga lain..
+        ///   Looks up a localized string similar to Nomor KK &apos;{0}&apos; sudah digunakan rumah tangga lain..
         /// </summary>
-        public static string HouseholdFamilyCardNumberUsedByOther
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdFamilyCardNumberUsedByOther", resourceCulture)!;
+        public static string HouseholdFamilyCardNumberUsedByOther {
+            get {
+                return ResourceManager.GetString("HouseholdFamilyCardNumberUsedByOther", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Nomor rumah '{0}' sudah digunakan rumah tangga lain..
+        ///   Looks up a localized string similar to Nomor rumah &apos;{0}&apos; sudah digunakan rumah tangga lain..
         /// </summary>
-        public static string HouseholdHouseNumberUsedByOther
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdHouseNumberUsedByOther", resourceCulture)!;
+        public static string HouseholdHouseNumberUsedByOther {
+            get {
+                return ResourceManager.GetString("HouseholdHouseNumberUsedByOther", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Rumah tangga tidak ditemukan..
         /// </summary>
-        public static string HouseholdNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("HouseholdNotFound", resourceCulture)!;
+        public static string HouseholdNotFound {
+            get {
+                return ResourceManager.GetString("HouseholdNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Hanya pengajuan yang belum diproses yang bisa dibatalkan..
         /// </summary>
-        public static string LetterCannotCancel
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterCannotCancel", resourceCulture)!;
+        public static string LetterCannotCancel {
+            get {
+                return ResourceManager.GetString("LetterCannotCancel", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Instansi tujuan maksimal {0} karakter..
         /// </summary>
-        public static string LetterDestinationTooLong
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterDestinationTooLong", resourceCulture)!;
+        public static string LetterDestinationTooLong {
+            get {
+                return ResourceManager.GetString("LetterDestinationTooLong", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nomor registrasi surat wajib diisi..
         /// </summary>
-        public static string LetterEmptyNumber
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterEmptyNumber", resourceCulture)!;
+        public static string LetterEmptyNumber {
+            get {
+                return ResourceManager.GetString("LetterEmptyNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Alasan penolakan wajib diisi..
         /// </summary>
-        public static string LetterEmptyRejection
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterEmptyRejection", resourceCulture)!;
+        public static string LetterEmptyRejection {
+            get {
+                return ResourceManager.GetString("LetterEmptyRejection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Isi dokumen surat tidak boleh kosong..
         /// </summary>
-        public static string LetterEmptyRenderedContent
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterEmptyRenderedContent", resourceCulture)!;
+        public static string LetterEmptyRenderedContent {
+            get {
+                return ResourceManager.GetString("LetterEmptyRenderedContent", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to ID pengurus yang menyetujui tidak valid..
         /// </summary>
-        public static string LetterInvalidApprover
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterInvalidApprover", resourceCulture)!;
+        public static string LetterInvalidApprover {
+            get {
+                return ResourceManager.GetString("LetterInvalidApprover", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data warga wajib dipilih..
         /// </summary>
-        public static string LetterInvalidResident
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterInvalidResident", resourceCulture)!;
+        public static string LetterInvalidResident {
+            get {
+                return ResourceManager.GetString("LetterInvalidResident", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Hanya pengajuan berstatus menunggu yang bisa disetujui..
         /// </summary>
-        public static string LetterInvalidStatusForApproval
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterInvalidStatusForApproval", resourceCulture)!;
+        public static string LetterInvalidStatusForApproval {
+            get {
+                return ResourceManager.GetString("LetterInvalidStatusForApproval", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Status pengajuan surat tidak valid untuk ditolak..
         /// </summary>
-        public static string LetterInvalidStatusForRejection
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterInvalidStatusForRejection", resourceCulture)!;
+        public static string LetterInvalidStatusForRejection {
+            get {
+                return ResourceManager.GetString("LetterInvalidStatusForRejection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jenis surat tidak valid..
         /// </summary>
-        public static string LetterInvalidType
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterInvalidType", resourceCulture)!;
+        public static string LetterInvalidType {
+            get {
+                return ResourceManager.GetString("LetterInvalidType", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tanggal masa berlaku surat tidak boleh di masa lalu..
         /// </summary>
-        public static string LetterInvalidValidityDate
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterInvalidValidityDate", resourceCulture)!;
+        public static string LetterInvalidValidityDate {
+            get {
+                return ResourceManager.GetString("LetterInvalidValidityDate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Pengajuan surat tidak ditemukan..
         /// </summary>
-        public static string LetterNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterNotFound", resourceCulture)!;
+        public static string LetterNotFound {
+            get {
+                return ResourceManager.GetString("LetterNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nomor surat maksimal {0} karakter..
         /// </summary>
-        public static string LetterNumberTooLong
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterNumberTooLong", resourceCulture)!;
+        public static string LetterNumberTooLong {
+            get {
+                return ResourceManager.GetString("LetterNumberTooLong", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Maksud dan keperluan maksimal {0} karakter..
         /// </summary>
-        public static string LetterPurposeTooLong
-        {
-            get
-            {
-                return ResourceManager.GetString("LetterPurposeTooLong", resourceCulture)!;
+        public static string LetterPurposeTooLong {
+            get {
+                return ResourceManager.GetString("LetterPurposeTooLong", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Hanya pengajuan yang belum disetujui yang bisa dibatalkan..
         /// </summary>
-        public static string LoanCannotCancel
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanCannotCancel", resourceCulture)!;
+        public static string LoanCannotCancel {
+            get {
+                return ResourceManager.GetString("LoanCannotCancel", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Aset ini sudah ada di daftar peminjaman..
         /// </summary>
-        public static string LoanDuplicateItem
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanDuplicateItem", resourceCulture)!;
+        public static string LoanDuplicateItem {
+            get {
+                return ResourceManager.GetString("LoanDuplicateItem", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Daftar barang yang dipinjam tidak boleh kosong..
         /// </summary>
-        public static string LoanEmptyItems
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanEmptyItems", resourceCulture)!;
+        public static string LoanEmptyItems {
+            get {
+                return ResourceManager.GetString("LoanEmptyItems", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Masih ada barang pinjaman yang belum dicatat pengembaliannya..
         /// </summary>
-        public static string LoanIncompleteReturn
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanIncompleteReturn", resourceCulture)!;
+        public static string LoanIncompleteReturn {
+            get {
+                return ResourceManager.GetString("LoanIncompleteReturn", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to ID pengurus tidak valid..
         /// </summary>
-        public static string LoanInvalidApprover
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidApprover", resourceCulture)!;
+        public static string LoanInvalidApprover {
+            get {
+                return ResourceManager.GetString("LoanInvalidApprover", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data warga peminjam wajib dipilih..
         /// </summary>
-        public static string LoanInvalidBorrower
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidBorrower", resourceCulture)!;
+        public static string LoanInvalidBorrower {
+            get {
+                return ResourceManager.GetString("LoanInvalidBorrower", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tanggal kembali tidak boleh lebih awal dari tanggal pinjam..
         /// </summary>
-        public static string LoanInvalidDateRange
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidDateRange", resourceCulture)!;
+        public static string LoanInvalidDateRange {
+            get {
+                return ResourceManager.GetString("LoanInvalidDateRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jumlah barang yang dipinjam harus lebih dari 0..
         /// </summary>
-        public static string LoanInvalidItemQty
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidItemQty", resourceCulture)!;
+        public static string LoanInvalidItemQty {
+            get {
+                return ResourceManager.GetString("LoanInvalidItemQty", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nomor peminjaman wajib diisi (maksimal {0} karakter)..
         /// </summary>
-        public static string LoanInvalidNumber
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidNumber", resourceCulture)!;
+        public static string LoanInvalidNumber {
+            get {
+                return ResourceManager.GetString("LoanInvalidNumber", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Keperluan peminjaman wajib diisi (maksimal {0} karakter)..
         /// </summary>
-        public static string LoanInvalidPurpose
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidPurpose", resourceCulture)!;
+        public static string LoanInvalidPurpose {
+            get {
+                return ResourceManager.GetString("LoanInvalidPurpose", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Alasan penolakan wajib diisi (maksimal {0} karakter)..
         /// </summary>
-        public static string LoanInvalidRejection
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidRejection", resourceCulture)!;
+        public static string LoanInvalidRejection {
+            get {
+                return ResourceManager.GetString("LoanInvalidRejection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Status peminjaman tidak valid untuk disetujui..
         /// </summary>
-        public static string LoanInvalidStatusForApproval
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidStatusForApproval", resourceCulture)!;
+        public static string LoanInvalidStatusForApproval {
+            get {
+                return ResourceManager.GetString("LoanInvalidStatusForApproval", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Status peminjaman tidak valid untuk diselesaikan..
         /// </summary>
-        public static string LoanInvalidStatusForCompletion
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidStatusForCompletion", resourceCulture)!;
+        public static string LoanInvalidStatusForCompletion {
+            get {
+                return ResourceManager.GetString("LoanInvalidStatusForCompletion", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Hanya pengajuan baru yang bisa ditolak..
         /// </summary>
-        public static string LoanInvalidStatusForRejection
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanInvalidStatusForRejection", resourceCulture)!;
+        public static string LoanInvalidStatusForRejection {
+            get {
+                return ResourceManager.GetString("LoanInvalidStatusForRejection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Item hanya bisa diubah sebelum peminjaman disetujui..
         /// </summary>
-        public static string LoanItemEditLocked
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanItemEditLocked", resourceCulture)!;
+        public static string LoanItemEditLocked {
+            get {
+                return ResourceManager.GetString("LoanItemEditLocked", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Aset tidak ditemukan dalam transaksi peminjaman ini..
         /// </summary>
-        public static string LoanItemNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanItemNotFound", resourceCulture)!;
+        public static string LoanItemNotFound {
+            get {
+                return ResourceManager.GetString("LoanItemNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Aset tidak ditemukan dalam daftar peminjaman..
         /// </summary>
-        public static string LoanItemNotFoundInList
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanItemNotFoundInList", resourceCulture)!;
+        public static string LoanItemNotFoundInList {
+            get {
+                return ResourceManager.GetString("LoanItemNotFoundInList", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Item hanya bisa dihapus sebelum peminjaman disetujui..
         /// </summary>
-        public static string LoanItemRemoveLocked
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanItemRemoveLocked", resourceCulture)!;
+        public static string LoanItemRemoveLocked {
+            get {
+                return ResourceManager.GetString("LoanItemRemoveLocked", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Daftar aset yang dipinjam wajib diisi..
         /// </summary>
-        public static string LoanItemsRequired
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanItemsRequired", resourceCulture)!;
+        public static string LoanItemsRequired {
+            get {
+                return ResourceManager.GetString("LoanItemsRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Total barang kembali (baik + rusak) harus sama dengan jumlah pinjam..
         /// </summary>
-        public static string LoanMismatchReturnQty
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanMismatchReturnQty", resourceCulture)!;
+        public static string LoanMismatchReturnQty {
+            get {
+                return ResourceManager.GetString("LoanMismatchReturnQty", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Peminjaman harus disetujui terlebih dahulu sebelum barang diserahkan..
         /// </summary>
-        public static string LoanNotApproved
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanNotApproved", resourceCulture)!;
+        public static string LoanNotApproved {
+            get {
+                return ResourceManager.GetString("LoanNotApproved", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Barang hanya bisa dikembalikan jika statusnya sedang dipinjam..
         /// </summary>
-        public static string LoanNotBorrowed
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanNotBorrowed", resourceCulture)!;
+        public static string LoanNotBorrowed {
+            get {
+                return ResourceManager.GetString("LoanNotBorrowed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data peminjaman tidak ditemukan..
         /// </summary>
-        public static string LoanNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("LoanNotFound", resourceCulture)!;
+        public static string LoanNotFound {
+            get {
+                return ResourceManager.GetString("LoanNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Keterangan perawatan wajib diisi..
         /// </summary>
-        public static string MaintenanceEmptyDescription
-        {
-            get
-            {
-                return ResourceManager.GetString("MaintenanceEmptyDescription", resourceCulture)!;
+        public static string MaintenanceEmptyDescription {
+            get {
+                return ResourceManager.GetString("MaintenanceEmptyDescription", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jumlah unit wajib lebih dari 0..
         /// </summary>
-        public static string MaintenanceInvalidQty
-        {
-            get
-            {
-                return ResourceManager.GetString("MaintenanceInvalidQty", resourceCulture)!;
+        public static string MaintenanceInvalidQty {
+            get {
+                return ResourceManager.GetString("MaintenanceInvalidQty", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Biaya tidak boleh minus..
         /// </summary>
-        public static string MaintenanceNegativeCost
-        {
-            get
-            {
-                return ResourceManager.GetString("MaintenanceNegativeCost", resourceCulture)!;
+        public static string MaintenanceNegativeCost {
+            get {
+                return ResourceManager.GetString("MaintenanceNegativeCost", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jadwal ronda yang sudah selesai tidak bisa diubah..
         /// </summary>
-        public static string PatrolAlreadyCompleted
-        {
-            get
-            {
-                return ResourceManager.GetString("PatrolAlreadyCompleted", resourceCulture)!;
+        public static string PatrolAlreadyCompleted {
+            get {
+                return ResourceManager.GetString("PatrolAlreadyCompleted", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jadwal ronda untuk tanggal {0:dd/MM/yyyy} sudah dibuat..
         /// </summary>
-        public static string PatrolDuplicateDate
-        {
-            get
-            {
-                return ResourceManager.GetString("PatrolDuplicateDate", resourceCulture)!;
+        public static string PatrolDuplicateDate {
+            get {
+                return ResourceManager.GetString("PatrolDuplicateDate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Warga sudah terdaftar di jadwal ronda ini..
         /// </summary>
-        public static string PatrolDuplicateMember
-        {
-            get
-            {
-                return ResourceManager.GetString("PatrolDuplicateMember", resourceCulture)!;
+        public static string PatrolDuplicateMember {
+            get {
+                return ResourceManager.GetString("PatrolDuplicateMember", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nama regu siskamling wajib diisi (maksimal {0} karakter)..
         /// </summary>
-        public static string PatrolInvalidGroup
-        {
-            get
-            {
-                return ResourceManager.GetString("PatrolInvalidGroup", resourceCulture)!;
+        public static string PatrolInvalidGroup {
+            get {
+                return ResourceManager.GetString("PatrolInvalidGroup", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Warga tidak ditemukan dalam regu ini..
         /// </summary>
-        public static string PatrolMemberNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("PatrolMemberNotFound", resourceCulture)!;
+        public static string PatrolMemberNotFound {
+            get {
+                return ResourceManager.GetString("PatrolMemberNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Jadwal siskamling tidak ditemukan..
         /// </summary>
-        public static string PatrolNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("PatrolNotFound", resourceCulture)!;
+        public static string PatrolNotFound {
+            get {
+                return ResourceManager.GetString("PatrolNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Alasan penolakan wajib diisi..
         /// </summary>
-        public static string PaymentEmptyRejectionReason
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentEmptyRejectionReason", resourceCulture)!;
+        public static string PaymentEmptyRejectionReason {
+            get {
+                return ResourceManager.GetString("PaymentEmptyRejectionReason", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal pembayaran melebihi sisa tagihan..
         /// </summary>
-        public static string PaymentExceedsRemaining
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentExceedsRemaining", resourceCulture)!;
+        public static string PaymentExceedsRemaining {
+            get {
+                return ResourceManager.GetString("PaymentExceedsRemaining", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal pembayaran harus lebih dari 0..
         /// </summary>
-        public static string PaymentInvalidAmount
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentInvalidAmount", resourceCulture)!;
+        public static string PaymentInvalidAmount {
+            get {
+                return ResourceManager.GetString("PaymentInvalidAmount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tagihan wajib dipilih..
         /// </summary>
-        public static string PaymentInvalidBill
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentInvalidBill", resourceCulture)!;
+        public static string PaymentInvalidBill {
+            get {
+                return ResourceManager.GetString("PaymentInvalidBill", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Akun kas tujuan wajib dipilih..
         /// </summary>
-        public static string PaymentInvalidCashAccount
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentInvalidCashAccount", resourceCulture)!;
+        public static string PaymentInvalidCashAccount {
+            get {
+                return ResourceManager.GetString("PaymentInvalidCashAccount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Hanya pembayaran berstatus menunggu verifikasi yang bisa disetujui..
         /// </summary>
-        public static string PaymentInvalidStatusForApproval
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentInvalidStatusForApproval", resourceCulture)!;
+        public static string PaymentInvalidStatusForApproval {
+            get {
+                return ResourceManager.GetString("PaymentInvalidStatusForApproval", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Status pembayaran tidak valid untuk ditolak..
         /// </summary>
-        public static string PaymentInvalidStatusForRejection
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentInvalidStatusForRejection", resourceCulture)!;
+        public static string PaymentInvalidStatusForRejection {
+            get {
+                return ResourceManager.GetString("PaymentInvalidStatusForRejection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to ID verifikator tidak valid..
         /// </summary>
-        public static string PaymentInvalidVerifier
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentInvalidVerifier", resourceCulture)!;
+        public static string PaymentInvalidVerifier {
+            get {
+                return ResourceManager.GetString("PaymentInvalidVerifier", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data pembayaran tidak ditemukan..
         /// </summary>
-        public static string PaymentNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentNotFound", resourceCulture)!;
+        public static string PaymentNotFound {
+            get {
+                return ResourceManager.GetString("PaymentNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Masih ada pembayaran untuk tagihan ini yang menunggu verifikasi..
         /// </summary>
-        public static string PaymentPendingExists
-        {
-            get
-            {
-                return ResourceManager.GetString("PaymentPendingExists", resourceCulture)!;
+        public static string PaymentPendingExists {
+            get {
+                return ResourceManager.GetString("PaymentPendingExists", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Anda sudah memberikan suara pada polling ini..
         /// </summary>
-        public static string PollAlreadyVoted
-        {
-            get
-            {
-                return ResourceManager.GetString("PollAlreadyVoted", resourceCulture)!;
+        public static string PollAlreadyVoted {
+            get {
+                return ResourceManager.GetString("PollAlreadyVoted", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Polling sudah ditutup..
         /// </summary>
-        public static string PollClosed
-        {
-            get
-            {
-                return ResourceManager.GetString("PollClosed", resourceCulture)!;
+        public static string PollClosed {
+            get {
+                return ResourceManager.GetString("PollClosed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Pilihan polling tidak boleh duplikat..
         /// </summary>
-        public static string PollDuplicateOption
-        {
-            get
-            {
-                return ResourceManager.GetString("PollDuplicateOption", resourceCulture)!;
+        public static string PollDuplicateOption {
+            get {
+                return ResourceManager.GetString("PollDuplicateOption", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Teks pilihan polling wajib diisi..
         /// </summary>
-        public static string PollEmptyOption
-        {
-            get
-            {
-                return ResourceManager.GetString("PollEmptyOption", resourceCulture)!;
+        public static string PollEmptyOption {
+            get {
+                return ResourceManager.GetString("PollEmptyOption", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Pertanyaan polling wajib diisi..
         /// </summary>
-        public static string PollEmptyQuestion
-        {
-            get
-            {
-                return ResourceManager.GetString("PollEmptyQuestion", resourceCulture)!;
+        public static string PollEmptyQuestion {
+            get {
+                return ResourceManager.GetString("PollEmptyQuestion", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Minimal satu pilihan harus dipilih..
         /// </summary>
-        public static string PollEmptySelection
-        {
-            get
-            {
-                return ResourceManager.GetString("PollEmptySelection", resourceCulture)!;
+        public static string PollEmptySelection {
+            get {
+                return ResourceManager.GetString("PollEmptySelection", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Polling minimal harus memiliki 2 pilihan..
         /// </summary>
-        public static string PollInsufficientOptions
-        {
-            get
-            {
-                return ResourceManager.GetString("PollInsufficientOptions", resourceCulture)!;
+        public static string PollInsufficientOptions {
+            get {
+                return ResourceManager.GetString("PollInsufficientOptions", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Pilihan polling tidak valid..
         /// </summary>
-        public static string PollInvalidOption
-        {
-            get
-            {
-                return ResourceManager.GetString("PollInvalidOption", resourceCulture)!;
+        public static string PollInvalidOption {
+            get {
+                return ResourceManager.GetString("PollInvalidOption", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Pilihan hanya bisa ditambah saat polling berstatus Draft..
         /// </summary>
-        public static string PollLocked
-        {
-            get
-            {
-                return ResourceManager.GetString("PollLocked", resourceCulture)!;
+        public static string PollLocked {
+            get {
+                return ResourceManager.GetString("PollLocked", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data polling tidak ditemukan..
         /// </summary>
-        public static string PollNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("PollNotFound", resourceCulture)!;
+        public static string PollNotFound {
+            get {
+                return ResourceManager.GetString("PollNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Polling ini hanya memperbolehkan satu pilihan..
         /// </summary>
-        public static string PollSingleChoiceOnly
-        {
-            get
-            {
-                return ResourceManager.GetString("PollSingleChoiceOnly", resourceCulture)!;
+        public static string PollSingleChoiceOnly {
+            get {
+                return ResourceManager.GetString("PollSingleChoiceOnly", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Judul tagihan berulang wajib diisi..
         /// </summary>
-        public static string RecurringBillEmptyTitle
-        {
-            get
-            {
-                return ResourceManager.GetString("RecurringBillEmptyTitle", resourceCulture)!;
+        public static string RecurringBillEmptyTitle {
+            get {
+                return ResourceManager.GetString("RecurringBillEmptyTitle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Template iuran rutin sedang tidak aktif..
         /// </summary>
-        public static string RecurringBillInactive
-        {
-            get
-            {
-                return ResourceManager.GetString("RecurringBillInactive", resourceCulture)!;
+        public static string RecurringBillInactive {
+            get {
+                return ResourceManager.GetString("RecurringBillInactive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nominal tagihan harus lebih dari 0..
         /// </summary>
-        public static string RecurringBillInvalidAmount
-        {
-            get
-            {
-                return ResourceManager.GetString("RecurringBillInvalidAmount", resourceCulture)!;
+        public static string RecurringBillInvalidAmount {
+            get {
+                return ResourceManager.GetString("RecurringBillInvalidAmount", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Tanggal jatuh tempo harus antara tanggal 1 sampai 28..
         /// </summary>
-        public static string RecurringBillInvalidDueDay
-        {
-            get
-            {
-                return ResourceManager.GetString("RecurringBillInvalidDueDay", resourceCulture)!;
+        public static string RecurringBillInvalidDueDay {
+            get {
+                return ResourceManager.GetString("RecurringBillInvalidDueDay", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Template iuran rutin tidak ditemukan..
         /// </summary>
-        public static string RecurringBillNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("RecurringBillNotFound", resourceCulture)!;
+        public static string RecurringBillNotFound {
+            get {
+                return ResourceManager.GetString("RecurringBillNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data warga pemohon tidak ditemukan..
         /// </summary>
-        public static string ResidentApplicantNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentApplicantNotFound", resourceCulture)!;
+        public static string ResidentApplicantNotFound {
+            get {
+                return ResourceManager.GetString("ResidentApplicantNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data warga peminjam tidak ditemukan..
         /// </summary>
-        public static string ResidentBorrowerNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentBorrowerNotFound", resourceCulture)!;
+        public static string ResidentBorrowerNotFound {
+            get {
+                return ResourceManager.GetString("ResidentBorrowerNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to NIK {0} sudah terdaftar..
         /// </summary>
-        public static string ResidentDuplicateNik
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentDuplicateNik", resourceCulture)!;
+        public static string ResidentDuplicateNik {
+            get {
+                return ResourceManager.GetString("ResidentDuplicateNik", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nama warga wajib diisi..
         /// </summary>
-        public static string ResidentEmptyName
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentEmptyName", resourceCulture)!;
+        public static string ResidentEmptyName {
+            get {
+                return ResourceManager.GetString("ResidentEmptyName", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to NIK wajib diisi..
         /// </summary>
-        public static string ResidentEmptyNik
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentEmptyNik", resourceCulture)!;
+        public static string ResidentEmptyNik {
+            get {
+                return ResourceManager.GetString("ResidentEmptyNik", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Rumah tangga ini sudah memiliki Kepala Keluarga..
         /// </summary>
-        public static string ResidentHeadAlreadyExists
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentHeadAlreadyExists", resourceCulture)!;
+        public static string ResidentHeadAlreadyExists {
+            get {
+                return ResourceManager.GetString("ResidentHeadAlreadyExists", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warga yang dipilih berstatus tidak aktif..
+        /// </summary>
+        public static string ResidentInactive {
+            get {
+                return ResourceManager.GetString("ResidentInactive", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to ID rumah tangga tidak valid..
         /// </summary>
-        public static string ResidentInvalidHousehold
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentInvalidHousehold", resourceCulture)!;
+        public static string ResidentInvalidHousehold {
+            get {
+                return ResourceManager.GetString("ResidentInvalidHousehold", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to NIK harus terdiri dari 16 digit angka..
         /// </summary>
-        public static string ResidentInvalidNik
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentInvalidNik", resourceCulture)!;
+        public static string ResidentInvalidNik {
+            get {
+                return ResourceManager.GetString("ResidentInvalidNik", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Nama warga maksimal {0} karakter..
         /// </summary>
-        public static string ResidentNameTooLong
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentNameTooLong", resourceCulture)!;
+        public static string ResidentNameTooLong {
+            get {
+                return ResourceManager.GetString("ResidentNameTooLong", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to NIK {0} sudah digunakan warga lain..
         /// </summary>
-        public static string ResidentNikUsedByOther
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentNikUsedByOther", resourceCulture)!;
+        public static string ResidentNikUsedByOther {
+            get {
+                return ResourceManager.GetString("ResidentNikUsedByOther", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Warga belum terdaftar pada rumah tangga / Kartu Keluarga..
         /// </summary>
-        public static string ResidentNoHousehold
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentNoHousehold", resourceCulture)!;
+        public static string ResidentNoHousehold {
+            get {
+                return ResourceManager.GetString("ResidentNoHousehold", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data warga tidak ditemukan..
         /// </summary>
-        public static string ResidentNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentNotFound", resourceCulture)!;
+        public static string ResidentNotFound {
+            get {
+                return ResourceManager.GetString("ResidentNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Data warga petugas ronda tidak ditemukan..
         /// </summary>
-        public static string ResidentPatrolOfficerNotFound
-        {
-            get
-            {
-                return ResourceManager.GetString("ResidentPatrolOfficerNotFound", resourceCulture)!;
+        public static string ResidentPatrolOfficerNotFound {
+            get {
+                return ResourceManager.GetString("ResidentPatrolOfficerNotFound", resourceCulture);
             }
         }
     }

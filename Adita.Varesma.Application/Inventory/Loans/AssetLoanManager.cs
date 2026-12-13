@@ -1,45 +1,31 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Inventory.Loans;
-using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Inventory.Assets;
 using Adita.Varesma.Domain.Inventory.Loans;
 using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Inventory.Loans;
 
-public sealed class AssetLoanManager
+public sealed class AssetLoanManager(
+    IAssetLoanRepository loanRepository,
+    IRepository<Asset> assetRepository,
+    IRepository<Resident> residentRepository,
+    IAssetLoanQueryService loanQueryService,
+    ICurrentUser currentUser,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IAssetLoanRepository _loanRepository;
-    private readonly IRepository<Asset> _assetRepository;
-    private readonly IRepository<Resident> _residentRepository;
-    private readonly IAssetLoanQueryService _loanQueryService;
-    private readonly ICurrentUser _currentUser;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IAssetLoanRepository _loanRepository = loanRepository;
+    private readonly IRepository<Asset> _assetRepository = assetRepository;
+    private readonly IRepository<Resident> _residentRepository = residentRepository;
+    private readonly IAssetLoanQueryService _loanQueryService = loanQueryService;
+    private readonly ICurrentUser _currentUser = currentUser;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public AssetLoanManager(
-        IAssetLoanRepository loanRepository,
-        IRepository<Asset> assetRepository,
-        IRepository<Resident> residentRepository,
-        IAssetLoanQueryService loanQueryService,
-        ICurrentUser currentUser,
-        IUnitOfWork unitOfWork)
-    {
-        _loanRepository = loanRepository;
-        _assetRepository = assetRepository;
-        _residentRepository = residentRepository;
-        _loanQueryService = loanQueryService;
-        _currentUser = currentUser;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

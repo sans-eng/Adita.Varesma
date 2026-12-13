@@ -1,33 +1,23 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Abstractions.Community.Announcements;
 using Adita.Varesma.Domain.Community.Announcements;
 using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Community.Announcements;
 
-public sealed class AnnouncementManager
+public sealed class AnnouncementManager(
+    IRepository<Announcement> announcementRepository,
+    ICurrentUser currentUser,
+    IUnitOfWork unitOfWork) : IAnnouncementManager
 {
     #region Private Fields
 
-    private readonly IRepository<Announcement> _announcementRepository;
-    private readonly ICurrentUser _currentUser;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<Announcement> _announcementRepository = announcementRepository;
+    private readonly ICurrentUser _currentUser = currentUser;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public AnnouncementManager(
-        IRepository<Announcement> announcementRepository,
-        ICurrentUser currentUser,
-        IUnitOfWork unitOfWork)
-    {
-        _announcementRepository = announcementRepository;
-        _currentUser = currentUser;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 
@@ -69,7 +59,10 @@ public sealed class AnnouncementManager
         await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task TogglePinAsync(Guid id, bool isPinned, CancellationToken cancellationToken = default)
+    public async Task TogglePinAsync(
+        Guid id,
+        bool isPinned,
+        CancellationToken cancellationToken = default)
     {
         var announcement = await _announcementRepository.GetByIdAsync(id, cancellationToken)
             ?? throw new DomainException(DomainMessages.AnnouncementNotFound, DomainExceptionCodes.AnnouncementNotFound);
@@ -78,7 +71,9 @@ public sealed class AnnouncementManager
         await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task DeleteAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(
+        Guid id,
+        CancellationToken cancellationToken = default)
     {
         var announcement = await _announcementRepository.GetByIdAsync(id, cancellationToken)
             ?? throw new DomainException(DomainMessages.AnnouncementNotFound, DomainExceptionCodes.AnnouncementNotFound);

@@ -1,0 +1,31 @@
+﻿using Adita.Varesma.Application.Residency.Households;
+
+namespace Adita.Varesma.Application.Abstractions.Residency;
+
+public interface IHouseholdQueryService
+{
+    #region Methods
+
+    Task<PagedResult<HouseholdListItemDto>> GetPagedAsync(
+        HouseholdQueryFilter filter,
+        CancellationToken cancellationToken = default);
+
+    Task<HouseholdDetailDto?> GetDetailByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> ExistsByHouseNumberAsync(
+        string houseNumber,
+        Guid? excludeId = null,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> ExistsByFamilyCardNumberAsync(
+        string familyCardNumber,
+        Guid? excludeId = null,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Guid>> GetActiveHouseholdIdsAsync(
+        CancellationToken cancellationToken = default);
+
+    #endregion Methods
+}

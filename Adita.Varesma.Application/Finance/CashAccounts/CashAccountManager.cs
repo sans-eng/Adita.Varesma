@@ -5,29 +5,18 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Finance.CashAccounts;
 
-public sealed class CashAccountManager
+public sealed class CashAccountManager(
+    IRepository<CashAccount> cashAccountRepository,
+    IRepository<CashBookEntry> cashBookRepository,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IRepository<CashAccount> _cashAccountRepository;
-    private readonly IRepository<CashBookEntry> _cashBookRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<CashAccount> _cashAccountRepository = cashAccountRepository;
+    private readonly IRepository<CashBookEntry> _cashBookRepository = cashBookRepository;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public CashAccountManager(
-        IRepository<CashAccount> cashAccountRepository,
-        IRepository<CashBookEntry> cashBookRepository,
-        IUnitOfWork unitOfWork)
-    {
-        _cashAccountRepository = cashAccountRepository;
-        _cashBookRepository = cashBookRepository;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

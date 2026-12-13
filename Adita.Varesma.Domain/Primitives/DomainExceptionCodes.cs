@@ -145,6 +145,11 @@
         public const string ResidentInvalidNik = "RESIDENT.INVALID_NIK";
         public const string ResidentNameTooLong = "RESIDENT.NAME_TOO_LONG";
         public const string ResidentNoHousehold = "RESIDENT.NO_HOUSEHOLD";
-        public const string ResidentNotFound = "RESIDENT.NOT_FOUND";
+        public const string ResidentNotFound = "RESIDENT_NOT_FOUND";
+        public const string ResidentInactive = "RESIDENT_INACTIVE";
+        public const string CommitteePositionRequired = "COMMITTEE_POSITION_REQUIRED";
+        public const string CommitteePeriodRequired = "COMMITTEE_PERIOD_REQUIRED";
+        public const string CommitteeMemberAlreadyAssigned = "COMMITTEE_MEMBER_ALREADY_ASSIGNED";
+        public const string CommitteeMemberNotFound = "COMMITTEE_MEMBER_NOT_FOUND";
     }
 }

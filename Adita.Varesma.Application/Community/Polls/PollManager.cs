@@ -6,35 +6,22 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Community.Polls;
 
-public sealed class PollManager
+public sealed class PollManager(
+    IPollRepository pollRepository,
+    IRepository<PollVote> voteRepository,
+    IPollQueryService pollQueryService,
+    ICurrentUser currentUser,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IPollRepository _pollRepository;
-    private readonly IRepository<PollVote> _voteRepository;
-    private readonly IPollQueryService _pollQueryService;
-    private readonly ICurrentUser _currentUser;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IPollRepository _pollRepository = pollRepository;
+    private readonly IRepository<PollVote> _voteRepository = voteRepository;
+    private readonly IPollQueryService _pollQueryService = pollQueryService;
+    private readonly ICurrentUser _currentUser = currentUser;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public PollManager(
-        IPollRepository pollRepository,
-        IRepository<PollVote> voteRepository,
-        IPollQueryService pollQueryService,
-        ICurrentUser currentUser,
-        IUnitOfWork unitOfWork)
-    {
-        _pollRepository = pollRepository;
-        _voteRepository = voteRepository;
-        _pollQueryService = pollQueryService;
-        _currentUser = currentUser;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

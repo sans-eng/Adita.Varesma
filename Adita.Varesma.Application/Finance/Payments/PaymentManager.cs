@@ -8,38 +8,24 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Finance.Payments;
 
-public sealed class PaymentManager
+public sealed class PaymentManager(
+    IRepository<Payment> paymentRepository,
+    IRepository<Bill> billRepository,
+    IRepository<CashAccount> cashAccountRepository,
+    IPaymentQueryService paymentQueryService,
+    ICurrentUser currentUser,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IRepository<Payment> _paymentRepository;
-    private readonly IRepository<Bill> _billRepository;
-    private readonly IRepository<CashAccount> _cashAccountRepository;
-    private readonly IPaymentQueryService _paymentQueryService;
-    private readonly ICurrentUser _currentUser;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<Payment> _paymentRepository = paymentRepository;
+    private readonly IRepository<Bill> _billRepository = billRepository;
+    private readonly IRepository<CashAccount> _cashAccountRepository = cashAccountRepository;
+    private readonly IPaymentQueryService _paymentQueryService = paymentQueryService;
+    private readonly ICurrentUser _currentUser = currentUser;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public PaymentManager(
-        IRepository<Payment> paymentRepository,
-        IRepository<Bill> billRepository,
-        IRepository<CashAccount> cashAccountRepository,
-        IPaymentQueryService paymentQueryService,
-        ICurrentUser currentUser,
-        IUnitOfWork unitOfWork)
-    {
-        _paymentRepository = paymentRepository;
-        _billRepository = billRepository;
-        _cashAccountRepository = cashAccountRepository;
-        _paymentQueryService = paymentQueryService;
-        _currentUser = currentUser;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 

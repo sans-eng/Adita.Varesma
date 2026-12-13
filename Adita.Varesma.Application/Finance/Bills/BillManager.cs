@@ -1,45 +1,31 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Finance.Bills;
-using Adita.Varesma.Application.Abstractions.Households;
+using Adita.Varesma.Application.Abstractions.Residency;
 using Adita.Varesma.Domain.Finance.Bills;
-using Adita.Varesma.Domain.Households;
 using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Finance.Bills;
 
-public sealed class BillManager
+public sealed class BillManager(
+    IRepository<Bill> billRepository,
+    IRepository<RecurringBill> recurringBillRepository,
+    IRepository<Household> householdRepository,
+    IBillQueryService billQueryService,
+    IHouseholdQueryService householdQueryService,
+    IUnitOfWork unitOfWork)
 {
     #region Private Fields
 
-    private readonly IRepository<Bill> _billRepository;
-    private readonly IRepository<RecurringBill> _recurringBillRepository;
-    private readonly IRepository<Household> _householdRepository;
-    private readonly IBillQueryService _billQueryService;
-    private readonly IHouseholdQueryService _householdQueryService;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<Bill> _billRepository = billRepository;
+    private readonly IRepository<RecurringBill> _recurringBillRepository = recurringBillRepository;
+    private readonly IRepository<Household> _householdRepository = householdRepository;
+    private readonly IBillQueryService _billQueryService = billQueryService;
+    private readonly IHouseholdQueryService _householdQueryService = householdQueryService;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
-
-    #region Constructors
-
-    public BillManager(
-        IRepository<Bill> billRepository,
-        IRepository<RecurringBill> recurringBillRepository,
-        IRepository<Household> householdRepository,
-        IBillQueryService billQueryService,
-        IHouseholdQueryService householdQueryService,
-        IUnitOfWork unitOfWork)
-    {
-        _billRepository = billRepository;
-        _recurringBillRepository = recurringBillRepository;
-        _householdRepository = householdRepository;
-        _billQueryService = billQueryService;
-        _householdQueryService = householdQueryService;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
 
     #region Public Methods
 
