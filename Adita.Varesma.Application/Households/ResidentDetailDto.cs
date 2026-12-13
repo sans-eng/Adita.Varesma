@@ -5,7 +5,7 @@ namespace Adita.Varesma.Application.Households
     public sealed record ResidentDetailDto(
       Guid Id,
       string FullName,
-      string Nik,
+      string NationalId,
       FamilyRole Role,
       Guid? HouseholdId,
       string? HouseNumber,
