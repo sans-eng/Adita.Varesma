@@ -1,4 +1,6 @@
-﻿namespace Adita.Varesma.Domain.Community.Announcements
+﻿using Adita.Varesma.Domain.Community.Announcements;
+
+namespace Adita.Varesma.Application.Community.Announcements
 {
     public sealed record AnnouncementQueryFilter(
         int Page = 1,
