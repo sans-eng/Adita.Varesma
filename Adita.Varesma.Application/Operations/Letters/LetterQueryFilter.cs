@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Operations.Letters;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Operations.Letters;
 
 namespace Adita.Varesma.Application.Operations.Letters;
 
@@ -15,4 +16,4 @@ public sealed record LetterQueryFilter(
     DateOnly? ValidUntilTo = null,
     bool? IsExpired = null,
     string? LetterNumber = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

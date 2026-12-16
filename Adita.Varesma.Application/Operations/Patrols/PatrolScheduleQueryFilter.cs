@@ -1,4 +1,6 @@
-﻿namespace Adita.Varesma.Application.Operations.Patrols;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+
+namespace Adita.Varesma.Application.Operations.Patrols;
 
 public sealed record PatrolScheduleQueryFilter(
     int Page = 1,
@@ -8,4 +10,4 @@ public sealed record PatrolScheduleQueryFilter(
     bool? IsCompleted = null,
     Guid? ResidentId = null,
     string? GroupName = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

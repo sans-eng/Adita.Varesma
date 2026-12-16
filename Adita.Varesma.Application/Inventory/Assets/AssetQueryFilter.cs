@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Inventory.Assets;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Inventory.Assets;
 
 namespace Adita.Varesma.Application.Inventory.Assets;
 
@@ -12,4 +13,4 @@ public sealed record AssetQueryFilter(
     string? Code = null,
     string? Name = null,
     string? StorageLocation = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

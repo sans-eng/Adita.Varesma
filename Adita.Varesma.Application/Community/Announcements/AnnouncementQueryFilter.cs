@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Community.Announcements;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Community.Announcements;
 
 namespace Adita.Varesma.Application.Community.Announcements
 {
@@ -10,5 +11,5 @@ namespace Adita.Varesma.Application.Community.Announcements
         bool? IsPinned = null,
         DateTime? PublishedFromUtc = null,
         DateTime? PublishedToUtc = null,
-        string? Search = null);
+        string? Search = null) : IPaginatedFilter;
 }

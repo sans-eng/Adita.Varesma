@@ -1,4 +1,6 @@
-﻿namespace Adita.Varesma.Application.Finance.Expenses;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+
+namespace Adita.Varesma.Application.Finance.Expenses;
 
 public sealed record ExpenseQueryFilter(
     int Page = 1,
@@ -12,4 +14,4 @@ public sealed record ExpenseQueryFilter(
     decimal? MinAmount = null,
     decimal? MaxAmount = null,
     bool? HasReceipt = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

@@ -1,4 +1,6 @@
-﻿namespace Adita.Varesma.Application.Community.Events
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+
+namespace Adita.Varesma.Application.Community.Events
 {
     public sealed record CommunityEventQueryFilter(
         int Page = 1,
@@ -8,5 +10,5 @@
         DateTime? StartAtUtc = null,
         DateTime? EndAtUtc = null,
         bool? IsCanceled = null,
-        string? Search = null);
+        string? Search = null) : IPaginatedFilter;
 }

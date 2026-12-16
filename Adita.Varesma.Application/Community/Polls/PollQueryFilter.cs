@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Community.Polls;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Community.Polls;
 
 namespace Adita.Varesma.Application.Community.Polls;
 
@@ -10,4 +11,4 @@ public sealed record PollQueryFilter(
     DateTime? ClosesFromUtc = null,
     DateTime? ClosesToUtc = null,
     int? MinTotalVotes = null,
-    int? MaxTotalVotes = null);
+    int? MaxTotalVotes = null) : IPaginatedFilter;

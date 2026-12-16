@@ -1,4 +1,6 @@
-﻿namespace Adita.Varesma.Application.Residency.ComiteeMembers;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+
+namespace Adita.Varesma.Application.Residency.ComiteeMembers;
 
 public sealed record CommitteeMemberQueryFilter(
     int Page = 1,
@@ -7,4 +9,4 @@ public sealed record CommitteeMemberQueryFilter(
     string? Position = null,
     string? Period = null,
     bool? IsActive = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

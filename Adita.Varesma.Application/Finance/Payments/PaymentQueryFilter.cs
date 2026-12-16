@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Finance.Payments;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Finance.Payments;
 
 namespace Adita.Varesma.Application.Finance.Payments;
 
@@ -14,4 +15,4 @@ public sealed record PaymentQueryFilter(
     DateTime? PaidToUtc = null,
     decimal? MinAmount = null,
     decimal? MaxAmount = null,
-    bool? HasProof = null);
+    bool? HasProof = null) : IPaginatedFilter;

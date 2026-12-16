@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Inventory.Loans;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Inventory.Loans;
 
 namespace Adita.Varesma.Application.Inventory.Loans;
 
@@ -14,4 +15,4 @@ public sealed record AssetLoanQueryFilter(
     bool? IsOverdue = null,
     string? LoanNumber = null,
     string? Purpose = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Finance.Bills;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Finance.Bills;
 
 namespace Adita.Varesma.Application.Finance.Bills;
 
@@ -17,4 +18,4 @@ public sealed record BillQueryFilter(
     DateOnly? DueDateTo = null,
     decimal? MinAmount = null,
     decimal? MaxAmount = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

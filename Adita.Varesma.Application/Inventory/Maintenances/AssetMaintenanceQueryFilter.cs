@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Inventory.Maintenances;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Inventory.Maintenances;
 
 namespace Adita.Varesma.Application.Inventory.Maintenances;
 
@@ -13,4 +14,4 @@ public sealed record AssetMaintenanceQueryFilter(
     decimal? MinCost = null,
     decimal? MaxCost = null,
     string? Description = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

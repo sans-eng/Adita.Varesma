@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Residency;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Residency;
 
 namespace Adita.Varesma.Application.Residency.Households;
 
@@ -9,4 +10,4 @@ public sealed record HouseholdQueryFilter(
     string? FamilyCardNumber = null,
     OccupancyStatus? OccupancyStatus = null,
     bool? IsActive = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;

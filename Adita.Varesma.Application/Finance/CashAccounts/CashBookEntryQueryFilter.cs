@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Finance.CashAccounts;
+﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Domain.Finance.CashAccounts;
 
 namespace Adita.Varesma.Application.Finance.CashAccounts;
 
@@ -13,4 +14,4 @@ public sealed record CashBookEntryQueryFilter(
     decimal? MaxAmount = null,
     string? ReferenceCode = null,
     string? Description = null,
-    string? Search = null);
+    string? Search = null) : IPaginatedFilter;
