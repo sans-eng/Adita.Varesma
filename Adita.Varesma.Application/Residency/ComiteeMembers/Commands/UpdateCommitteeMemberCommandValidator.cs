@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Residency.ComiteeMembers.Commands;
 
@@ -9,15 +10,15 @@ public sealed class UpdateCommitteeMemberCommandValidator : AbstractValidator<Up
     public UpdateCommitteeMemberCommandValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("ID pengurus wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.CommitteeMemberIdIsRequired);
 
         RuleFor(x => x.Position)
-            .NotEmpty().WithMessage("Jabatan pengurus wajib diisi.")
-            .MaximumLength(100).WithMessage("Jabatan pengurus maksimal 100 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.PositionIsRequired)
+            .MaximumLength(100).WithMessage(ValidationMessages.PositionExceedMaxLength);
 
         RuleFor(x => x.Period)
-            .NotEmpty().WithMessage("Periode kepengurusan wajib diisi.")
-            .MaximumLength(50).WithMessage("Periode kepengurusan maksimal 50 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.PeriodIsRequired)
+            .MaximumLength(50).WithMessage(ValidationMessages.PeriodExceedMaxLength);
     }
 
     #endregion Constructors

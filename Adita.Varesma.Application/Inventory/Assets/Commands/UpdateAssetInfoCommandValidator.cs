@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Inventory.Assets.Commands;
 
@@ -9,21 +10,21 @@ public sealed class UpdateAssetInfoCommandValidator : AbstractValidator<UpdateAs
     public UpdateAssetInfoCommandValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("ID aset wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.AssetIdIsRequired);
 
         RuleFor(x => x.Name)
-            .NotEmpty().WithMessage("Nama aset wajib diisi.")
-            .MaximumLength(150).WithMessage("Nama aset maksimal 150 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.AssetNameIsRequired)
+            .MaximumLength(150).WithMessage(ValidationMessages.AssetNameExceedMaxLength);
 
         RuleFor(x => x.Category)
-            .IsInEnum().WithMessage("Kategori aset tidak valid.");
+            .IsInEnum().WithMessage(ValidationMessages.InvalidAssetCategory);
 
         RuleFor(x => x.StorageLocation)
-            .MaximumLength(200).WithMessage("Lokasi penyimpanan maksimal 200 karakter.")
+            .MaximumLength(200).WithMessage(ValidationMessages.StorageLocationExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.StorageLocation));
 
         RuleFor(x => x.PhotoPath)
-            .MaximumLength(500).WithMessage("Path foto maksimal 500 karakter.")
+            .MaximumLength(500).WithMessage(ValidationMessages.PhotoPathExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.PhotoPath));
     }
 

@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Community.Announcements.Commands;
 
@@ -9,21 +10,21 @@ public sealed class UpdateAnnouncementCommandValidator : AbstractValidator<Updat
     public UpdateAnnouncementCommandValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("ID pengumuman wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.AnnouncementIdIsRequired);
 
         RuleFor(x => x.Title)
-            .NotEmpty().WithMessage("Judul pengumuman wajib diisi.")
-            .MaximumLength(150).WithMessage("Judul pengumuman maksimal 150 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.AnnouncementTitleIsRequired)
+            .MaximumLength(150).WithMessage(ValidationMessages.AnnouncementTitleExceedMaxLength);
 
         RuleFor(x => x.Content)
-            .NotEmpty().WithMessage("Isi pengumuman wajib diisi.")
-            .MaximumLength(5000).WithMessage("Isi pengumuman maksimal 5000 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.AnnouncementContentIsRequired)
+            .MaximumLength(5000).WithMessage(ValidationMessages.AnnouncementContentExceedMaxLength);
 
         RuleFor(x => x.Category)
-            .IsInEnum().WithMessage("Kategori pengumuman tidak valid.");
+            .IsInEnum().WithMessage(ValidationMessages.InvalidAnnouncementCategory);
 
         RuleFor(x => x.AttachmentPath)
-            .MaximumLength(500).WithMessage("Path lampiran maksimal 500 karakter.")
+            .MaximumLength(500).WithMessage(ValidationMessages.AttachmentPathExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.AttachmentPath));
     }
 

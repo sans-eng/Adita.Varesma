@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Community.Polls.Commands;
 
@@ -9,13 +10,13 @@ public sealed class CastPollVoteCommandValidator : AbstractValidator<CastPollVot
     public CastPollVoteCommandValidator()
     {
         RuleFor(x => x.PollId)
-            .NotEmpty().WithMessage("ID polling wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.PollIdIsRequired);
 
         RuleFor(x => x.SelectedOptionIds)
-            .NotEmpty().WithMessage("Minimal harus memilih 1 opsi.");
+            .NotEmpty().WithMessage(ValidationMessages.PollOptionSelectionIsRequired);
 
         RuleForEach(x => x.SelectedOptionIds)
-            .NotEmpty().WithMessage("ID opsi polling tidak valid.");
+            .NotEmpty().WithMessage(ValidationMessages.InvalidPollOptionId);
     }
 
     #endregion Constructors

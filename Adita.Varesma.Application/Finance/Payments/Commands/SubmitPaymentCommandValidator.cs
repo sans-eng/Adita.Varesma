@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Finance.Payments.Commands;
 
@@ -9,19 +10,19 @@ public sealed class SubmitPaymentCommandValidator : AbstractValidator<SubmitPaym
     public SubmitPaymentCommandValidator()
     {
         RuleFor(x => x.BillId)
-            .NotEmpty().WithMessage("ID tagihan wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.BillIdIsRequired);
 
         RuleFor(x => x.CashAccountId)
-            .NotEmpty().WithMessage("ID akun kas wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.CashAccountIdIsRequired);
 
         RuleFor(x => x.Amount)
-            .GreaterThan(0).WithMessage("Nominal pembayaran harus lebih dari 0.");
+            .GreaterThan(0).WithMessage(ValidationMessages.PaymentAmountMustBeGreaterThanZero);
 
         RuleFor(x => x.Method)
-            .IsInEnum().WithMessage("Metode pembayaran tidak valid.");
+            .IsInEnum().WithMessage(ValidationMessages.InvalidPaymentMethod);
 
         RuleFor(x => x.ProofImagePath)
-            .MaximumLength(500).WithMessage("Path bukti pembayaran maksimal 500 karakter.")
+            .MaximumLength(500).WithMessage(ValidationMessages.PaymentProofPathExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.ProofImagePath));
     }
 

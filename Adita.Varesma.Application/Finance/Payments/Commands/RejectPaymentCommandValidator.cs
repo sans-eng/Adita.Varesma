@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Finance.Payments.Commands;
 
@@ -9,11 +10,11 @@ public sealed class RejectPaymentCommandValidator : AbstractValidator<RejectPaym
     public RejectPaymentCommandValidator()
     {
         RuleFor(x => x.PaymentId)
-            .NotEmpty().WithMessage("ID pembayaran wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.PaymentIdIsRequired);
 
         RuleFor(x => x.Reason)
-            .NotEmpty().WithMessage("Alasan penolakan wajib diisi.")
-            .MaximumLength(500).WithMessage("Alasan penolakan maksimal 500 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.RejectionReasonIsRequired)
+            .MaximumLength(500).WithMessage(ValidationMessages.RejectionReasonExceedMaxLength);
     }
 
     #endregion Constructors

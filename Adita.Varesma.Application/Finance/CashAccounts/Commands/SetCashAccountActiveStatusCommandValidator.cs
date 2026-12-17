@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Finance.CashAccounts.Commands;
 
@@ -9,7 +10,7 @@ public sealed class SetCashAccountActiveStatusCommandValidator : AbstractValidat
     public SetCashAccountActiveStatusCommandValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("ID akun kas wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.CashAccountIdIsRequired);
     }
 
     #endregion Constructors

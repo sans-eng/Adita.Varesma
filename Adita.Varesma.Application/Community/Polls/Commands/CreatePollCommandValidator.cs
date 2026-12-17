@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Community.Polls.Commands;
 
@@ -9,24 +10,24 @@ public sealed class CreatePollCommandValidator : AbstractValidator<CreatePollCom
     public CreatePollCommandValidator()
     {
         RuleFor(x => x.Question)
-            .NotEmpty().WithMessage("Pertanyaan polling wajib diisi.")
-            .MaximumLength(300).WithMessage("Pertanyaan polling maksimal 300 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.PollQuestionIsRequired)
+            .MaximumLength(300).WithMessage(ValidationMessages.PollQuestionExceedMaxLength);
 
         RuleFor(x => x.ClosesAtUtc)
             .GreaterThan(DateTime.UtcNow)
-            .WithMessage("Waktu penutupan polling harus di masa mendatang.");
+            .WithMessage(ValidationMessages.PollClosesAtMustBeInTheFuture);
 
         RuleFor(x => x.OptionLabels)
-            .NotEmpty().WithMessage("Pilihan polling wajib diisi.")
+            .NotEmpty().WithMessage(ValidationMessages.PollOptionsAreRequired)
             .Must(options => options.Count >= 2)
-            .WithMessage("Polling minimal harus memiliki 2 pilihan.");
+            .WithMessage(ValidationMessages.PollMinimumOptions);
 
         RuleForEach(x => x.OptionLabels)
-            .NotEmpty().WithMessage("Teks pilihan polling tidak boleh kosong.")
-            .MaximumLength(150).WithMessage("Teks pilihan polling maksimal 150 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.PollOptionTextMustNotBeEmpty)
+            .MaximumLength(150).WithMessage(ValidationMessages.PollOptionTextExceedMaxLength);
 
         RuleFor(x => x.Description)
-            .MaximumLength(2000).WithMessage("Deskripsi polling maksimal 2000 karakter.")
+            .MaximumLength(2000).WithMessage(ValidationMessages.PollDescriptionExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.Description));
     }
 

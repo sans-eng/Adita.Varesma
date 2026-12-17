@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Finance.Payments.Commands;
 
@@ -9,7 +10,7 @@ public sealed class VerifyPaymentCommandValidator : AbstractValidator<VerifyPaym
     public VerifyPaymentCommandValidator()
     {
         RuleFor(x => x.PaymentId)
-            .NotEmpty().WithMessage("ID pembayaran wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.PaymentIdIsRequired);
     }
 
     #endregion Constructors

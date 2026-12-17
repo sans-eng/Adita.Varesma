@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Residency.Residents.Commands;
 
@@ -9,7 +10,7 @@ public sealed class RemoveResidentFromHouseholdCommandValidator : AbstractValida
     public RemoveResidentFromHouseholdCommandValidator()
     {
         RuleFor(x => x.ResidentId)
-            .NotEmpty().WithMessage("ID warga wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.ResidentIdIsRequired);
     }
 
     #endregion Constructors

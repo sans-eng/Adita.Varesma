@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Operations.Patrols.Commands;
 
@@ -9,16 +10,16 @@ public sealed class RecordPatrolAttendanceCommandValidator : AbstractValidator<R
     public RecordPatrolAttendanceCommandValidator()
     {
         RuleFor(x => x.ScheduleId)
-            .NotEmpty().WithMessage("ID jadwal ronda wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.PatrolScheduleIdIsRequired);
 
         RuleFor(x => x.ResidentId)
-            .NotEmpty().WithMessage("ID warga wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.ResidentIdIsRequired);
 
         RuleFor(x => x.Status)
-            .IsInEnum().WithMessage("Status kehadiran ronda tidak valid.");
+            .IsInEnum().WithMessage(ValidationMessages.InvalidPatrolAttendanceStatus);
 
         RuleFor(x => x.Note)
-            .MaximumLength(300).WithMessage("Catatan kehadiran maksimal 300 karakter.")
+            .MaximumLength(300).WithMessage(ValidationMessages.AttendanceNoteExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.Note));
     }
 

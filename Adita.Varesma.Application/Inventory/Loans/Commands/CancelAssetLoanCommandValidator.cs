@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Inventory.Loans.Commands;
 
@@ -9,7 +10,7 @@ public sealed class CancelAssetLoanCommandValidator : AbstractValidator<CancelAs
     public CancelAssetLoanCommandValidator()
     {
         RuleFor(x => x.LoanId)
-            .NotEmpty().WithMessage("ID peminjaman wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.LoanIdIsRequired);
     }
 
     #endregion Constructors

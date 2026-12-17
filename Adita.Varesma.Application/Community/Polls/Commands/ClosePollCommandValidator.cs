@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Community.Polls.Commands;
 
@@ -9,7 +10,7 @@ public sealed class ClosePollCommandValidator : AbstractValidator<ClosePollComma
     public ClosePollCommandValidator()
     {
         RuleFor(x => x.PollId)
-            .NotEmpty().WithMessage("ID polling wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.PollIdIsRequired);
     }
 
     #endregion Constructors

@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Finance.Bills.Commands;
 
@@ -9,7 +10,7 @@ public sealed class CancelBillCommandValidator : AbstractValidator<CancelBillCom
     public CancelBillCommandValidator()
     {
         RuleFor(x => x.BillId)
-            .NotEmpty().WithMessage("ID tagihan wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.BillIdIsRequired);
     }
 
     #endregion Constructors

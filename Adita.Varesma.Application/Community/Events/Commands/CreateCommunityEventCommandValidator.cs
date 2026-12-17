@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Community.Events.Commands;
 
@@ -9,24 +10,24 @@ public sealed class CreateCommunityEventCommandValidator : AbstractValidator<Cre
     public CreateCommunityEventCommandValidator()
     {
         RuleFor(x => x.Title)
-            .NotEmpty().WithMessage("Judul kegiatan wajib diisi.")
-            .MaximumLength(150).WithMessage("Judul kegiatan maksimal 150 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.EventTitleIsRequired)
+            .MaximumLength(150).WithMessage(ValidationMessages.EventTitleExceedMaxLength);
 
         RuleFor(x => x.Description)
-            .NotEmpty().WithMessage("Deskripsi kegiatan wajib diisi.")
-            .MaximumLength(3000).WithMessage("Deskripsi kegiatan maksimal 3000 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.EventDescriptionIsRequired)
+            .MaximumLength(3000).WithMessage(ValidationMessages.EventDescriptionExceedMaxLength);
 
         RuleFor(x => x.Location)
-            .NotEmpty().WithMessage("Lokasi kegiatan wajib diisi.")
-            .MaximumLength(200).WithMessage("Lokasi kegiatan maksimal 200 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.EventLocationIsRequired)
+            .MaximumLength(200).WithMessage(ValidationMessages.EventLocationExceedMaxLength);
 
         RuleFor(x => x.StartAtUtc)
-            .NotEmpty().WithMessage("Waktu mulai kegiatan wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.EventStartAtIsRequired);
 
         RuleFor(x => x.EndAtUtc)
             .GreaterThan(x => x.StartAtUtc)
             .When(x => x.EndAtUtc.HasValue)
-            .WithMessage("Waktu selesai kegiatan harus setelah waktu mulai.");
+            .WithMessage(ValidationMessages.EventEndAtMustBeAfterStartAt);
     }
 
     #endregion Constructors

@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Inventory.Maintenances.Commands;
 
@@ -9,24 +10,24 @@ public sealed class RecordAssetMaintenanceCommandValidator : AbstractValidator<R
     public RecordAssetMaintenanceCommandValidator()
     {
         RuleFor(x => x.AssetId)
-            .NotEmpty().WithMessage("ID aset wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.AssetIdIsRequired);
 
         RuleFor(x => x.Type)
-            .IsInEnum().WithMessage("Jenis pemeliharaan tidak valid.");
+            .IsInEnum().WithMessage(ValidationMessages.InvalidMaintenanceType);
 
         RuleFor(x => x.Quantity)
-            .GreaterThan(0).WithMessage("Jumlah unit aset harus lebih dari 0.");
+            .GreaterThan(0).WithMessage(ValidationMessages.MaintenanceQuantityMustBeGreaterThanZero);
 
         RuleFor(x => x.Cost)
-            .GreaterThanOrEqualTo(0).WithMessage("Biaya pemeliharaan tidak boleh negatif.");
+            .GreaterThanOrEqualTo(0).WithMessage(ValidationMessages.MaintenanceCostMustNotBeNegative);
 
         RuleFor(x => x.CashAccountIdForCost)
-            .NotEmpty().WithMessage("Akun kas wajib dipilih jika biaya pemeliharaan lebih dari 0.")
+            .NotEmpty().WithMessage(ValidationMessages.CashAccountRequiredWhenMaintenanceCostIsPositive)
             .When(x => x.Cost > 0);
 
         RuleFor(x => x.Description)
-            .NotEmpty().WithMessage("Deskripsi pemeliharaan wajib diisi.")
-            .MaximumLength(500).WithMessage("Deskripsi pemeliharaan maksimal 500 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.MaintenanceDescriptionIsRequired)
+            .MaximumLength(500).WithMessage(ValidationMessages.MaintenanceDescriptionExceedMaxLength);
     }
 
     #endregion Constructors

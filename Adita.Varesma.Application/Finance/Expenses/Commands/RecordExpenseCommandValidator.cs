@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Finance.Expenses.Commands;
 
@@ -9,24 +10,24 @@ public sealed class RecordExpenseCommandValidator : AbstractValidator<RecordExpe
     public RecordExpenseCommandValidator()
     {
         RuleFor(x => x.CashAccountId)
-            .NotEmpty().WithMessage("ID akun kas wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.CashAccountIdIsRequired);
 
         RuleFor(x => x.Category)
-            .NotEmpty().WithMessage("Kategori pengeluaran wajib diisi.")
-            .MaximumLength(100).WithMessage("Kategori pengeluaran maksimal 100 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.ExpenseCategoryIsRequired)
+            .MaximumLength(100).WithMessage(ValidationMessages.ExpenseCategoryExceedMaxLength);
 
         RuleFor(x => x.Title)
-            .NotEmpty().WithMessage("Judul/keterangan pengeluaran wajib diisi.")
-            .MaximumLength(150).WithMessage("Judul pengeluaran maksimal 150 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.ExpenseTitleIsRequired)
+            .MaximumLength(150).WithMessage(ValidationMessages.ExpenseTitleExceedMaxLength);
 
         RuleFor(x => x.Amount)
-            .GreaterThan(0).WithMessage("Nominal pengeluaran harus lebih dari 0.");
+            .GreaterThan(0).WithMessage(ValidationMessages.ExpenseAmountMustBeGreaterThanZero);
 
         RuleFor(x => x.ExpenseDate)
-            .NotEmpty().WithMessage("Tanggal pengeluaran wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.ExpenseDateIsRequired);
 
         RuleFor(x => x.ReceiptImagePath)
-            .MaximumLength(500).WithMessage("Path bukti pengeluaran maksimal 500 karakter.")
+            .MaximumLength(500).WithMessage(ValidationMessages.ReceiptImagePathExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.ReceiptImagePath));
     }
 

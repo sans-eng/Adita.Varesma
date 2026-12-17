@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Residency.Households.Commands;
 
@@ -9,19 +10,19 @@ public sealed class UpdateHouseholdCommandValidator : AbstractValidator<UpdateHo
     public UpdateHouseholdCommandValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("ID rumah/KK wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.HouseholdIdIsRequired);
 
         RuleFor(x => x.HouseNumber)
-            .NotEmpty().WithMessage("Nomor rumah wajib diisi.")
-            .MaximumLength(20).WithMessage("Nomor rumah maksimal 20 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.HouseNumberIsRequired)
+            .MaximumLength(20).WithMessage(ValidationMessages.HouseNumberExceedMaxLength);
 
         RuleFor(x => x.FamilyCardNumber)
-            .NotEmpty().WithMessage("Nomor Kartu Keluarga wajib diisi.")
-            .Length(16).WithMessage("Nomor Kartu Keluarga harus terdiri dari 16 digit.")
-            .Matches("^[0-9]{16}$").WithMessage("Nomor Kartu Keluarga hanya boleh berisi angka.");
+            .NotEmpty().WithMessage(ValidationMessages.FamilyCardNumberIsRequired)
+            .Length(16).WithMessage(ValidationMessages.FamilyCardNumberMustBe16Digits)
+            .Matches("^[0-9]{16}$").WithMessage(ValidationMessages.FamilyCardNumberMustBeNumeric);
 
         RuleFor(x => x.OccupancyStatus)
-            .IsInEnum().WithMessage("Status hunian tidak valid.");
+            .IsInEnum().WithMessage(ValidationMessages.InvalidOccupancyStatus);
     }
 
     #endregion Constructors

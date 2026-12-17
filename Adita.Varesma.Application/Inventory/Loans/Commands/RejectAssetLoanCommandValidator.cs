@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Inventory.Loans.Commands;
 
@@ -9,11 +10,11 @@ public sealed class RejectAssetLoanCommandValidator : AbstractValidator<RejectAs
     public RejectAssetLoanCommandValidator()
     {
         RuleFor(x => x.LoanId)
-            .NotEmpty().WithMessage("ID peminjaman wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.LoanIdIsRequired);
 
         RuleFor(x => x.Reason)
-            .NotEmpty().WithMessage("Alasan penolakan wajib diisi.")
-            .MaximumLength(500).WithMessage("Alasan penolakan maksimal 500 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.RejectionReasonIsRequired)
+            .MaximumLength(500).WithMessage(ValidationMessages.RejectionReasonExceedMaxLength);
     }
 
     #endregion Constructors

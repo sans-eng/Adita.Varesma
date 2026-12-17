@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Community.Polls.Commands;
 
@@ -9,11 +10,11 @@ public sealed class AddPollOptionCommandValidator : AbstractValidator<AddPollOpt
     public AddPollOptionCommandValidator()
     {
         RuleFor(x => x.PollId)
-            .NotEmpty().WithMessage("ID polling wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.PollIdIsRequired);
 
         RuleFor(x => x.Label)
-            .NotEmpty().WithMessage("Teks pilihan polling wajib diisi.")
-            .MaximumLength(150).WithMessage("Teks pilihan polling maksimal 150 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.PollOptionTextIsRequired)
+            .MaximumLength(150).WithMessage(ValidationMessages.PollOptionTextExceedMaxLength);
     }
 
     #endregion Constructors

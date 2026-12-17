@@ -61,6 +61,15 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bill number filter exceed max length..
+        /// </summary>
+        internal static string BillNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("BillNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tanggal akhir acara tidak boleh sebelum tanggal mulai..
         /// </summary>
         internal static string EventEndDateBeforeStartDateIsNotAllowed {
@@ -88,11 +97,38 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Min amount filter must be less than or equal to max amount filter..
+        /// </summary>
+        internal static string InvalidAmountRange {
+            get {
+                return ResourceManager.GetString("InvalidAmountRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Kategori pengumuman tidak valid..
         /// </summary>
         internal static string InvalidAnnouncementCategory {
             get {
                 return ResourceManager.GetString("InvalidAnnouncementCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Period month filter must be between 1 and 12..
+        /// </summary>
+        internal static string InvalidBillPeriodMonth {
+            get {
+                return ResourceManager.GetString("InvalidBillPeriodMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Due date from filter must be less than or equal to due date to filter..
+        /// </summary>
+        internal static string InvalidDueDateRange {
+            get {
+                return ResourceManager.GetString("InvalidDueDateRange", resourceCulture);
             }
         }
         
@@ -124,11 +160,20 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .
+        ///   Looks up a localized string similar to Filter minimum total voting harus lebih besar atau sama dengan 0.
         /// </summary>
         internal static string MinTotalVotesMustBeGreaterThanOrEqualToZero {
             get {
                 return ResourceManager.GetString("MinTotalVotesMustBeGreaterThanOrEqualToZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter minimum total voting  harus lebih kecil dari maksimum total voting.
+        /// </summary>
+        internal static string MinTotalVotesMustBeLessThanOrEqualToMaxTotalVotes {
+            get {
+                return ResourceManager.GetString("MinTotalVotesMustBeLessThanOrEqualToMaxTotalVotes", resourceCulture);
             }
         }
         
@@ -165,6 +210,1056 @@ namespace Adita.Varesma.Application.Resources {
         internal static string TitleFilterExceedMaxLength {
             get {
                 return ResourceManager.GetString("TitleFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPollStatus {
+            get {
+                return ResourceManager.GetString("InvalidPollStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidBillStatus {
+            get {
+                return ResourceManager.GetString("InvalidBillStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidTransactionType {
+            get {
+                return ResourceManager.GetString("InvalidTransactionType", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPaymentMethod {
+            get {
+                return ResourceManager.GetString("InvalidPaymentMethod", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPaymentStatus {
+            get {
+                return ResourceManager.GetString("InvalidPaymentStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidAssetCategory {
+            get {
+                return ResourceManager.GetString("InvalidAssetCategory", resourceCulture);
+            }
+        }
+
+        internal static string InvalidLoanStatus {
+            get {
+                return ResourceManager.GetString("InvalidLoanStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidMaintenanceType {
+            get {
+                return ResourceManager.GetString("InvalidMaintenanceType", resourceCulture);
+            }
+        }
+
+        internal static string InvalidComplaintCategory {
+            get {
+                return ResourceManager.GetString("InvalidComplaintCategory", resourceCulture);
+            }
+        }
+
+        internal static string InvalidComplaintStatus {
+            get {
+                return ResourceManager.GetString("InvalidComplaintStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidLetterStatus {
+            get {
+                return ResourceManager.GetString("InvalidLetterStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidLetterType {
+            get {
+                return ResourceManager.GetString("InvalidLetterType", resourceCulture);
+            }
+        }
+
+        internal static string InvalidLetterClassification {
+            get {
+                return ResourceManager.GetString("InvalidLetterClassification", resourceCulture);
+            }
+        }
+
+        internal static string InvalidOccupancyStatus {
+            get {
+                return ResourceManager.GetString("InvalidOccupancyStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidFamilyRole {
+            get {
+                return ResourceManager.GetString("InvalidFamilyRole", resourceCulture);
+            }
+        }
+
+        internal static string InvalidGender {
+            get {
+                return ResourceManager.GetString("InvalidGender", resourceCulture);
+            }
+        }
+
+        internal static string InvalidResidentStatus {
+            get {
+                return ResourceManager.GetString("InvalidResidentStatus", resourceCulture);
+            }
+        }
+
+        internal static string ReferenceCodeFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ReferenceCodeFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string DescriptionFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("DescriptionFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string CategoryFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CategoryFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string CodeFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CodeFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string NameFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("NameFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string StorageLocationFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("StorageLocationFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string LoanNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LoanNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PurposeFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PurposeFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string LocationNoteFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LocationNoteFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string LetterNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LetterNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string GroupNameFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("GroupNameFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PositionFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PositionFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PeriodFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PeriodFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string HouseNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("HouseNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string FamilyCardNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string FullNameFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("FullNameFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string NationalIdFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("NationalIdFilterExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string InvalidFilterDateRange {
+            get {
+                return ResourceManager.GetString("InvalidFilterDateRange", resourceCulture);
+            }
+        }
+
+        internal static string AmountFilterMustBeGreaterThanOrEqualToZero {
+            get {
+                return ResourceManager.GetString("AmountFilterMustBeGreaterThanOrEqualToZero", resourceCulture);
+            }
+        }
+
+        internal static string CostFilterMustBeGreaterThanOrEqualToZero {
+            get {
+                return ResourceManager.GetString("CostFilterMustBeGreaterThanOrEqualToZero", resourceCulture);
+            }
+        }
+
+        internal static string InvalidCostRange {
+            get {
+                return ResourceManager.GetString("InvalidCostRange", resourceCulture);
+            }
+        }
+
+        internal static string MaxTotalVotesMustBeGreaterThanOrEqualToZero {
+            get {
+                return ResourceManager.GetString("MaxTotalVotesMustBeGreaterThanOrEqualToZero", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPeriodMonth {
+            get {
+                return ResourceManager.GetString("InvalidPeriodMonth", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPeriodYear {
+            get {
+                return ResourceManager.GetString("InvalidPeriodYear", resourceCulture);
+            }
+        }
+
+        internal static string InvalidYear {
+            get {
+                return ResourceManager.GetString("InvalidYear", resourceCulture);
+            }
+        }
+
+        internal static string InvalidId {
+            get {
+                return ResourceManager.GetString("InvalidId", resourceCulture);
+            }
+        }
+
+        internal static string PollIdIsRequired {
+            get {
+                return ResourceManager.GetString("PollIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string ResidentIdIsRequired {
+            get {
+                return ResourceManager.GetString("ResidentIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string HouseholdIdIsRequired {
+            get {
+                return ResourceManager.GetString("HouseholdIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string RecurringBillIdIsRequired {
+            get {
+                return ResourceManager.GetString("RecurringBillIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string BillIdIsRequired {
+            get {
+                return ResourceManager.GetString("BillIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string AssetCodeIsRequired {
+            get {
+                return ResourceManager.GetString("AssetCodeIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string AssetCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AssetCodeExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string TemplateCodeIsRequired {
+            get {
+                return ResourceManager.GetString("TemplateCodeIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string TemplateCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("TemplateCodeExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PatrolDateIsRequired {
+            get {
+                return ResourceManager.GetString("PatrolDateIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string PeriodIsRequired {
+            get {
+                return ResourceManager.GetString("PeriodIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string PeriodExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PeriodExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string HouseNumberIsRequired {
+            get {
+                return ResourceManager.GetString("HouseNumberIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string HouseNumberExceedMaxLength {
+            get {
+                return ResourceManager.GetString("HouseNumberExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string FamilyCardNumberIsRequired {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string InvalidFamilyCardNumber {
+            get {
+                return ResourceManager.GetString("InvalidFamilyCardNumber", resourceCulture);
+            }
+        }
+
+        internal static string NationalIdIsRequired {
+            get {
+                return ResourceManager.GetString("NationalIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string InvalidNationalId {
+            get {
+                return ResourceManager.GetString("InvalidNationalId", resourceCulture);
+            }
+        }
+
+        internal static string CashAccountRequiredWhenMaintenanceCostIsPositive {
+            get {
+                return ResourceManager.GetString("CashAccountRequiredWhenMaintenanceCostIsPositive", resourceCulture);
+            }
+        }
+
+        internal static string RejectionReasonExceedMaxLength {
+            get {
+                return ResourceManager.GetString("RejectionReasonExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string RejectionReasonIsRequired {
+            get {
+                return ResourceManager.GetString("RejectionReasonIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string MaintenanceCostMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("MaintenanceCostMustNotBeNegative", resourceCulture);
+            }
+        }
+
+        internal static string AttendanceNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AttendanceNoteExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ConditionNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ConditionNoteExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PatrolReportNotesExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PatrolReportNotesExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string LocationNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LocationNoteExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string NotesExceedMaxLength {
+            get {
+                return ResourceManager.GetString("NotesExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ResolutionNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ResolutionNoteExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ResolutionNoteIsRequired {
+            get {
+                return ResourceManager.GetString("ResolutionNoteIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string AdditionalNotesExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AdditionalNotesExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ReturnedItemsAreRequired {
+            get {
+                return ResourceManager.GetString("ReturnedItemsAreRequired", resourceCulture);
+            }
+        }
+
+        internal static string ComplaintDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ComplaintDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string EventDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("EventDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string EventDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("EventDescriptionIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string MaintenanceDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("MaintenanceDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string MaintenanceDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("MaintenanceDescriptionIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string PollDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PollDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ComplaintIdIsRequired {
+            get {
+                return ResourceManager.GetString("ComplaintIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string CashAccountIdIsRequired {
+            get {
+                return ResourceManager.GetString("CashAccountIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string AssetIdIsRequired {
+            get {
+                return ResourceManager.GetString("AssetIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string PatrolScheduleIdIsRequired {
+            get {
+                return ResourceManager.GetString("PatrolScheduleIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string EventIdIsRequired {
+            get {
+                return ResourceManager.GetString("EventIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPollOptionId {
+            get {
+                return ResourceManager.GetString("InvalidPollOptionId", resourceCulture);
+            }
+        }
+
+        internal static string PaymentIdIsRequired {
+            get {
+                return ResourceManager.GetString("PaymentIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string BorrowerResidentIdIsRequired {
+            get {
+                return ResourceManager.GetString("BorrowerResidentIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string LoanIdIsRequired {
+            get {
+                return ResourceManager.GetString("LoanIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string RequesterResidentIdIsRequired {
+            get {
+                return ResourceManager.GetString("RequesterResidentIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string AnnouncementIdIsRequired {
+            get {
+                return ResourceManager.GetString("AnnouncementIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string CommitteeMemberIdIsRequired {
+            get {
+                return ResourceManager.GetString("CommitteeMemberIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string LetterIdIsRequired {
+            get {
+                return ResourceManager.GetString("LetterIdIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPatrolResidentId {
+            get {
+                return ResourceManager.GetString("InvalidPatrolResidentId", resourceCulture);
+            }
+        }
+
+        internal static string AnnouncementContentExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AnnouncementContentExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string AnnouncementContentIsRequired {
+            get {
+                return ResourceManager.GetString("AnnouncementContentIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string ComplaintDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("ComplaintDescriptionIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string PositionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PositionExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PositionIsRequired {
+            get {
+                return ResourceManager.GetString("PositionIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string ComplaintTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ComplaintTitleExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ComplaintTitleIsRequired {
+            get {
+                return ResourceManager.GetString("ComplaintTitleIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string EventTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("EventTitleExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string EventTitleIsRequired {
+            get {
+                return ResourceManager.GetString("EventTitleIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string ExpenseTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ExpenseTitleExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string AnnouncementTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AnnouncementTitleExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string AnnouncementTitleIsRequired {
+            get {
+                return ResourceManager.GetString("AnnouncementTitleIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string BillTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("BillTitleExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string BillTitleIsRequired {
+            get {
+                return ResourceManager.GetString("BillTitleIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string ExpenseTitleIsRequired {
+            get {
+                return ResourceManager.GetString("ExpenseTitleIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string GoodQuantityMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("GoodQuantityMustNotBeNegative", resourceCulture);
+            }
+        }
+
+        internal static string DamagedQuantityMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("DamagedQuantityMustNotBeNegative", resourceCulture);
+            }
+        }
+
+        internal static string LoanQuantityMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("LoanQuantityMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string TotalQuantityMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("TotalQuantityMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string MaintenanceQuantityMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("MaintenanceQuantityMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string ExpenseCategoryExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ExpenseCategoryExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ExpenseCategoryIsRequired {
+            get {
+                return ResourceManager.GetString("ExpenseCategoryIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string LetterPurposeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LetterPurposeExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string AdjustmentDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AdjustmentDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string AdjustmentDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("AdjustmentDescriptionIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string ReferenceCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ReferenceCodeExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string RtRwCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("RtRwCodeExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string RtRwCodeIsRequired {
+            get {
+                return ResourceManager.GetString("RtRwCodeIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string EventLocationExceedMaxLength {
+            get {
+                return ResourceManager.GetString("EventLocationExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string EventLocationIsRequired {
+            get {
+                return ResourceManager.GetString("EventLocationIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string StorageLocationExceedMaxLength {
+            get {
+                return ResourceManager.GetString("StorageLocationExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string LoanItemsAreRequired {
+            get {
+                return ResourceManager.GetString("LoanItemsAreRequired", resourceCulture);
+            }
+        }
+
+        internal static string PatrolMembersAreRequired {
+            get {
+                return ResourceManager.GetString("PatrolMembersAreRequired", resourceCulture);
+            }
+        }
+
+        internal static string PollOptionSelectionIsRequired {
+            get {
+                return ResourceManager.GetString("PollOptionSelectionIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string CashAccountNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CashAccountNameExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string CashAccountNameIsRequired {
+            get {
+                return ResourceManager.GetString("CashAccountNameIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string AssetNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AssetNameExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string AssetNameIsRequired {
+            get {
+                return ResourceManager.GetString("AssetNameIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string FullNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("FullNameExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string FullNameIsRequired {
+            get {
+                return ResourceManager.GetString("FullNameIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string GroupNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("GroupNameExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string GroupNameIsRequired {
+            get {
+                return ResourceManager.GetString("GroupNameIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string RecurringBillTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("RecurringBillTitleExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string RecurringBillTitleIsRequired {
+            get {
+                return ResourceManager.GetString("RecurringBillTitleIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string NationalIdMustBeNumeric {
+            get {
+                return ResourceManager.GetString("NationalIdMustBeNumeric", resourceCulture);
+            }
+        }
+
+        internal static string NationalIdMustBe16Digits {
+            get {
+                return ResourceManager.GetString("NationalIdMustBe16Digits", resourceCulture);
+            }
+        }
+
+        internal static string PaymentAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("PaymentAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string ExpenseAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("ExpenseAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string AdjustmentAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("AdjustmentAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string BillAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("BillAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string RecurringBillAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("RecurringBillAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string FamilyCardNumberMustBeNumeric {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberMustBeNumeric", resourceCulture);
+            }
+        }
+
+        internal static string FamilyCardNumberMustBe16Digits {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberMustBe16Digits", resourceCulture);
+            }
+        }
+
+        internal static string AccountNumberExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AccountNumberExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string CustomLetterNumberExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CustomLetterNumberExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PaymentProofPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PaymentProofPathExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string ReceiptImagePathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ReceiptImagePathExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PhotoPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PhotoPathExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string AttachmentPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AttachmentPathExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PollQuestionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PollQuestionExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PollQuestionIsRequired {
+            get {
+                return ResourceManager.GetString("PollQuestionIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string PollOptionsAreRequired {
+            get {
+                return ResourceManager.GetString("PollOptionsAreRequired", resourceCulture);
+            }
+        }
+
+        internal static string PollMinimumOptions {
+            get {
+                return ResourceManager.GetString("PollMinimumOptions", resourceCulture);
+            }
+        }
+
+        internal static string InitialBalanceMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("InitialBalanceMustNotBeNegative", resourceCulture);
+            }
+        }
+
+        internal static string InvalidPatrolAttendanceStatus {
+            get {
+                return ResourceManager.GetString("InvalidPatrolAttendanceStatus", resourceCulture);
+            }
+        }
+
+        internal static string InvalidDueDayOfMonth {
+            get {
+                return ResourceManager.GetString("InvalidDueDayOfMonth", resourceCulture);
+            }
+        }
+
+        internal static string DueDateIsRequired {
+            get {
+                return ResourceManager.GetString("DueDateIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string LetterValidUntilMustNotBeInThePast {
+            get {
+                return ResourceManager.GetString("LetterValidUntilMustNotBeInThePast", resourceCulture);
+            }
+        }
+
+        internal static string ExpenseDateIsRequired {
+            get {
+                return ResourceManager.GetString("ExpenseDateIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string ReturnDateBeforeBorrowDateIsNotAllowed {
+            get {
+                return ResourceManager.GetString("ReturnDateBeforeBorrowDateIsNotAllowed", resourceCulture);
+            }
+        }
+
+        internal static string ResponseExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ResponseExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PollOptionTextExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PollOptionTextExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string PollOptionTextMustNotBeEmpty {
+            get {
+                return ResourceManager.GetString("PollOptionTextMustNotBeEmpty", resourceCulture);
+            }
+        }
+
+        internal static string PollOptionTextIsRequired {
+            get {
+                return ResourceManager.GetString("PollOptionTextIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string TotalReturnedQuantityMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("TotalReturnedQuantityMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+
+        internal static string LetterDestinationExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LetterDestinationExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string LoanPurposeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LoanPurposeExceedMaxLength", resourceCulture);
+            }
+        }
+
+        internal static string LoanPurposeIsRequired {
+            get {
+                return ResourceManager.GetString("LoanPurposeIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string EventStartAtIsRequired {
+            get {
+                return ResourceManager.GetString("EventStartAtIsRequired", resourceCulture);
+            }
+        }
+
+        internal static string PollClosesAtMustBeInTheFuture {
+            get {
+                return ResourceManager.GetString("PollClosesAtMustBeInTheFuture", resourceCulture);
+            }
+        }
+
+        internal static string EventEndAtMustBeAfterStartAt {
+            get {
+                return ResourceManager.GetString("EventEndAtMustBeAfterStartAt", resourceCulture);
             }
         }
     }

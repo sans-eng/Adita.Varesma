@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Adita.Varesma.Application.Resources;
+using FluentValidation;
 
 namespace Adita.Varesma.Application.Finance.CashAccounts.Commands;
 
@@ -9,20 +10,20 @@ public sealed class RecordManualAdjustmentCommandValidator : AbstractValidator<R
     public RecordManualAdjustmentCommandValidator()
     {
         RuleFor(x => x.CashAccountId)
-            .NotEmpty().WithMessage("ID akun kas wajib diisi.");
+            .NotEmpty().WithMessage(ValidationMessages.CashAccountIdIsRequired);
 
         RuleFor(x => x.Type)
-            .IsInEnum().WithMessage("Jenis transaksi tidak valid.");
+            .IsInEnum().WithMessage(ValidationMessages.InvalidTransactionType);
 
         RuleFor(x => x.Amount)
-            .GreaterThan(0).WithMessage("Nominal penyesuaian harus lebih dari 0.");
+            .GreaterThan(0).WithMessage(ValidationMessages.AdjustmentAmountMustBeGreaterThanZero);
 
         RuleFor(x => x.Description)
-            .NotEmpty().WithMessage("Keterangan penyesuaian wajib diisi.")
-            .MaximumLength(500).WithMessage("Keterangan penyesuaian maksimal 500 karakter.");
+            .NotEmpty().WithMessage(ValidationMessages.AdjustmentDescriptionIsRequired)
+            .MaximumLength(500).WithMessage(ValidationMessages.AdjustmentDescriptionExceedMaxLength);
 
         RuleFor(x => x.ReferenceCode)
-            .MaximumLength(50).WithMessage("Kode referensi maksimal 50 karakter.")
+            .MaximumLength(50).WithMessage(ValidationMessages.ReferenceCodeExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.ReferenceCode));
     }
 

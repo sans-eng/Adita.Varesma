@@ -151,6 +151,546 @@
     <value>Filter pertanyaan maksimal 150 karakter.</value>
   </data>
   <data name="MinTotalVotesMustBeGreaterThanOrEqualToZero" xml:space="preserve">
-    <value />
+    <value>Filter minimum total voting harus lebih besar atau sama dengan 0</value>
+  </data>
+  <data name="MinTotalVotesMustBeLessThanOrEqualToMaxTotalVotes" xml:space="preserve">
+    <value>Filter minimum total voting  harus lebih kecil dari maksimum total voting</value>
+  </data>
+  <data name="BillNumberFilterExceedMaxLength" xml:space="preserve">
+    <value>Bill number filter exceed max length.</value>
+  </data>
+  <data name="InvalidBillPeriodMonth" xml:space="preserve">
+    <value>Period month filter must be between 1 and 12.</value>
+  </data>
+  <data name="InvalidDueDateRange" xml:space="preserve">
+    <value>Due date from filter must be less than or equal to due date to filter.</value>
+  </data>
+  <data name="InvalidAmountRange" xml:space="preserve">
+    <value>Min amount filter must be less than or equal to max amount filter.</value>
+  </data>
+  <data name="InvalidPollStatus" xml:space="preserve">
+    <value>Status voting tidak valid.</value>
+  </data>
+  <data name="InvalidBillStatus" xml:space="preserve">
+    <value>Status tagihan tidak valid.</value>
+  </data>
+  <data name="InvalidTransactionType" xml:space="preserve">
+    <value>Jenis transaksi tidak valid.</value>
+  </data>
+  <data name="InvalidPaymentMethod" xml:space="preserve">
+    <value>Metode pembayaran tidak valid.</value>
+  </data>
+  <data name="InvalidPaymentStatus" xml:space="preserve">
+    <value>Status pembayaran tidak valid.</value>
+  </data>
+  <data name="InvalidAssetCategory" xml:space="preserve">
+    <value>Kategori aset tidak valid.</value>
+  </data>
+  <data name="InvalidLoanStatus" xml:space="preserve">
+    <value>Status peminjaman tidak valid.</value>
+  </data>
+  <data name="InvalidMaintenanceType" xml:space="preserve">
+    <value>Jenis pemeliharaan tidak valid.</value>
+  </data>
+  <data name="InvalidComplaintCategory" xml:space="preserve">
+    <value>Kategori aduan tidak valid.</value>
+  </data>
+  <data name="InvalidComplaintStatus" xml:space="preserve">
+    <value>Status aduan tidak valid.</value>
+  </data>
+  <data name="InvalidLetterStatus" xml:space="preserve">
+    <value>Status surat tidak valid.</value>
+  </data>
+  <data name="InvalidLetterType" xml:space="preserve">
+    <value>Jenis surat tidak valid.</value>
+  </data>
+  <data name="InvalidLetterClassification" xml:space="preserve">
+    <value>Klasifikasi surat tidak valid.</value>
+  </data>
+  <data name="InvalidOccupancyStatus" xml:space="preserve">
+    <value>Status hunian tidak valid.</value>
+  </data>
+  <data name="InvalidFamilyRole" xml:space="preserve">
+    <value>Peran keluarga tidak valid.</value>
+  </data>
+  <data name="InvalidGender" xml:space="preserve">
+    <value>Jenis kelamin tidak valid.</value>
+  </data>
+  <data name="InvalidResidentStatus" xml:space="preserve">
+    <value>Status warga tidak valid.</value>
+  </data>
+  <data name="ReferenceCodeFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter kode referensi maksimal 50 karakter.</value>
+  </data>
+  <data name="DescriptionFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter deskripsi maksimal 500 karakter.</value>
+  </data>
+  <data name="CategoryFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter kategori maksimal 100 karakter.</value>
+  </data>
+  <data name="CodeFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter kode maksimal 50 karakter.</value>
+  </data>
+  <data name="NameFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter nama maksimal 150 karakter.</value>
+  </data>
+  <data name="StorageLocationFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter lokasi penyimpanan maksimal 200 karakter.</value>
+  </data>
+  <data name="LoanNumberFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter nomor peminjaman maksimal 50 karakter.</value>
+  </data>
+  <data name="PurposeFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter tujuan maksimal 500 karakter.</value>
+  </data>
+  <data name="LocationNoteFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter catatan lokasi maksimal 300 karakter.</value>
+  </data>
+  <data name="LetterNumberFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter nomor surat maksimal 100 karakter.</value>
+  </data>
+  <data name="GroupNameFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter nama regu maksimal 100 karakter.</value>
+  </data>
+  <data name="PositionFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter jabatan maksimal 100 karakter.</value>
+  </data>
+  <data name="PeriodFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter periode maksimal 50 karakter.</value>
+  </data>
+  <data name="HouseNumberFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter nomor rumah maksimal 20 karakter.</value>
+  </data>
+  <data name="FamilyCardNumberFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter nomor Kartu Keluarga maksimal 16 karakter.</value>
+  </data>
+  <data name="FullNameFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter nama lengkap maksimal 150 karakter.</value>
+  </data>
+  <data name="NationalIdFilterExceedMaxLength" xml:space="preserve">
+    <value>Filter NIK maksimal 16 karakter.</value>
+  </data>
+  <data name="InvalidFilterDateRange" xml:space="preserve">
+    <value>Tanggal awal filter tidak boleh setelah tanggal akhir.</value>
+  </data>
+  <data name="AmountFilterMustBeGreaterThanOrEqualToZero" xml:space="preserve">
+    <value>Filter nominal harus lebih besar atau sama dengan 0.</value>
+  </data>
+  <data name="CostFilterMustBeGreaterThanOrEqualToZero" xml:space="preserve">
+    <value>Filter biaya harus lebih besar atau sama dengan 0.</value>
+  </data>
+  <data name="InvalidCostRange" xml:space="preserve">
+    <value>Filter biaya minimum tidak boleh lebih besar dari biaya maksimum.</value>
+  </data>
+  <data name="MaxTotalVotesMustBeGreaterThanOrEqualToZero" xml:space="preserve">
+    <value>Filter maksimum total voting harus lebih besar atau sama dengan 0.</value>
+  </data>
+  <data name="InvalidPeriodMonth" xml:space="preserve">
+    <value>Bulan periode harus antara 1 sampai 12.</value>
+  </data>
+  <data name="InvalidPeriodYear" xml:space="preserve">
+    <value>Tahun periode tidak valid.</value>
+  </data>
+  <data name="InvalidYear" xml:space="preserve">
+    <value>Tahun tidak valid.</value>
+  </data>
+  <data name="InvalidId" xml:space="preserve">
+    <value>ID tidak valid.</value>
+  </data>
+  <data name="PollIdIsRequired" xml:space="preserve">
+    <value>ID polling wajib diisi.</value>
+  </data>
+  <data name="ResidentIdIsRequired" xml:space="preserve">
+    <value>ID warga wajib diisi.</value>
+  </data>
+  <data name="HouseholdIdIsRequired" xml:space="preserve">
+    <value>ID rumah/KK wajib diisi.</value>
+  </data>
+  <data name="RecurringBillIdIsRequired" xml:space="preserve">
+    <value>ID tagihan rutin wajib diisi.</value>
+  </data>
+  <data name="BillIdIsRequired" xml:space="preserve">
+    <value>ID tagihan wajib diisi.</value>
+  </data>
+  <data name="AssetCodeIsRequired" xml:space="preserve">
+    <value>Kode aset wajib diisi.</value>
+  </data>
+  <data name="AssetCodeExceedMaxLength" xml:space="preserve">
+    <value>Kode aset maksimal 50 karakter.</value>
+  </data>
+  <data name="TemplateCodeIsRequired" xml:space="preserve">
+    <value>Kode template surat wajib diisi.</value>
+  </data>
+  <data name="TemplateCodeExceedMaxLength" xml:space="preserve">
+    <value>Kode template surat maksimal 50 karakter.</value>
+  </data>
+  <data name="PatrolDateIsRequired" xml:space="preserve">
+    <value>Tanggal ronda wajib diisi.</value>
+  </data>
+  <data name="PeriodIsRequired" xml:space="preserve">
+    <value>Periode kepengurusan wajib diisi.</value>
+  </data>
+  <data name="PeriodExceedMaxLength" xml:space="preserve">
+    <value>Periode kepengurusan maksimal 50 karakter.</value>
+  </data>
+  <data name="HouseNumberIsRequired" xml:space="preserve">
+    <value>Nomor rumah wajib diisi.</value>
+  </data>
+  <data name="HouseNumberExceedMaxLength" xml:space="preserve">
+    <value>Nomor rumah maksimal 20 karakter.</value>
+  </data>
+  <data name="FamilyCardNumberIsRequired" xml:space="preserve">
+    <value>Nomor Kartu Keluarga wajib diisi.</value>
+  </data>
+  <data name="InvalidFamilyCardNumber" xml:space="preserve">
+    <value>Nomor Kartu Keluarga harus terdiri dari 16 digit angka.</value>
+  </data>
+  <data name="NationalIdIsRequired" xml:space="preserve">
+    <value>NIK wajib diisi.</value>
+  </data>
+  <data name="InvalidNationalId" xml:space="preserve">
+    <value>NIK harus terdiri dari 16 digit angka.</value>
+  </data>
+  <data name="CashAccountRequiredWhenMaintenanceCostIsPositive" xml:space="preserve">
+    <value>Akun kas wajib dipilih jika biaya pemeliharaan lebih dari 0.</value>
+  </data>
+  <data name="RejectionReasonExceedMaxLength" xml:space="preserve">
+    <value>Alasan penolakan maksimal 500 karakter.</value>
+  </data>
+  <data name="RejectionReasonIsRequired" xml:space="preserve">
+    <value>Alasan penolakan wajib diisi.</value>
+  </data>
+  <data name="MaintenanceCostMustNotBeNegative" xml:space="preserve">
+    <value>Biaya pemeliharaan tidak boleh negatif.</value>
+  </data>
+  <data name="AttendanceNoteExceedMaxLength" xml:space="preserve">
+    <value>Catatan kehadiran maksimal 300 karakter.</value>
+  </data>
+  <data name="ConditionNoteExceedMaxLength" xml:space="preserve">
+    <value>Catatan kondisi maksimal 500 karakter.</value>
+  </data>
+  <data name="PatrolReportNotesExceedMaxLength" xml:space="preserve">
+    <value>Catatan laporan ronda maksimal 1000 karakter.</value>
+  </data>
+  <data name="LocationNoteExceedMaxLength" xml:space="preserve">
+    <value>Catatan lokasi maksimal 300 karakter.</value>
+  </data>
+  <data name="NotesExceedMaxLength" xml:space="preserve">
+    <value>Catatan maksimal 500 karakter.</value>
+  </data>
+  <data name="ResolutionNoteExceedMaxLength" xml:space="preserve">
+    <value>Catatan penyelesaian maksimal 1000 karakter.</value>
+  </data>
+  <data name="ResolutionNoteIsRequired" xml:space="preserve">
+    <value>Catatan penyelesaian wajib diisi.</value>
+  </data>
+  <data name="AdditionalNotesExceedMaxLength" xml:space="preserve">
+    <value>Catatan tambahan maksimal 1000 karakter.</value>
+  </data>
+  <data name="ReturnedItemsAreRequired" xml:space="preserve">
+    <value>Data pengembalian aset wajib diisi.</value>
+  </data>
+  <data name="ComplaintDescriptionExceedMaxLength" xml:space="preserve">
+    <value>Deskripsi aduan maksimal 2000 karakter.</value>
+  </data>
+  <data name="EventDescriptionExceedMaxLength" xml:space="preserve">
+    <value>Deskripsi kegiatan maksimal 3000 karakter.</value>
+  </data>
+  <data name="EventDescriptionIsRequired" xml:space="preserve">
+    <value>Deskripsi kegiatan wajib diisi.</value>
+  </data>
+  <data name="MaintenanceDescriptionExceedMaxLength" xml:space="preserve">
+    <value>Deskripsi pemeliharaan maksimal 500 karakter.</value>
+  </data>
+  <data name="MaintenanceDescriptionIsRequired" xml:space="preserve">
+    <value>Deskripsi pemeliharaan wajib diisi.</value>
+  </data>
+  <data name="PollDescriptionExceedMaxLength" xml:space="preserve">
+    <value>Deskripsi polling maksimal 2000 karakter.</value>
+  </data>
+  <data name="ComplaintIdIsRequired" xml:space="preserve">
+    <value>ID aduan wajib diisi.</value>
+  </data>
+  <data name="CashAccountIdIsRequired" xml:space="preserve">
+    <value>ID akun kas wajib diisi.</value>
+  </data>
+  <data name="AssetIdIsRequired" xml:space="preserve">
+    <value>ID aset wajib diisi.</value>
+  </data>
+  <data name="PatrolScheduleIdIsRequired" xml:space="preserve">
+    <value>ID jadwal ronda wajib diisi.</value>
+  </data>
+  <data name="EventIdIsRequired" xml:space="preserve">
+    <value>ID kegiatan wajib diisi.</value>
+  </data>
+  <data name="InvalidPollOptionId" xml:space="preserve">
+    <value>ID opsi polling tidak valid.</value>
+  </data>
+  <data name="PaymentIdIsRequired" xml:space="preserve">
+    <value>ID pembayaran wajib diisi.</value>
+  </data>
+  <data name="BorrowerResidentIdIsRequired" xml:space="preserve">
+    <value>ID peminjam wajib diisi.</value>
+  </data>
+  <data name="LoanIdIsRequired" xml:space="preserve">
+    <value>ID peminjaman wajib diisi.</value>
+  </data>
+  <data name="RequesterResidentIdIsRequired" xml:space="preserve">
+    <value>ID pemohon wajib diisi.</value>
+  </data>
+  <data name="AnnouncementIdIsRequired" xml:space="preserve">
+    <value>ID pengumuman wajib diisi.</value>
+  </data>
+  <data name="CommitteeMemberIdIsRequired" xml:space="preserve">
+    <value>ID pengurus wajib diisi.</value>
+  </data>
+  <data name="LetterIdIsRequired" xml:space="preserve">
+    <value>ID surat wajib diisi.</value>
+  </data>
+  <data name="InvalidPatrolResidentId" xml:space="preserve">
+    <value>ID warga petugas ronda tidak valid.</value>
+  </data>
+  <data name="AnnouncementContentExceedMaxLength" xml:space="preserve">
+    <value>Isi pengumuman maksimal 5000 karakter.</value>
+  </data>
+  <data name="AnnouncementContentIsRequired" xml:space="preserve">
+    <value>Isi pengumuman wajib diisi.</value>
+  </data>
+  <data name="ComplaintDescriptionIsRequired" xml:space="preserve">
+    <value>Isi/deskripsi aduan wajib diisi.</value>
+  </data>
+  <data name="PositionExceedMaxLength" xml:space="preserve">
+    <value>Jabatan pengurus maksimal 100 karakter.</value>
+  </data>
+  <data name="PositionIsRequired" xml:space="preserve">
+    <value>Jabatan pengurus wajib diisi.</value>
+  </data>
+  <data name="ComplaintTitleExceedMaxLength" xml:space="preserve">
+    <value>Judul aduan maksimal 150 karakter.</value>
+  </data>
+  <data name="ComplaintTitleIsRequired" xml:space="preserve">
+    <value>Judul aduan wajib diisi.</value>
+  </data>
+  <data name="EventTitleExceedMaxLength" xml:space="preserve">
+    <value>Judul kegiatan maksimal 150 karakter.</value>
+  </data>
+  <data name="EventTitleIsRequired" xml:space="preserve">
+    <value>Judul kegiatan wajib diisi.</value>
+  </data>
+  <data name="ExpenseTitleExceedMaxLength" xml:space="preserve">
+    <value>Judul pengeluaran maksimal 150 karakter.</value>
+  </data>
+  <data name="AnnouncementTitleExceedMaxLength" xml:space="preserve">
+    <value>Judul pengumuman maksimal 150 karakter.</value>
+  </data>
+  <data name="AnnouncementTitleIsRequired" xml:space="preserve">
+    <value>Judul pengumuman wajib diisi.</value>
+  </data>
+  <data name="BillTitleExceedMaxLength" xml:space="preserve">
+    <value>Judul tagihan maksimal 150 karakter.</value>
+  </data>
+  <data name="BillTitleIsRequired" xml:space="preserve">
+    <value>Judul tagihan wajib diisi.</value>
+  </data>
+  <data name="ExpenseTitleIsRequired" xml:space="preserve">
+    <value>Judul/keterangan pengeluaran wajib diisi.</value>
+  </data>
+  <data name="GoodQuantityMustNotBeNegative" xml:space="preserve">
+    <value>Jumlah kondisi baik tidak boleh negatif.</value>
+  </data>
+  <data name="DamagedQuantityMustNotBeNegative" xml:space="preserve">
+    <value>Jumlah kondisi rusak tidak boleh negatif.</value>
+  </data>
+  <data name="LoanQuantityMustBeGreaterThanZero" xml:space="preserve">
+    <value>Jumlah pinjam harus lebih dari 0.</value>
+  </data>
+  <data name="TotalQuantityMustBeGreaterThanZero" xml:space="preserve">
+    <value>Jumlah total aset harus lebih dari 0.</value>
+  </data>
+  <data name="MaintenanceQuantityMustBeGreaterThanZero" xml:space="preserve">
+    <value>Jumlah unit aset harus lebih dari 0.</value>
+  </data>
+  <data name="ExpenseCategoryExceedMaxLength" xml:space="preserve">
+    <value>Kategori pengeluaran maksimal 100 karakter.</value>
+  </data>
+  <data name="ExpenseCategoryIsRequired" xml:space="preserve">
+    <value>Kategori pengeluaran wajib diisi.</value>
+  </data>
+  <data name="LetterPurposeExceedMaxLength" xml:space="preserve">
+    <value>Keperluan surat maksimal 500 karakter.</value>
+  </data>
+  <data name="AdjustmentDescriptionExceedMaxLength" xml:space="preserve">
+    <value>Keterangan penyesuaian maksimal 500 karakter.</value>
+  </data>
+  <data name="AdjustmentDescriptionIsRequired" xml:space="preserve">
+    <value>Keterangan penyesuaian wajib diisi.</value>
+  </data>
+  <data name="ReferenceCodeExceedMaxLength" xml:space="preserve">
+    <value>Kode referensi maksimal 50 karakter.</value>
+  </data>
+  <data name="RtRwCodeExceedMaxLength" xml:space="preserve">
+    <value>Kode RT/RW maksimal 20 karakter.</value>
+  </data>
+  <data name="RtRwCodeIsRequired" xml:space="preserve">
+    <value>Kode RT/RW wajib diisi.</value>
+  </data>
+  <data name="EventLocationExceedMaxLength" xml:space="preserve">
+    <value>Lokasi kegiatan maksimal 200 karakter.</value>
+  </data>
+  <data name="EventLocationIsRequired" xml:space="preserve">
+    <value>Lokasi kegiatan wajib diisi.</value>
+  </data>
+  <data name="StorageLocationExceedMaxLength" xml:space="preserve">
+    <value>Lokasi penyimpanan maksimal 200 karakter.</value>
+  </data>
+  <data name="LoanItemsAreRequired" xml:space="preserve">
+    <value>Minimal harus ada 1 aset yang dipinjam.</value>
+  </data>
+  <data name="PatrolMembersAreRequired" xml:space="preserve">
+    <value>Minimal harus ada 1 petugas ronda.</value>
+  </data>
+  <data name="PollOptionSelectionIsRequired" xml:space="preserve">
+    <value>Minimal harus memilih 1 opsi.</value>
+  </data>
+  <data name="CashAccountNameExceedMaxLength" xml:space="preserve">
+    <value>Nama akun kas maksimal 100 karakter.</value>
+  </data>
+  <data name="CashAccountNameIsRequired" xml:space="preserve">
+    <value>Nama akun kas wajib diisi.</value>
+  </data>
+  <data name="AssetNameExceedMaxLength" xml:space="preserve">
+    <value>Nama aset maksimal 150 karakter.</value>
+  </data>
+  <data name="AssetNameIsRequired" xml:space="preserve">
+    <value>Nama aset wajib diisi.</value>
+  </data>
+  <data name="FullNameExceedMaxLength" xml:space="preserve">
+    <value>Nama lengkap maksimal 150 karakter.</value>
+  </data>
+  <data name="FullNameIsRequired" xml:space="preserve">
+    <value>Nama lengkap wajib diisi.</value>
+  </data>
+  <data name="GroupNameExceedMaxLength" xml:space="preserve">
+    <value>Nama regu maksimal 100 karakter.</value>
+  </data>
+  <data name="GroupNameIsRequired" xml:space="preserve">
+    <value>Nama regu/kelompok ronda wajib diisi.</value>
+  </data>
+  <data name="RecurringBillTitleExceedMaxLength" xml:space="preserve">
+    <value>Nama tagihan rutin maksimal 150 karakter.</value>
+  </data>
+  <data name="RecurringBillTitleIsRequired" xml:space="preserve">
+    <value>Nama tagihan rutin wajib diisi.</value>
+  </data>
+  <data name="NationalIdMustBeNumeric" xml:space="preserve">
+    <value>NIK hanya boleh berisi angka.</value>
+  </data>
+  <data name="NationalIdMustBe16Digits" xml:space="preserve">
+    <value>NIK harus terdiri dari 16 digit.</value>
+  </data>
+  <data name="PaymentAmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>Nominal pembayaran harus lebih dari 0.</value>
+  </data>
+  <data name="ExpenseAmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>Nominal pengeluaran harus lebih dari 0.</value>
+  </data>
+  <data name="AdjustmentAmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>Nominal penyesuaian harus lebih dari 0.</value>
+  </data>
+  <data name="BillAmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>Nominal tagihan harus lebih dari 0.</value>
+  </data>
+  <data name="RecurringBillAmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>Nominal tagihan rutin harus lebih dari 0.</value>
+  </data>
+  <data name="FamilyCardNumberMustBeNumeric" xml:space="preserve">
+    <value>Nomor Kartu Keluarga hanya boleh berisi angka.</value>
+  </data>
+  <data name="FamilyCardNumberMustBe16Digits" xml:space="preserve">
+    <value>Nomor Kartu Keluarga harus terdiri dari 16 digit.</value>
+  </data>
+  <data name="AccountNumberExceedMaxLength" xml:space="preserve">
+    <value>Nomor rekening maksimal 50 karakter.</value>
+  </data>
+  <data name="CustomLetterNumberExceedMaxLength" xml:space="preserve">
+    <value>Nomor surat kustom maksimal 100 karakter.</value>
+  </data>
+  <data name="PaymentProofPathExceedMaxLength" xml:space="preserve">
+    <value>Path bukti pembayaran maksimal 500 karakter.</value>
+  </data>
+  <data name="ReceiptImagePathExceedMaxLength" xml:space="preserve">
+    <value>Path bukti pengeluaran maksimal 500 karakter.</value>
+  </data>
+  <data name="PhotoPathExceedMaxLength" xml:space="preserve">
+    <value>Path foto maksimal 500 karakter.</value>
+  </data>
+  <data name="AttachmentPathExceedMaxLength" xml:space="preserve">
+    <value>Path lampiran maksimal 500 karakter.</value>
+  </data>
+  <data name="PollQuestionExceedMaxLength" xml:space="preserve">
+    <value>Pertanyaan polling maksimal 300 karakter.</value>
+  </data>
+  <data name="PollQuestionIsRequired" xml:space="preserve">
+    <value>Pertanyaan polling wajib diisi.</value>
+  </data>
+  <data name="PollOptionsAreRequired" xml:space="preserve">
+    <value>Pilihan polling wajib diisi.</value>
+  </data>
+  <data name="PollMinimumOptions" xml:space="preserve">
+    <value>Polling minimal harus memiliki 2 pilihan.</value>
+  </data>
+  <data name="InitialBalanceMustNotBeNegative" xml:space="preserve">
+    <value>Saldo awal tidak boleh negatif.</value>
+  </data>
+  <data name="InvalidPatrolAttendanceStatus" xml:space="preserve">
+    <value>Status kehadiran ronda tidak valid.</value>
+  </data>
+  <data name="InvalidDueDayOfMonth" xml:space="preserve">
+    <value>Tanggal jatuh tempo harus antara tanggal 1 sampai 31.</value>
+  </data>
+  <data name="DueDateIsRequired" xml:space="preserve">
+    <value>Tanggal jatuh tempo wajib diisi.</value>
+  </data>
+  <data name="LetterValidUntilMustNotBeInThePast" xml:space="preserve">
+    <value>Tanggal masa berlaku surat tidak boleh di masa lalu.</value>
+  </data>
+  <data name="ExpenseDateIsRequired" xml:space="preserve">
+    <value>Tanggal pengeluaran wajib diisi.</value>
+  </data>
+  <data name="ReturnDateBeforeBorrowDateIsNotAllowed" xml:space="preserve">
+    <value>Tanggal pengembalian tidak boleh sebelum tanggal pinjam.</value>
+  </data>
+  <data name="ResponseExceedMaxLength" xml:space="preserve">
+    <value>Tanggapan maksimal 1000 karakter.</value>
+  </data>
+  <data name="PollOptionTextExceedMaxLength" xml:space="preserve">
+    <value>Teks pilihan polling maksimal 150 karakter.</value>
+  </data>
+  <data name="PollOptionTextMustNotBeEmpty" xml:space="preserve">
+    <value>Teks pilihan polling tidak boleh kosong.</value>
+  </data>
+  <data name="PollOptionTextIsRequired" xml:space="preserve">
+    <value>Teks pilihan polling wajib diisi.</value>
+  </data>
+  <data name="TotalReturnedQuantityMustBeGreaterThanZero" xml:space="preserve">
+    <value>Total jumlah dikembalikan harus lebih dari 0.</value>
+  </data>
+  <data name="LetterDestinationExceedMaxLength" xml:space="preserve">
+    <value>Tujuan instansi/surat maksimal 300 karakter.</value>
+  </data>
+  <data name="LoanPurposeExceedMaxLength" xml:space="preserve">
+    <value>Tujuan peminjaman maksimal 500 karakter.</value>
+  </data>
+  <data name="LoanPurposeIsRequired" xml:space="preserve">
+    <value>Tujuan peminjaman wajib diisi.</value>
+  </data>
+  <data name="EventStartAtIsRequired" xml:space="preserve">
+    <value>Waktu mulai kegiatan wajib diisi.</value>
+  </data>
+  <data name="PollClosesAtMustBeInTheFuture" xml:space="preserve">
+    <value>Waktu penutupan polling harus di masa mendatang.</value>
+  </data>
+  <data name="EventEndAtMustBeAfterStartAt" xml:space="preserve">
+    <value>Waktu selesai kegiatan harus setelah waktu mulai.</value>
   </data>
 </root>
