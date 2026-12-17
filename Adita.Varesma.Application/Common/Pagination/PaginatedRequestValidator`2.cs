@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Pagination;
+using Adita.Varesma.Application.Resources;
 using FluentValidation;
 
 namespace Adita.Varesma.Application.Common.Pagination;
@@ -12,7 +13,7 @@ public abstract class PaginatedRequestValidator<TRequest, TFilter> : AbstractVal
     protected PaginatedRequestValidator()
     {
         RuleFor(x => x.Filter)
-            .NotNull().WithMessage("Filter pencarian wajib diisi.")
+            .NotNull().WithMessage(ValidationMessages.FilterIsRequired)
             .SetValidator(new PaginatedFilterValidator<TFilter>());
     }
 

@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Common.Pagination;
+using Adita.Varesma.Application.Resources;
 using FluentValidation;
 
 namespace Adita.Varesma.Application.Community.Announcements;
@@ -14,22 +15,22 @@ public sealed class AnnouncementQueryFilterValidator : AbstractValidator<Announc
         RuleFor(x => x.Category)
             .IsInEnum()
             .When(x => x.Category.HasValue)
-            .WithMessage("Kategori pengumuman tidak valid.");
+            .WithMessage(ValidationMessages.InvalidAnnouncementCategory);
 
         RuleFor(x => x.Title)
             .MaximumLength(150)
             .When(x => !string.IsNullOrWhiteSpace(x.Title))
-            .WithMessage("Filter judul maksimal 150 karakter.");
+            .WithMessage(ValidationMessages.TitleFilterExceedMaxLength);
 
         RuleFor(x => x.Search)
             .MaximumLength(150)
             .When(x => !string.IsNullOrWhiteSpace(x.Search))
-            .WithMessage("Kata kunci pencarian maksimal 150 karakter.");
+            .WithMessage(ValidationMessages.SearchKeywordExceedMaxLength);
 
         RuleFor(x => x.PublishedToUtc)
             .GreaterThanOrEqualTo(x => x.PublishedFromUtc!.Value)
             .When(x => x.PublishedFromUtc.HasValue && x.PublishedToUtc.HasValue)
-            .WithMessage("Tanggal akhir publikasi tidak boleh sebelum tanggal mulai.");
+            .WithMessage(ValidationMessages.PublishEndDateBeforePublishStartDateIsNotAllowed);
     }
 
     #endregion Constructors
