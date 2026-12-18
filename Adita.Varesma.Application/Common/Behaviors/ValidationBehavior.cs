@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using System.Reflection;
+using Adita.Varesma.Application.Common.Results;
+using FluentValidation;
 using MediatR;
 
 namespace Adita.Varesma.Application.Common.Behaviors;
@@ -8,37 +10,47 @@ public sealed class ValidationBehavior<TRequest, TResponse>(
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {
-    #region Private Fields
-
-    private readonly IEnumerable<IValidator<TRequest>> _validators = validators;
-
-    #endregion Private Fields
-
-    #region Public Methods
+    private static readonly MethodInfo GenericFailureMethod = typeof(Result)
+        .GetMethods(BindingFlags.Public | BindingFlags.Static)
+        .Single(m => m.Name == nameof(Result.Failure)
+                     && m.IsGenericMethodDefinition
+                     && m.GetParameters()[0].ParameterType == typeof(IReadOnlyList<Error>));
 
     public async Task<TResponse> Handle(
         TRequest request,
         RequestHandlerDelegate<TResponse> next,
         CancellationToken cancellationToken)
     {
-        if (!_validators.Any())
+        if (!validators.Any())
             return await next(cancellationToken);
 
         var context = new ValidationContext<TRequest>(request);
+        var results = await Task.WhenAll(
+            validators.Select(v => v.ValidateAsync(context, cancellationToken)));
 
-        var validationResults = await Task.WhenAll(
-            _validators.Select(v => v.ValidateAsync(context, cancellationToken)));
-
-        var failures = validationResults
+        var failures = results
             .SelectMany(r => r.Errors)
             .Where(f => f is not null)
             .ToList();
 
-        if (failures.Count != 0)
-            throw new ValidationException(failures);
+        if (failures.Count == 0)
+            return await next(cancellationToken);
 
-        return await next(cancellationToken);
+        var errors = failures
+            .ConvertAll(f => Error.Validation(
+                string.IsNullOrWhiteSpace(f.ErrorCode) ? f.PropertyName : f.ErrorCode,
+                f.ErrorMessage));
+
+        if (typeof(TResponse) == typeof(Result))
+            return (TResponse)(object)Result.Failure(errors);
+
+        if (typeof(TResponse).IsGenericType &&
+            typeof(TResponse).GetGenericTypeDefinition() == typeof(Result<>))
+        {
+            var valueType = typeof(TResponse).GetGenericArguments()[0];
+            return (TResponse)GenericFailureMethod.MakeGenericMethod(valueType).Invoke(null, [errors])!;
+        }
+
+        throw new ValidationException(failures);
     }
-
-    #endregion Public Methods
 }
