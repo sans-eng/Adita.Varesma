@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Residency
@@ -13,7 +13,7 @@ namespace Adita.Varesma.Domain.Residency
         public NationalId(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || value.Length != 16 || !value.All(char.IsDigit))
-                throw new DomainException(DomainMessages.ResidentInvalidNik, DomainExceptionCodes.ResidentInvalidNik);
+                throw new DomainException(DomainErrorMessages.ResidentInvalidNationalId, DomainErrorCodes.ResidentInvalidNationalId);
 
             Value = value;
         }

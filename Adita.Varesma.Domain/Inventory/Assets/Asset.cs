@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Inventory.Assets
@@ -65,10 +65,10 @@ namespace Adita.Varesma.Domain.Inventory.Assets
             string? photoPath)
         {
             if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > MaxNameLength)
-                throw new DomainException(string.Format(DomainMessages.AssetInvalidName, MaxNameLength), DomainExceptionCodes.AssetInvalidName);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetInvalidName, MaxNameLength), DomainErrorCodes.AssetInvalidName);
 
             if (!string.IsNullOrWhiteSpace(storageLocation) && storageLocation.Trim().Length > MaxStorageLocationLength)
-                throw new DomainException(string.Format(DomainMessages.AssetLocationTooLong, MaxStorageLocationLength), DomainExceptionCodes.AssetLocationTooLong);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetLocationTooLong, MaxStorageLocationLength), DomainErrorCodes.AssetLocationTooLong);
 
             Name = name.Trim();
             Category = category;
@@ -80,13 +80,13 @@ namespace Adita.Varesma.Domain.Inventory.Assets
         public void ReserveForLoan(int quantity)
         {
             if (!IsBorrowable)
-                throw new DomainException(string.Format(DomainMessages.AssetNotBorrowable, Name), DomainExceptionCodes.AssetNotBorrowable);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetNotBorrowable, Name), DomainErrorCodes.AssetNotBorrowable);
 
             if (quantity <= 0)
-                throw new DomainException(DomainMessages.AssetInvalidBorrowQuantity, DomainExceptionCodes.AssetInvalidQuantity);
+                throw new DomainException(DomainErrorMessages.AssetInvalidQuantity, DomainErrorCodes.AssetInvalidQuantity);
 
             if (AvailableQuantity < quantity)
-                throw new DomainException(string.Format(DomainMessages.AssetInsufficientStock, Name, AvailableQuantity), DomainExceptionCodes.AssetInsufficientStock);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetInsufficientStock, Name, AvailableQuantity), DomainErrorCodes.AssetInsufficientStock);
 
             AvailableQuantity -= quantity;
         }
@@ -94,7 +94,7 @@ namespace Adita.Varesma.Domain.Inventory.Assets
         public void ReturnFromLoan(int goodQuantity, int damagedQuantity)
         {
             if (goodQuantity < 0 || damagedQuantity < 0 || (goodQuantity + damagedQuantity) <= 0)
-                throw new DomainException(DomainMessages.AssetInvalidReturnQty, DomainExceptionCodes.AssetInvalidReturnQty);
+                throw new DomainException(DomainErrorMessages.AssetInvalidReturnQty, DomainErrorCodes.AssetInvalidReturnQty);
 
             AvailableQuantity += goodQuantity;
             DamagedQuantity += damagedQuantity;
@@ -103,7 +103,7 @@ namespace Adita.Varesma.Domain.Inventory.Assets
         public void MarkRepaired(int repairedQuantity)
         {
             if (repairedQuantity <= 0 || repairedQuantity > DamagedQuantity)
-                throw new DomainException(DomainMessages.AssetInvalidRepairQty, DomainExceptionCodes.AssetInvalidRepairQty);
+                throw new DomainException(DomainErrorMessages.AssetInvalidRepairQty, DomainErrorCodes.AssetInvalidRepairQty);
 
             DamagedQuantity -= repairedQuantity;
             AvailableQuantity += repairedQuantity;
@@ -112,7 +112,7 @@ namespace Adita.Varesma.Domain.Inventory.Assets
         public void WriteOffDamaged(int disposedQuantity)
         {
             if (disposedQuantity <= 0 || disposedQuantity > DamagedQuantity)
-                throw new DomainException(DomainMessages.AssetInvalidWriteoffQty, DomainExceptionCodes.AssetInvalidWriteoffQty);
+                throw new DomainException(DomainErrorMessages.AssetInvalidWriteoffQty, DomainErrorCodes.AssetInvalidWriteoffQty);
 
             DamagedQuantity -= disposedQuantity;
             TotalQuantity -= disposedQuantity;
@@ -125,16 +125,16 @@ namespace Adita.Varesma.Domain.Inventory.Assets
         private static void Validate(string code, string name, int totalQuantity, string? storageLocation)
         {
             if (string.IsNullOrWhiteSpace(code) || code.Trim().Length > MaxCodeLength)
-                throw new DomainException(string.Format(DomainMessages.AssetInvalidCode, MaxCodeLength), DomainExceptionCodes.AssetInvalidCode);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetInvalidCode, MaxCodeLength), DomainErrorCodes.AssetInvalidCode);
 
             if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > MaxNameLength)
-                throw new DomainException(string.Format(DomainMessages.AssetInvalidName, MaxNameLength), DomainExceptionCodes.AssetInvalidName);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetInvalidName, MaxNameLength), DomainErrorCodes.AssetInvalidName);
 
             if (totalQuantity <= 0)
-                throw new DomainException(DomainMessages.AssetInvalidTotalQuantity, DomainExceptionCodes.AssetInvalidQuantity);
+                throw new DomainException(DomainErrorMessages.AssetInvalidQuantity, DomainErrorCodes.AssetInvalidQuantity);
 
             if (!string.IsNullOrWhiteSpace(storageLocation) && storageLocation.Trim().Length > MaxStorageLocationLength)
-                throw new DomainException(string.Format(DomainMessages.AssetLocationTooLong, MaxStorageLocationLength), DomainExceptionCodes.AssetLocationTooLong);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetLocationTooLong, MaxStorageLocationLength), DomainErrorCodes.AssetLocationTooLong);
         }
 
         #endregion Private Methods

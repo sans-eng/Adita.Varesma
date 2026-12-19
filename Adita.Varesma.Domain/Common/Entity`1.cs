@@ -1,6 +1,6 @@
 ﻿using Adita.Varesma.Domain.Abstractions;
 
-namespace Adita.Varesma.Domain.Primitives
+namespace Adita.Varesma.Domain.Common
 {
     public abstract class Entity<TKey> : IEntity<TKey>
         where TKey : notnull

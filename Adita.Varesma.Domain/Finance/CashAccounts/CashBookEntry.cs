@@ -1,4 +1,4 @@
-using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Finance.CashAccounts
@@ -17,13 +17,13 @@ namespace Adita.Varesma.Domain.Finance.CashAccounts
             string? referenceCode = null)
         {
             if (cashAccountId == Guid.Empty)
-                throw new DomainException(DomainMessages.CashBookInvalidAccount, DomainExceptionCodes.CashBookInvalidAccount);
+                throw new DomainException(DomainErrorMessages.CashBookInvalidAccount, DomainErrorCodes.CashBookInvalidAccount);
 
             if (amount <= 0)
-                throw new DomainException(DomainMessages.CashBookInvalidAmount, DomainExceptionCodes.CashBookInvalidAmount);
+                throw new DomainException(DomainErrorMessages.CashBookInvalidAmount, DomainErrorCodes.CashBookInvalidAmount);
 
             if (string.IsNullOrWhiteSpace(description))
-                throw new DomainException(DomainMessages.CashBookEmptyDescription, DomainExceptionCodes.CashBookEmptyDescription);
+                throw new DomainException(DomainErrorMessages.CashBookEmptyDescription, DomainErrorCodes.CashBookEmptyDescription);
 
             CashAccountId = cashAccountId;
             Type = type;

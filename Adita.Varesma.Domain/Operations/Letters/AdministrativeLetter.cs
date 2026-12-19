@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Operations.Letters
@@ -24,10 +24,10 @@ namespace Adita.Varesma.Domain.Operations.Letters
             string? additionalNotes = null) : base(Guid.CreateVersion7())
         {
             if (residentId == Guid.Empty)
-                throw new DomainException(DomainMessages.LetterInvalidResident, DomainExceptionCodes.LetterInvalidResident);
+                throw new DomainException(DomainErrorMessages.LetterInvalidResident, DomainErrorCodes.LetterInvalidResident);
 
             if (!Enum.IsDefined(type))
-                throw new DomainException(DomainMessages.LetterInvalidType, DomainExceptionCodes.LetterInvalidType);
+                throw new DomainException(DomainErrorMessages.LetterInvalidType, DomainErrorCodes.LetterInvalidType);
 
             var catalogInfo = LetterCatalog.GetInfo(type);
 
@@ -36,14 +36,14 @@ namespace Adita.Varesma.Domain.Operations.Letters
                 : purpose.Trim();
 
             if (resolvedPurpose.Length > MaxPurposeLength)
-                throw new DomainException(string.Format(DomainMessages.LetterPurposeTooLong, MaxPurposeLength), DomainExceptionCodes.LetterPurposeTooLong);
+                throw new DomainException(string.Format(DomainErrorMessages.LetterPurposeTooLong, MaxPurposeLength), DomainErrorCodes.LetterPurposeTooLong);
 
             var resolvedDestination = string.IsNullOrWhiteSpace(destination)
                 ? catalogInfo.DefaultDestination
                 : destination.Trim();
 
             if (resolvedDestination.Length > MaxDestinationLength)
-                throw new DomainException(string.Format(DomainMessages.LetterDestinationTooLong, MaxDestinationLength), DomainExceptionCodes.LetterDestinationTooLong);
+                throw new DomainException(string.Format(DomainErrorMessages.LetterDestinationTooLong, MaxDestinationLength), DomainErrorCodes.LetterDestinationTooLong);
 
             ResidentId = residentId;
             Type = type;
@@ -85,25 +85,25 @@ namespace Adita.Varesma.Domain.Operations.Letters
             DateOnly? validUntil = null)
         {
             if (Status != LetterStatus.Requested)
-                throw new DomainException(DomainMessages.LetterInvalidStatusForApproval, DomainExceptionCodes.LetterInvalidStatus);
+                throw new DomainException(DomainErrorMessages.LetterInvalidStatus, DomainErrorCodes.LetterInvalidStatus);
 
             if (string.IsNullOrWhiteSpace(letterNumber))
-                throw new DomainException(DomainMessages.LetterEmptyNumber, DomainExceptionCodes.LetterEmptyNumber);
+                throw new DomainException(DomainErrorMessages.LetterEmptyNumber, DomainErrorCodes.LetterEmptyNumber);
 
             if (letterNumber.Trim().Length > MaxLetterNumberLength)
-                throw new DomainException(string.Format(DomainMessages.LetterNumberTooLong, MaxLetterNumberLength), DomainExceptionCodes.LetterNumberTooLong);
+                throw new DomainException(string.Format(DomainErrorMessages.LetterNumberTooLong, MaxLetterNumberLength), DomainErrorCodes.LetterNumberTooLong);
 
             if (string.IsNullOrWhiteSpace(renderedContent))
-                throw new DomainException(DomainMessages.LetterEmptyRenderedContent, DomainExceptionCodes.LetterEmptyRenderedContent);
+                throw new DomainException(DomainErrorMessages.LetterEmptyRenderedContent, DomainErrorCodes.LetterEmptyRenderedContent);
 
             if (approverUserId == Guid.Empty)
-                throw new DomainException(DomainMessages.LetterInvalidApprover, DomainExceptionCodes.LetterInvalidApprover);
+                throw new DomainException(DomainErrorMessages.LetterInvalidApprover, DomainErrorCodes.LetterInvalidApprover);
 
             var approvedDate = DateOnly.FromDateTime(DateTime.UtcNow);
             var resolvedValidUntil = validUntil ?? approvedDate.AddDays(DefaultValidityDays);
 
             if (resolvedValidUntil < approvedDate)
-                throw new DomainException(DomainMessages.LetterInvalidValidityDate, DomainExceptionCodes.LetterInvalidValidityDate);
+                throw new DomainException(DomainErrorMessages.LetterInvalidValidityDate, DomainErrorCodes.LetterInvalidValidityDate);
 
             LetterNumber = letterNumber.Trim();
             RenderedContent = renderedContent;
@@ -116,10 +116,10 @@ namespace Adita.Varesma.Domain.Operations.Letters
         public void Reject(string reason)
         {
             if (Status != LetterStatus.Requested)
-                throw new DomainException(DomainMessages.LetterInvalidStatusForRejection, DomainExceptionCodes.LetterInvalidStatus);
+                throw new DomainException(DomainErrorMessages.LetterInvalidStatus, DomainErrorCodes.LetterInvalidStatus);
 
             if (string.IsNullOrWhiteSpace(reason))
-                throw new DomainException(DomainMessages.LetterEmptyRejection, DomainExceptionCodes.LetterEmptyRejection);
+                throw new DomainException(DomainErrorMessages.LetterEmptyRejection, DomainErrorCodes.LetterEmptyRejection);
 
             Status = LetterStatus.Rejected;
             RejectionReason = reason.Trim();
@@ -128,7 +128,7 @@ namespace Adita.Varesma.Domain.Operations.Letters
         public void Cancel()
         {
             if (Status != LetterStatus.Requested)
-                throw new DomainException(DomainMessages.LetterCannotCancel, DomainExceptionCodes.LetterCannotCancel);
+                throw new DomainException(DomainErrorMessages.LetterCannotCancel, DomainErrorCodes.LetterCannotCancel);
 
             Status = LetterStatus.Cancelled;
         }

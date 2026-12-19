@@ -1,4 +1,4 @@
-using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Finance.Expenses
@@ -18,19 +18,19 @@ namespace Adita.Varesma.Domain.Finance.Expenses
             string? receiptImagePath = null)
         {
             if (cashAccountId == Guid.Empty)
-                throw new DomainException(DomainMessages.ExpenseInvalidCashAccount, DomainExceptionCodes.ExpenseInvalidCashAccount);
+                throw new DomainException(DomainErrorMessages.ExpenseInvalidCashAccount, DomainErrorCodes.ExpenseInvalidCashAccount);
 
             if (string.IsNullOrWhiteSpace(category))
-                throw new DomainException(DomainMessages.ExpenseEmptyCategory, DomainExceptionCodes.ExpenseEmptyCategory);
+                throw new DomainException(DomainErrorMessages.ExpenseEmptyCategory, DomainErrorCodes.ExpenseEmptyCategory);
 
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.ExpenseEmptyTitle, DomainExceptionCodes.ExpenseEmptyTitle);
+                throw new DomainException(DomainErrorMessages.ExpenseEmptyTitle, DomainErrorCodes.ExpenseEmptyTitle);
 
             if (amount <= 0)
-                throw new DomainException(DomainMessages.CashInvalidExpenseAmount, DomainExceptionCodes.ExpenseInvalidAmount);
+                throw new DomainException(DomainErrorMessages.ExpenseInvalidAmount, DomainErrorCodes.ExpenseInvalidAmount);
 
             if (recordedByUserId == Guid.Empty)
-                throw new DomainException(DomainMessages.ExpenseInvalidRecorder, DomainExceptionCodes.ExpenseInvalidRecorder);
+                throw new DomainException(DomainErrorMessages.ExpenseInvalidRecorder, DomainErrorCodes.ExpenseInvalidRecorder);
 
             CashAccountId = cashAccountId;
             Category = category.Trim();

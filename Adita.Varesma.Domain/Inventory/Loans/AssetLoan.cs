@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Inventory.Loans
@@ -29,16 +29,16 @@ namespace Adita.Varesma.Domain.Inventory.Loans
             DateOnly expectedReturnDate) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(loanNumber) || loanNumber.Trim().Length > MaxLoanNumberLength)
-                throw new DomainException(string.Format(DomainMessages.LoanInvalidNumber, MaxLoanNumberLength), DomainExceptionCodes.LoanInvalidNumber);
+                throw new DomainException(string.Format(DomainErrorMessages.LoanInvalidNumber, MaxLoanNumberLength), DomainErrorCodes.LoanInvalidNumber);
 
             if (borrowerResidentId == Guid.Empty)
-                throw new DomainException(DomainMessages.LoanInvalidBorrower, DomainExceptionCodes.LoanInvalidBorrower);
+                throw new DomainException(DomainErrorMessages.LoanInvalidBorrower, DomainErrorCodes.LoanInvalidBorrower);
 
             if (string.IsNullOrWhiteSpace(purpose) || purpose.Trim().Length > MaxPurposeLength)
-                throw new DomainException(string.Format(DomainMessages.LoanInvalidPurpose, MaxPurposeLength), DomainExceptionCodes.LoanInvalidPurpose);
+                throw new DomainException(string.Format(DomainErrorMessages.LoanInvalidPurpose, MaxPurposeLength), DomainErrorCodes.LoanInvalidPurpose);
 
             if (expectedReturnDate < borrowDate)
-                throw new DomainException(DomainMessages.LoanInvalidDateRange, DomainExceptionCodes.LoanInvalidDateRange);
+                throw new DomainException(DomainErrorMessages.LoanInvalidDateRange, DomainErrorCodes.LoanInvalidDateRange);
 
             LoanNumber = loanNumber.Trim();
             BorrowerResidentId = borrowerResidentId;
@@ -71,33 +71,33 @@ namespace Adita.Varesma.Domain.Inventory.Loans
 
         public void AddItem(Guid assetId, int quantity)
         {
-            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanItemEditLocked);
+            EnsureStatus(LoanStatus.Requested, DomainErrorMessages.LoanItemEditLocked);
 
             if (_items.Any(i => i.AssetId == assetId))
-                throw new DomainException(DomainMessages.LoanDuplicateItem, DomainExceptionCodes.LoanDuplicateItem);
+                throw new DomainException(DomainErrorMessages.LoanDuplicateItem, DomainErrorCodes.LoanDuplicateItem);
 
             _items.Add(new AssetLoanItem(Id, assetId, quantity));
         }
 
         public void RemoveItem(Guid assetId)
         {
-            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanItemRemoveLocked);
+            EnsureStatus(LoanStatus.Requested, DomainErrorMessages.LoanItemRemoveLocked);
 
             var item = _items.FirstOrDefault(i => i.AssetId == assetId)
-                ?? throw new DomainException(DomainMessages.LoanItemNotFoundInList, DomainExceptionCodes.LoanItemNotFound);
+                ?? throw new DomainException(DomainErrorMessages.LoanItemNotFound, DomainErrorCodes.LoanItemNotFound);
 
             _items.Remove(item);
         }
 
         public void Approve(Guid approverUserId)
         {
-            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanInvalidStatusForApproval);
+            EnsureStatus(LoanStatus.Requested, DomainErrorMessages.LoanInvalidStatus);
 
             if (approverUserId == Guid.Empty)
-                throw new DomainException(DomainMessages.LoanInvalidApprover, DomainExceptionCodes.LoanInvalidApprover);
+                throw new DomainException(DomainErrorMessages.LoanInvalidApprover, DomainErrorCodes.LoanInvalidApprover);
 
             if (_items.Count == 0)
-                throw new DomainException(DomainMessages.LoanEmptyItems, DomainExceptionCodes.LoanEmptyItems);
+                throw new DomainException(DomainErrorMessages.LoanEmptyItems, DomainErrorCodes.LoanEmptyItems);
 
             Status = LoanStatus.Approved;
             ApprovedByUserId = approverUserId;
@@ -105,26 +105,26 @@ namespace Adita.Varesma.Domain.Inventory.Loans
 
         public void MarkAsBorrowed()
         {
-            EnsureStatus(LoanStatus.Approved, DomainMessages.LoanNotApproved);
+            EnsureStatus(LoanStatus.Approved, string.Format(DomainErrorMessages.LoanNotApproved, Id));
             Status = LoanStatus.Borrowed;
         }
 
         public void ReturnItem(Guid assetId, int goodQuantity, int damagedQuantity, string? conditionNote = null)
         {
-            EnsureStatus(LoanStatus.Borrowed, DomainMessages.LoanNotBorrowed);
+            EnsureStatus(LoanStatus.Borrowed, string.Format(DomainErrorMessages.LoanNotBorrowed, Id));
 
             var item = _items.FirstOrDefault(i => i.AssetId == assetId)
-                ?? throw new DomainException(DomainMessages.LoanItemNotFound, DomainExceptionCodes.LoanItemNotFound);
+                ?? throw new DomainException(DomainErrorMessages.LoanItemNotFound, DomainErrorCodes.LoanItemNotFound);
 
             item.RecordReturn(goodQuantity, damagedQuantity, conditionNote);
         }
 
         public void CompleteReturn()
         {
-            EnsureStatus(LoanStatus.Borrowed, DomainMessages.LoanInvalidStatusForCompletion);
+            EnsureStatus(LoanStatus.Borrowed, DomainErrorMessages.LoanInvalidStatus);
 
             if (_items.Any(i => (i.ReturnedGoodQuantity + i.ReturnedDamagedQuantity) != i.RequestedQuantity))
-                throw new DomainException(DomainMessages.LoanIncompleteReturn, DomainExceptionCodes.LoanIncompleteReturn);
+                throw new DomainException(DomainErrorMessages.LoanIncompleteReturn, DomainErrorCodes.LoanIncompleteReturn);
 
             Status = LoanStatus.Returned;
             ActualReturnedAtUtc = DateTime.UtcNow;
@@ -132,10 +132,10 @@ namespace Adita.Varesma.Domain.Inventory.Loans
 
         public void Reject(string reason)
         {
-            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanInvalidStatusForRejection);
+            EnsureStatus(LoanStatus.Requested, DomainErrorMessages.LoanInvalidStatus);
 
             if (string.IsNullOrWhiteSpace(reason) || reason.Trim().Length > MaxRejectionReasonLength)
-                throw new DomainException(string.Format(DomainMessages.LoanInvalidRejection, MaxRejectionReasonLength), DomainExceptionCodes.LoanInvalidRejection);
+                throw new DomainException(string.Format(DomainErrorMessages.LoanInvalidRejection, MaxRejectionReasonLength), DomainErrorCodes.LoanInvalidRejection);
 
             Status = LoanStatus.Rejected;
             RejectionReason = reason.Trim();
@@ -143,7 +143,7 @@ namespace Adita.Varesma.Domain.Inventory.Loans
 
         public void Cancel()
         {
-            EnsureStatus(LoanStatus.Requested, DomainMessages.LoanCannotCancel);
+            EnsureStatus(LoanStatus.Requested, string.Format(DomainErrorMessages.LoanCannotCancel, Id));
             Status = LoanStatus.Cancelled;
         }
 

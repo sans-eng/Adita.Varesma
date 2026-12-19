@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Community.Announcements
@@ -17,10 +17,10 @@ namespace Adita.Varesma.Domain.Community.Announcements
             string? attachmentPath = null) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.AnnouncementEmptyTitle, DomainExceptionCodes.AnnouncementEmptyTitle);
+                throw new DomainException(DomainErrorMessages.AnnouncementEmptyTitle, DomainErrorCodes.AnnouncementEmptyTitle);
 
             if (string.IsNullOrWhiteSpace(content))
-                throw new DomainException(DomainMessages.AnnouncementEmptyContent, DomainExceptionCodes.AnnouncementEmptyContent);
+                throw new DomainException(DomainErrorMessages.AnnouncementEmptyContent, DomainErrorCodes.AnnouncementEmptyContent);
 
             Title = title.Trim();
             Content = content.Trim();
@@ -47,10 +47,10 @@ namespace Adita.Varesma.Domain.Community.Announcements
         public void Update(string title, string content, AnnouncementCategory category, bool isPinned, string? attachmentPath)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.AnnouncementEmptyTitle, DomainExceptionCodes.AnnouncementEmptyTitle);
+                throw new DomainException(DomainErrorMessages.AnnouncementEmptyTitle, DomainErrorCodes.AnnouncementEmptyTitle);
 
             if (string.IsNullOrWhiteSpace(content))
-                throw new DomainException(DomainMessages.AnnouncementEmptyContent, DomainExceptionCodes.AnnouncementEmptyContent);
+                throw new DomainException(DomainErrorMessages.AnnouncementEmptyContent, DomainErrorCodes.AnnouncementEmptyContent);
 
             Title = title.Trim();
             Content = content.Trim();

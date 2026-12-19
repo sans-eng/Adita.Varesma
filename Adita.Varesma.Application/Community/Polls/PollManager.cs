@@ -1,7 +1,7 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Community.Polls;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Community.Polls;
-using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Community.Polls;

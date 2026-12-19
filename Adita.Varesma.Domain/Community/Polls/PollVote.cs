@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 
 namespace Adita.Varesma.Domain.Community.Polls
 {

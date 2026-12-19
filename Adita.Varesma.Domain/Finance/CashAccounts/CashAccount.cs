@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ namespace Adita.Varesma.Domain.Finance.CashAccounts
         public CashAccount(string name, decimal initialBalance = 0, string? accountNumber = null)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException(DomainMessages.CashEmptyName);
+                throw new DomainException(DomainErrorMessages.CashEmptyName, DomainErrorCodes.CashEmptyName);
 
             Name = name;
             CurrentBalance = initialBalance;
@@ -35,7 +35,7 @@ namespace Adita.Varesma.Domain.Finance.CashAccounts
         public void UpdateInfo(string name, string? accountNumber)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new DomainException(DomainMessages.CashEmptyName, DomainExceptionCodes.CashEmptyName);
+                throw new DomainException(DomainErrorMessages.CashEmptyName, DomainErrorCodes.CashEmptyName);
 
             Name = name.Trim();
             AccountNumber = string.IsNullOrWhiteSpace(accountNumber) ? null : accountNumber.Trim();
@@ -44,10 +44,10 @@ namespace Adita.Varesma.Domain.Finance.CashAccounts
         public void Deposit(decimal amount)
         {
             if (!IsActive)
-                throw new DomainException(DomainMessages.CashInactiveAccount, DomainExceptionCodes.CashInactiveAccount);
+                throw new DomainException(DomainErrorMessages.CashInactiveAccount, DomainErrorCodes.CashInactiveAccount);
 
             if (amount <= 0)
-                throw new DomainException(DomainMessages.CashInvalidIncomeAmount, DomainExceptionCodes.CashInvalidAmount);
+                throw new DomainException(DomainErrorMessages.CashInvalidAmount, DomainErrorCodes.CashInvalidAmount);
 
             CurrentBalance += amount;
         }
@@ -55,13 +55,13 @@ namespace Adita.Varesma.Domain.Finance.CashAccounts
         public void Withdraw(decimal amount)
         {
             if (!IsActive)
-                throw new DomainException(DomainMessages.CashInactiveAccount, DomainExceptionCodes.CashInactiveAccount);
+                throw new DomainException(DomainErrorMessages.CashInactiveAccount, DomainErrorCodes.CashInactiveAccount);
 
             if (amount <= 0)
-                throw new DomainException(DomainMessages.CashInvalidExpenseAmount, DomainExceptionCodes.CashInvalidAmount);
+                throw new DomainException(DomainErrorMessages.CashInvalidAmount, DomainErrorCodes.CashInvalidAmount);
 
             if (CurrentBalance < amount)
-                throw new DomainException(DomainMessages.CashInsufficientBalance, DomainExceptionCodes.CashInsufficientBalance);
+                throw new DomainException(DomainErrorMessages.CashInsufficientBalance, DomainErrorCodes.CashInsufficientBalance);
 
             CurrentBalance -= amount;
         }

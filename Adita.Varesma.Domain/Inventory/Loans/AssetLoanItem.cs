@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Inventory.Loans
@@ -11,7 +11,7 @@ namespace Adita.Varesma.Domain.Inventory.Loans
         internal AssetLoanItem(Guid assetLoanId, Guid assetId, int requestedQuantity) : base(Guid.CreateVersion7())
         {
             if (requestedQuantity <= 0)
-                throw new DomainException(DomainMessages.LoanInvalidItemQty, DomainExceptionCodes.LoanInvalidItemQty);
+                throw new DomainException(DomainErrorMessages.LoanInvalidItemQty, DomainErrorCodes.LoanInvalidItemQty);
 
             AssetLoanId = assetLoanId;
             AssetId = assetId;
@@ -32,7 +32,7 @@ namespace Adita.Varesma.Domain.Inventory.Loans
         internal void RecordReturn(int goodQty, int damagedQty, string? note)
         {
             if (goodQty < 0 || damagedQty < 0 || (goodQty + damagedQty) != RequestedQuantity)
-                throw new DomainException(DomainMessages.LoanMismatchReturnQty, DomainExceptionCodes.LoanMismatchReturnQty);
+                throw new DomainException(DomainErrorMessages.LoanMismatchReturnQty, DomainErrorCodes.LoanMismatchReturnQty);
 
             ReturnedGoodQuantity = goodQty;
             ReturnedDamagedQuantity = damagedQty;

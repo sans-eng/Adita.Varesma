@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Operations.Patrols;
@@ -25,7 +25,7 @@ public class PatrolSchedule : AggregateRoot<Guid>
         string? notes = null) : base(Guid.CreateVersion7())
     {
         if (string.IsNullOrWhiteSpace(groupName) || groupName.Trim().Length > MaxGroupNameLength)
-            throw new DomainException(string.Format(DomainMessages.PatrolInvalidGroup, MaxGroupNameLength), DomainExceptionCodes.PatrolInvalidGroup);
+            throw new DomainException(string.Format(DomainErrorMessages.PatrolInvalidGroup, MaxGroupNameLength), DomainErrorCodes.PatrolInvalidGroup);
 
         PatrolDate = patrolDate;
         GroupName = groupName.Trim();
@@ -52,10 +52,10 @@ public class PatrolSchedule : AggregateRoot<Guid>
     public void AssignMember(Guid residentId)
     {
         if (IsCompleted)
-            throw new DomainException(DomainMessages.PatrolAlreadyCompleted, DomainExceptionCodes.PatrolAlreadyCompleted);
+            throw new DomainException(DomainErrorMessages.PatrolAlreadyCompleted, DomainErrorCodes.PatrolAlreadyCompleted);
 
         if (_members.Any(m => m.ResidentId == residentId))
-            throw new DomainException(DomainMessages.PatrolDuplicateMember, DomainExceptionCodes.PatrolDuplicateMember);
+            throw new DomainException(DomainErrorMessages.PatrolDuplicateMember, DomainErrorCodes.PatrolDuplicateMember);
 
         _members.Add(new PatrolMember(Id, residentId));
     }
@@ -63,10 +63,10 @@ public class PatrolSchedule : AggregateRoot<Guid>
     public void RemoveMember(Guid residentId)
     {
         if (IsCompleted)
-            throw new DomainException(DomainMessages.PatrolAlreadyCompleted, DomainExceptionCodes.PatrolAlreadyCompleted);
+            throw new DomainException(DomainErrorMessages.PatrolAlreadyCompleted, DomainErrorCodes.PatrolAlreadyCompleted);
 
         var member = _members.FirstOrDefault(m => m.ResidentId == residentId)
-            ?? throw new DomainException(DomainMessages.PatrolMemberNotFound, DomainExceptionCodes.PatrolMemberNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PatrolMemberNotFound, DomainErrorCodes.PatrolMemberNotFound);
 
         _members.Remove(member);
     }
@@ -74,7 +74,7 @@ public class PatrolSchedule : AggregateRoot<Guid>
     public void RecordAttendance(Guid residentId, PatrolAttendanceStatus status, string? note = null)
     {
         var member = _members.FirstOrDefault(m => m.ResidentId == residentId)
-            ?? throw new DomainException(DomainMessages.PatrolMemberNotFound, DomainExceptionCodes.PatrolMemberNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PatrolMemberNotFound, DomainErrorCodes.PatrolMemberNotFound);
 
         member.UpdateAttendance(status, note);
     }

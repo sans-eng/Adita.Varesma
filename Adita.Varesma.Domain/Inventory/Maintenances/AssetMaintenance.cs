@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 using System;
 using System.Collections.Generic;
@@ -21,13 +21,13 @@ namespace Adita.Varesma.Domain.Inventory.Maintenances
             Guid recordedByUserId) : base(Guid.CreateVersion7())
         {
             if (quantity <= 0)
-                throw new DomainException(DomainMessages.MaintenanceInvalidQty, DomainExceptionCodes.MaintenanceInvalidQty);
+                throw new DomainException(DomainErrorMessages.MaintenanceInvalidQty, DomainErrorCodes.MaintenanceInvalidQty);
 
             if (cost < 0)
-                throw new DomainException(DomainMessages.MaintenanceNegativeCost, DomainExceptionCodes.MaintenanceNegativeCost);
+                throw new DomainException(DomainErrorMessages.MaintenanceNegativeCost, DomainErrorCodes.MaintenanceNegativeCost);
 
             if (string.IsNullOrWhiteSpace(description))
-                throw new DomainException(DomainMessages.MaintenanceEmptyDescription, DomainExceptionCodes.MaintenanceEmptyDescription);
+                throw new DomainException(DomainErrorMessages.MaintenanceEmptyDescription, DomainErrorCodes.MaintenanceEmptyDescription);
 
             AssetId = assetId;
             Type = type;

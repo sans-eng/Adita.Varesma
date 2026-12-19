@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Community.Polls
@@ -28,7 +28,7 @@ namespace Adita.Varesma.Domain.Community.Polls
             string? description = null) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(question))
-                throw new DomainException(DomainMessages.PollEmptyQuestion, DomainExceptionCodes.PollEmptyQuestion);
+                throw new DomainException(DomainErrorMessages.PollEmptyQuestion, DomainErrorCodes.PollEmptyQuestion);
 
             Question = question.Trim();
             Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
@@ -42,10 +42,10 @@ namespace Adita.Varesma.Domain.Community.Polls
         public void AddOption(string label)
         {
             if (Status != PollStatus.Draft)
-                throw new DomainException(DomainMessages.PollLocked, DomainExceptionCodes.PollLocked);
+                throw new DomainException(DomainErrorMessages.PollLocked, DomainErrorCodes.PollLocked);
 
             if (_options.Any(o => o.Label.Equals(label.Trim(), StringComparison.OrdinalIgnoreCase)))
-                throw new DomainException(DomainMessages.PollDuplicateOption, DomainExceptionCodes.PollDuplicateOption);
+                throw new DomainException(DomainErrorMessages.PollDuplicateOption, DomainErrorCodes.PollDuplicateOption);
 
             _options.Add(new PollOption(Id, label, _options.Count + 1));
         }
@@ -53,7 +53,7 @@ namespace Adita.Varesma.Domain.Community.Polls
         public void Open()
         {
             if (_options.Count < 2)
-                throw new DomainException(DomainMessages.PollInsufficientOptions, DomainExceptionCodes.PollInsufficientOptions);
+                throw new DomainException(DomainErrorMessages.PollInsufficientOptions, DomainErrorCodes.PollInsufficientOptions);
 
             Status = PollStatus.Open;
         }

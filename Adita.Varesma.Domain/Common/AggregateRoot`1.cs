@@ -1,7 +1,7 @@
 ﻿using Adita.Varesma.Domain.Abstractions;
 using System.Security.Cryptography;
 
-namespace Adita.Varesma.Domain.Primitives
+namespace Adita.Varesma.Domain.Common
 {
     public abstract class AggregateRoot<TKey> : Entity<TKey> where TKey : notnull
     {

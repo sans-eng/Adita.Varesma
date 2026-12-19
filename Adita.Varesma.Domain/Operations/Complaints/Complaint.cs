@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Operations.Complaints
@@ -17,10 +17,10 @@ namespace Adita.Varesma.Domain.Operations.Complaints
             string? photoPath = null) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.ComplaintEmptyTitle, DomainExceptionCodes.ComplaintEmptyTitle);
+                throw new DomainException(DomainErrorMessages.ComplaintEmptyTitle, DomainErrorCodes.ComplaintEmptyTitle);
 
             if (string.IsNullOrWhiteSpace(description))
-                throw new DomainException(DomainMessages.ComplaintEmptyDescription, DomainExceptionCodes.ComplaintEmptyDescription);
+                throw new DomainException(DomainErrorMessages.ComplaintEmptyDescription, DomainErrorCodes.ComplaintEmptyDescription);
 
             ResidentId = residentId;
             Category = category;
@@ -50,7 +50,7 @@ namespace Adita.Varesma.Domain.Operations.Complaints
         public void MarkInProgress(string? response = null)
         {
             if (Status is ComplaintStatus.Resolved or ComplaintStatus.Rejected)
-                throw new DomainException(DomainMessages.ComplaintAlreadyClosed, DomainExceptionCodes.ComplaintAlreadyClosed);
+                throw new DomainException(DomainErrorMessages.ComplaintAlreadyClosed, DomainErrorCodes.ComplaintAlreadyClosed);
 
             Status = ComplaintStatus.InProgress;
             if (!string.IsNullOrWhiteSpace(response))
@@ -60,7 +60,7 @@ namespace Adita.Varesma.Domain.Operations.Complaints
         public void Resolve(string resolutionNote)
         {
             if (string.IsNullOrWhiteSpace(resolutionNote))
-                throw new DomainException(DomainMessages.ComplaintEmptyResolution, DomainExceptionCodes.ComplaintEmptyResolution);
+                throw new DomainException(DomainErrorMessages.ComplaintEmptyResolution, DomainErrorCodes.ComplaintEmptyResolution);
 
             Status = ComplaintStatus.Resolved;
             AdminResponse = resolutionNote.Trim();
@@ -70,7 +70,7 @@ namespace Adita.Varesma.Domain.Operations.Complaints
         public void Reject(string reason)
         {
             if (string.IsNullOrWhiteSpace(reason))
-                throw new DomainException(DomainMessages.ComplaintEmptyRejection, DomainExceptionCodes.ComplaintEmptyRejection);
+                throw new DomainException(DomainErrorMessages.ComplaintEmptyRejection, DomainErrorCodes.ComplaintEmptyRejection);
 
             Status = ComplaintStatus.Rejected;
             AdminResponse = reason.Trim();

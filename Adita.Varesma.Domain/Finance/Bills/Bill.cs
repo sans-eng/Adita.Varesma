@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Finance.Bills
@@ -19,19 +19,19 @@ namespace Adita.Varesma.Domain.Finance.Bills
             Guid? recurringBillId = null)
         {
             if (householdId == Guid.Empty)
-                throw new DomainException(DomainMessages.BillInvalidHousehold, DomainExceptionCodes.BillInvalidHousehold);
+                throw new DomainException(DomainErrorMessages.BillInvalidHousehold, DomainErrorCodes.BillInvalidHousehold);
 
             if (string.IsNullOrWhiteSpace(billNumber))
-                throw new DomainException(DomainMessages.BillEmptyNumber, DomainExceptionCodes.BillEmptyNumber);
+                throw new DomainException(DomainErrorMessages.BillEmptyNumber, DomainErrorCodes.BillEmptyNumber);
 
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.BillEmptyTitle, DomainExceptionCodes.BillEmptyTitle);
+                throw new DomainException(DomainErrorMessages.BillEmptyTitle, DomainErrorCodes.BillEmptyTitle);
 
             if (periodMonth is < 1 or > 12)
-                throw new DomainException(DomainMessages.BillInvalidPeriodMonth, DomainExceptionCodes.BillInvalidPeriodMonth);
+                throw new DomainException(DomainErrorMessages.BillInvalidPeriodMonth, DomainErrorCodes.BillInvalidPeriodMonth);
 
             if (amount <= 0)
-                throw new DomainException(DomainMessages.BillInvalidAmount, DomainExceptionCodes.BillInvalidAmount);
+                throw new DomainException(DomainErrorMessages.BillInvalidAmount, DomainErrorCodes.BillInvalidAmount);
 
             HouseholdId = householdId;
             RecurringBillId = recurringBillId;
@@ -65,13 +65,13 @@ namespace Adita.Varesma.Domain.Finance.Bills
         public void ApplyPayment(decimal paymentAmount)
         {
             if (Status is BillStatus.Paid or BillStatus.Cancelled)
-                throw new DomainException(DomainMessages.BillAlreadyClosed, DomainExceptionCodes.BillAlreadyClosed);
+                throw new DomainException(DomainErrorMessages.BillAlreadyClosed, DomainErrorCodes.BillAlreadyClosed);
 
             if (paymentAmount <= 0)
-                throw new DomainException(DomainMessages.BillInvalidPaymentAmount, DomainExceptionCodes.BillInvalidPaymentAmount);
+                throw new DomainException(DomainErrorMessages.BillInvalidPaymentAmount, DomainErrorCodes.BillInvalidPaymentAmount);
 
             if (PaidAmount + paymentAmount > Amount)
-                throw new DomainException(DomainMessages.BillOverpayment, DomainExceptionCodes.BillOverpayment);
+                throw new DomainException(DomainErrorMessages.BillOverpayment, DomainErrorCodes.BillOverpayment);
 
             PaidAmount += paymentAmount;
             Status = PaidAmount == Amount ? BillStatus.Paid : BillStatus.PartiallyPaid;
@@ -80,10 +80,10 @@ namespace Adita.Varesma.Domain.Finance.Bills
         public void Cancel()
         {
             if (Status == BillStatus.Cancelled)
-                throw new DomainException(DomainMessages.BillAlreadyCancelled, DomainExceptionCodes.BillAlreadyCancelled);
+                throw new DomainException(DomainErrorMessages.BillAlreadyCancelled, DomainErrorCodes.BillAlreadyCancelled);
 
             if (PaidAmount > 0)
-                throw new DomainException(DomainMessages.BillHasPayments, DomainExceptionCodes.BillHasPayments);
+                throw new DomainException(DomainErrorMessages.BillHasPayments, DomainErrorCodes.BillHasPayments);
 
             Status = BillStatus.Cancelled;
         }

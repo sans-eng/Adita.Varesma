@@ -1,0 +1,534 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ValidationError" xml:space="preserve">
+    <value>One or more validation errors occurred.</value>
+  </data>
+  <data name="DomainRuleViolation" xml:space="preserve">
+    <value>A domain rule violation occurred.</value>
+  </data>
+  <data name="AnnouncementEmptyContent" xml:space="preserve">
+    <value>Announcement content cannot be empty.</value>
+  </data>
+  <data name="AnnouncementEmptyTitle" xml:space="preserve">
+    <value>Announcement title cannot be empty.</value>
+  </data>
+  <data name="AnnouncementNotFound" xml:space="preserve">
+    <value>Announcement with ID {0} was not found.</value>
+  </data>
+  <data name="EventAlreadyCancelled" xml:space="preserve">
+    <value>Event with ID {0} is already cancelled.</value>
+  </data>
+  <data name="EventEmptyLocation" xml:space="preserve">
+    <value>Event location cannot be empty.</value>
+  </data>
+  <data name="EventEmptyTitle" xml:space="preserve">
+    <value>Event title cannot be empty.</value>
+  </data>
+  <data name="EventInvalidDateRange" xml:space="preserve">
+    <value>Event date range is invalid.</value>
+  </data>
+  <data name="EventNotFound" xml:space="preserve">
+    <value>Event with ID {0} was not found.</value>
+  </data>
+  <data name="PollAlreadyVoted" xml:space="preserve">
+    <value>You have already voted in poll {0}.</value>
+  </data>
+  <data name="PollClosed" xml:space="preserve">
+    <value>Poll with ID {0} is closed.</value>
+  </data>
+  <data name="PollDuplicateOption" xml:space="preserve">
+    <value>Poll options cannot be duplicated.</value>
+  </data>
+  <data name="PollEmptyOption" xml:space="preserve">
+    <value>Poll option cannot be empty.</value>
+  </data>
+  <data name="PollEmptyQuestion" xml:space="preserve">
+    <value>Poll question cannot be empty.</value>
+  </data>
+  <data name="PollEmptySelection" xml:space="preserve">
+    <value>Vote selection cannot be empty.</value>
+  </data>
+  <data name="PollInsufficientOptions" xml:space="preserve">
+    <value>A poll must have at least {0} options.</value>
+  </data>
+  <data name="PollInvalidOption" xml:space="preserve">
+    <value>Poll option with ID {0} is invalid.</value>
+  </data>
+  <data name="PollLocked" xml:space="preserve">
+    <value>Poll with ID {0} is locked.</value>
+  </data>
+  <data name="PollNoResidentProfile" xml:space="preserve">
+    <value>Resident profile was not found.</value>
+  </data>
+  <data name="PollNotFound" xml:space="preserve">
+    <value>Poll with ID {0} was not found.</value>
+  </data>
+  <data name="PollSingleChoiceOnly" xml:space="preserve">
+    <value>This poll only allows a single choice.</value>
+  </data>
+  <data name="BillAlreadyCancelled" xml:space="preserve">
+    <value>Bill with ID {0} is already cancelled.</value>
+  </data>
+  <data name="BillAlreadyClosed" xml:space="preserve">
+    <value>Bill with ID {0} is already closed.</value>
+  </data>
+  <data name="BillEmptyNumber" xml:space="preserve">
+    <value>Bill number cannot be empty.</value>
+  </data>
+  <data name="BillEmptyTitle" xml:space="preserve">
+    <value>Bill title cannot be empty.</value>
+  </data>
+  <data name="BillHasPayments" xml:space="preserve">
+    <value>Bill with ID {0} already has payments.</value>
+  </data>
+  <data name="BillInvalidAmount" xml:space="preserve">
+    <value>Bill amount is invalid.</value>
+  </data>
+  <data name="BillInvalidHousehold" xml:space="preserve">
+    <value>Household with ID {0} is invalid.</value>
+  </data>
+  <data name="BillInvalidPaymentAmount" xml:space="preserve">
+    <value>Payment amount is invalid.</value>
+  </data>
+  <data name="BillInvalidPeriodMonth" xml:space="preserve">
+    <value>Bill period month is invalid.</value>
+  </data>
+  <data name="BillNotFound" xml:space="preserve">
+    <value>Bill with ID {0} was not found.</value>
+  </data>
+  <data name="BillOverpayment" xml:space="preserve">
+    <value>Payment exceeds the remaining bill balance ({0}).</value>
+  </data>
+  <data name="RecurringBillEmptyTitle" xml:space="preserve">
+    <value>Recurring bill title cannot be empty.</value>
+  </data>
+  <data name="RecurringBillInactive" xml:space="preserve">
+    <value>Recurring bill with ID {0} is inactive.</value>
+  </data>
+  <data name="RecurringBillInvalidAmount" xml:space="preserve">
+    <value>Recurring bill amount is invalid.</value>
+  </data>
+  <data name="RecurringBillInvalidDueDay" xml:space="preserve">
+    <value>Recurring bill due day is invalid.</value>
+  </data>
+  <data name="RecurringBillNotFound" xml:space="preserve">
+    <value>Recurring bill with ID {0} was not found.</value>
+  </data>
+  <data name="CashEmptyName" xml:space="preserve">
+    <value>Cash account name cannot be empty.</value>
+  </data>
+  <data name="CashInactiveAccount" xml:space="preserve">
+    <value>Cash account with ID {0} is inactive.</value>
+  </data>
+  <data name="CashInsufficientBalance" xml:space="preserve">
+    <value>Insufficient cash balance (available: {0}, requested: {1}).</value>
+  </data>
+  <data name="CashInvalidAmount" xml:space="preserve">
+    <value>Cash amount is invalid.</value>
+  </data>
+  <data name="CashNotFound" xml:space="preserve">
+    <value>Cash account with ID {0} was not found.</value>
+  </data>
+  <data name="CashBookEmptyDescription" xml:space="preserve">
+    <value>Cash book description cannot be empty.</value>
+  </data>
+  <data name="CashBookInvalidAccount" xml:space="preserve">
+    <value>Cash account with ID {0} is invalid.</value>
+  </data>
+  <data name="CashBookInvalidAmount" xml:space="preserve">
+    <value>Cash book amount is invalid.</value>
+  </data>
+  <data name="ExpenseEmptyCategory" xml:space="preserve">
+    <value>Expense category cannot be empty.</value>
+  </data>
+  <data name="ExpenseEmptyTitle" xml:space="preserve">
+    <value>Expense title cannot be empty.</value>
+  </data>
+  <data name="ExpenseInvalidAmount" xml:space="preserve">
+    <value>Expense amount is invalid.</value>
+  </data>
+  <data name="ExpenseInvalidCashAccount" xml:space="preserve">
+    <value>Cash account with ID {0} is invalid.</value>
+  </data>
+  <data name="ExpenseInvalidRecorder" xml:space="preserve">
+    <value>Recorder with ID {0} is invalid.</value>
+  </data>
+  <data name="PaymentEmptyRejectionReason" xml:space="preserve">
+    <value>Payment rejection reason cannot be empty.</value>
+  </data>
+  <data name="PaymentExceedsRemaining" xml:space="preserve">
+    <value>Payment exceeds the remaining amount ({0}).</value>
+  </data>
+  <data name="PaymentInvalidAmount" xml:space="preserve">
+    <value>Payment amount is invalid.</value>
+  </data>
+  <data name="PaymentInvalidBill" xml:space="preserve">
+    <value>Bill with ID {0} is invalid.</value>
+  </data>
+  <data name="PaymentInvalidCashAccount" xml:space="preserve">
+    <value>Cash account with ID {0} is invalid.</value>
+  </data>
+  <data name="PaymentInvalidStatus" xml:space="preserve">
+    <value>Payment status is invalid.</value>
+  </data>
+  <data name="PaymentInvalidVerifier" xml:space="preserve">
+    <value>Verifier with ID {0} is invalid.</value>
+  </data>
+  <data name="PaymentNotFound" xml:space="preserve">
+    <value>Payment with ID {0} was not found.</value>
+  </data>
+  <data name="PaymentPendingExists" xml:space="preserve">
+    <value>A pending payment already exists for bill {0}.</value>
+  </data>
+  <data name="AssetDuplicateCode" xml:space="preserve">
+    <value>Asset code '{0}' is already in use.</value>
+  </data>
+  <data name="AssetInsufficientStock" xml:space="preserve">
+    <value>Insufficient asset stock (available: {0}, requested: {1}).</value>
+  </data>
+  <data name="AssetInvalidCode" xml:space="preserve">
+    <value>Asset code is invalid.</value>
+  </data>
+  <data name="AssetInvalidName" xml:space="preserve">
+    <value>Asset name is invalid.</value>
+  </data>
+  <data name="AssetInvalidQuantity" xml:space="preserve">
+    <value>Asset quantity is invalid.</value>
+  </data>
+  <data name="AssetInvalidRepairQty" xml:space="preserve">
+    <value>Asset repair quantity is invalid.</value>
+  </data>
+  <data name="AssetInvalidReturnQty" xml:space="preserve">
+    <value>Asset return quantity is invalid.</value>
+  </data>
+  <data name="AssetInvalidWriteoffQty" xml:space="preserve">
+    <value>Asset write-off quantity is invalid.</value>
+  </data>
+  <data name="AssetLocationTooLong" xml:space="preserve">
+    <value>Asset location exceeds the maximum length of {0} characters.</value>
+  </data>
+  <data name="AssetNotBorrowable" xml:space="preserve">
+    <value>Asset with ID {0} is not borrowable.</value>
+  </data>
+  <data name="AssetNotFound" xml:space="preserve">
+    <value>Asset with ID {0} was not found.</value>
+  </data>
+  <data name="LoanDuplicateItem" xml:space="preserve">
+    <value>Item with ID {0} is duplicated in the loan.</value>
+  </data>
+  <data name="LoanEmptyItems" xml:space="preserve">
+    <value>Loan items list cannot be empty.</value>
+  </data>
+  <data name="LoanIncompleteReturn" xml:space="preserve">
+    <value>Return for loan with ID {0} is incomplete.</value>
+  </data>
+  <data name="LoanInvalidApprover" xml:space="preserve">
+    <value>Approver with ID {0} is invalid.</value>
+  </data>
+  <data name="LoanInvalidBorrower" xml:space="preserve">
+    <value>Borrower with ID {0} is invalid.</value>
+  </data>
+  <data name="LoanInvalidDateRange" xml:space="preserve">
+    <value>Loan date range is invalid.</value>
+  </data>
+  <data name="LoanInvalidItemQty" xml:space="preserve">
+    <value>Loan item quantity is invalid.</value>
+  </data>
+  <data name="LoanInvalidNumber" xml:space="preserve">
+    <value>Loan number is invalid.</value>
+  </data>
+  <data name="LoanInvalidPurpose" xml:space="preserve">
+    <value>Loan purpose is invalid.</value>
+  </data>
+  <data name="LoanInvalidRejection" xml:space="preserve">
+    <value>Loan rejection reason is invalid.</value>
+  </data>
+  <data name="LoanInvalidStatus" xml:space="preserve">
+    <value>Loan status is invalid.</value>
+  </data>
+  <data name="LoanItemNotFound" xml:space="preserve">
+    <value>Loan item with ID {0} was not found.</value>
+  </data>
+  <data name="LoanMismatchReturnQty" xml:space="preserve">
+    <value>Return quantity for item {0} does not match.</value>
+  </data>
+  <data name="LoanNotFound" xml:space="preserve">
+    <value>Loan with ID {0} was not found.</value>
+  </data>
+  <data name="MaintenanceEmptyDescription" xml:space="preserve">
+    <value>Maintenance description cannot be empty.</value>
+  </data>
+  <data name="MaintenanceInvalidQty" xml:space="preserve">
+    <value>Maintenance quantity is invalid.</value>
+  </data>
+  <data name="MaintenanceNegativeCost" xml:space="preserve">
+    <value>Maintenance cost cannot be negative.</value>
+  </data>
+  <data name="ComplaintAlreadyClosed" xml:space="preserve">
+    <value>Complaint with ID {0} is already closed.</value>
+  </data>
+  <data name="ComplaintEmptyDescription" xml:space="preserve">
+    <value>Complaint description cannot be empty.</value>
+  </data>
+  <data name="ComplaintEmptyRejection" xml:space="preserve">
+    <value>Complaint rejection reason cannot be empty.</value>
+  </data>
+  <data name="ComplaintEmptyResolution" xml:space="preserve">
+    <value>Complaint resolution cannot be empty.</value>
+  </data>
+  <data name="ComplaintEmptyTitle" xml:space="preserve">
+    <value>Complaint title cannot be empty.</value>
+  </data>
+  <data name="ComplaintNoResidentProfile" xml:space="preserve">
+    <value>Resident profile was not found.</value>
+  </data>
+  <data name="ComplaintNotFound" xml:space="preserve">
+    <value>Complaint with ID {0} was not found.</value>
+  </data>
+  <data name="LetterCannotCancel" xml:space="preserve">
+    <value>Letter with ID {0} cannot be cancelled.</value>
+  </data>
+  <data name="LetterDestinationTooLong" xml:space="preserve">
+    <value>Letter destination exceeds the maximum length of {0} characters.</value>
+  </data>
+  <data name="LetterEmptyNumber" xml:space="preserve">
+    <value>Letter number cannot be empty.</value>
+  </data>
+  <data name="LetterEmptyRejection" xml:space="preserve">
+    <value>Letter rejection reason cannot be empty.</value>
+  </data>
+  <data name="LetterEmptyRenderedContent" xml:space="preserve">
+    <value>Rendered letter content cannot be empty.</value>
+  </data>
+  <data name="LetterInvalidApprover" xml:space="preserve">
+    <value>Approver with ID {0} is invalid.</value>
+  </data>
+  <data name="LetterInvalidResident" xml:space="preserve">
+    <value>Resident with ID {0} is invalid.</value>
+  </data>
+  <data name="LetterInvalidStatus" xml:space="preserve">
+    <value>Letter status is invalid.</value>
+  </data>
+  <data name="LetterInvalidType" xml:space="preserve">
+    <value>Letter type is invalid.</value>
+  </data>
+  <data name="LetterInvalidValidityDate" xml:space="preserve">
+    <value>Letter validity date is invalid.</value>
+  </data>
+  <data name="LetterNotFound" xml:space="preserve">
+    <value>Letter with ID {0} was not found.</value>
+  </data>
+  <data name="LetterNumberTooLong" xml:space="preserve">
+    <value>Letter number exceeds the maximum length of {0} characters.</value>
+  </data>
+  <data name="LetterPurposeTooLong" xml:space="preserve">
+    <value>Letter purpose exceeds the maximum length of {0} characters.</value>
+  </data>
+  <data name="PatrolAlreadyCompleted" xml:space="preserve">
+    <value>Patrol schedule with ID {0} is already completed.</value>
+  </data>
+  <data name="PatrolDuplicateDate" xml:space="preserve">
+    <value>A patrol schedule already exists for date {0}.</value>
+  </data>
+  <data name="PatrolDuplicateMember" xml:space="preserve">
+    <value>Member with ID {0} is already assigned to this schedule.</value>
+  </data>
+  <data name="PatrolInvalidGroup" xml:space="preserve">
+    <value>Patrol group is invalid.</value>
+  </data>
+  <data name="PatrolMemberNotFound" xml:space="preserve">
+    <value>Patrol member with ID {0} was not found.</value>
+  </data>
+  <data name="PatrolNotFound" xml:space="preserve">
+    <value>Patrol schedule with ID {0} was not found.</value>
+  </data>
+  <data name="HouseholdDuplicateHouseNumber" xml:space="preserve">
+    <value>House number '{0}' is already registered.</value>
+  </data>
+  <data name="HouseholdDuplicateKk" xml:space="preserve">
+    <value>Family card (KK) number '{0}' is already registered.</value>
+  </data>
+  <data name="HouseholdEmptyHouseNumber" xml:space="preserve">
+    <value>House number cannot be empty.</value>
+  </data>
+  <data name="HouseholdEmptyKk" xml:space="preserve">
+    <value>Family card (KK) number cannot be empty.</value>
+  </data>
+  <data name="HouseholdNotFound" xml:space="preserve">
+    <value>Household with ID {0} was not found.</value>
+  </data>
+  <data name="ResidentDuplicateNationalId" xml:space="preserve">
+    <value>National ID '{0}' is already registered.</value>
+  </data>
+  <data name="ResidentEmptyName" xml:space="preserve">
+    <value>Resident name cannot be empty.</value>
+  </data>
+  <data name="ResidentEmptyNationalId" xml:space="preserve">
+    <value>National ID cannot be empty.</value>
+  </data>
+  <data name="ResidentHeadAlreadyExists" xml:space="preserve">
+    <value>A head of household already exists for household {0}.</value>
+  </data>
+  <data name="ResidentInvalidHousehold" xml:space="preserve">
+    <value>Household with ID {0} is invalid.</value>
+  </data>
+  <data name="ResidentInvalidNationalId" xml:space="preserve">
+    <value>National ID format is invalid.</value>
+  </data>
+  <data name="ResidentNameTooLong" xml:space="preserve">
+    <value>Resident name exceeds the maximum length of {0} characters.</value>
+  </data>
+  <data name="ResidentNoHousehold" xml:space="preserve">
+    <value>Resident with ID {0} is not assigned to any household.</value>
+  </data>
+  <data name="ResidentNotFound" xml:space="preserve">
+    <value>Resident with ID {0} was not found.</value>
+  </data>
+  <data name="ResidentInactive" xml:space="preserve">
+    <value>Resident with ID {0} is inactive.</value>
+  </data>
+  <data name="CommitteePositionRequired" xml:space="preserve">
+    <value>Committee position is required.</value>
+  </data>
+  <data name="CommitteePeriodRequired" xml:space="preserve">
+    <value>Committee period is required.</value>
+  </data>
+  <data name="CommitteeMemberAlreadyAssigned" xml:space="preserve">
+    <value>Resident with ID {0} is already assigned as a committee member.</value>
+  </data>
+  <data name="CommitteeMemberNotFound" xml:space="preserve">
+    <value>Committee member with ID {0} was not found.</value>
+  </data>
+  <data name="LoanNotApproved" xml:space="preserve">
+    <value>Loan with ID {0} has not been approved.</value>
+  </data>
+  <data name="LoanNotBorrowed" xml:space="preserve">
+    <value>Loan with ID {0} is not currently borrowed.</value>
+  </data>
+  <data name="LoanItemEditLocked" xml:space="preserve">
+    <value>Loan items cannot be edited in the current status.</value>
+  </data>
+  <data name="LoanItemRemoveLocked" xml:space="preserve">
+    <value>Loan items cannot be removed in the current status.</value>
+  </data>
+  <data name="LoanCannotCancel" xml:space="preserve">
+    <value>Loan with ID {0} cannot be cancelled.</value>
+  </data>
+</root>

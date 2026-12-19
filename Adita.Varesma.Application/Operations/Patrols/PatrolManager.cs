@@ -1,7 +1,7 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Operations.Patrols;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Operations.Patrols;
-using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
 

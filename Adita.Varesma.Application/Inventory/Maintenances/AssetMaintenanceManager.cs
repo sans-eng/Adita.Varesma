@@ -1,8 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Finance.Expenses;
 using Adita.Varesma.Domain.Inventory.Assets;
 using Adita.Varesma.Domain.Inventory.Maintenances;
-using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Inventory.Maintenances;

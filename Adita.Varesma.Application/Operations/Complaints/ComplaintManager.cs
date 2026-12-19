@@ -1,6 +1,6 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Operations.Complaints;
-using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Operations.Complaints;

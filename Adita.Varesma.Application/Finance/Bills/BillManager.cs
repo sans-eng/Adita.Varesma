@@ -1,8 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Finance.Bills;
 using Adita.Varesma.Application.Abstractions.Residency;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Finance.Bills;
-using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
 

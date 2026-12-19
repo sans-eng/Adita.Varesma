@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Residency
@@ -10,10 +10,10 @@ namespace Adita.Varesma.Domain.Residency
         public Household(string houseNumber, string familyCardNumber, OccupancyStatus occupancyStatus = OccupancyStatus.Permanent)
         {
             if (string.IsNullOrWhiteSpace(houseNumber))
-                throw new DomainException(DomainMessages.HouseholdEmptyHouseNumber, DomainExceptionCodes.HouseholdEmptyHouseNumber);
+                throw new DomainException(DomainErrorMessages.HouseholdEmptyHouseNumber, DomainErrorCodes.HouseholdEmptyHouseNumber);
 
             if (string.IsNullOrWhiteSpace(familyCardNumber))
-                throw new DomainException(DomainMessages.HouseholdEmptyKk, DomainExceptionCodes.HouseholdEmptyKk);
+                throw new DomainException(DomainErrorMessages.HouseholdEmptyKk, DomainErrorCodes.HouseholdEmptyKk);
 
             HouseNumber = houseNumber.Trim();
             FamilyCardNumber = familyCardNumber.Trim();
@@ -24,10 +24,10 @@ namespace Adita.Varesma.Domain.Residency
         public void UpdateInfo(string houseNumber, string familyCardNumber, OccupancyStatus occupancyStatus)
         {
             if (string.IsNullOrWhiteSpace(houseNumber))
-                throw new DomainException(DomainMessages.HouseholdEmptyHouseNumber, DomainExceptionCodes.HouseholdEmptyHouseNumber);
+                throw new DomainException(DomainErrorMessages.HouseholdEmptyHouseNumber, DomainErrorCodes.HouseholdEmptyHouseNumber);
 
             if (string.IsNullOrWhiteSpace(familyCardNumber))
-                throw new DomainException(DomainMessages.HouseholdEmptyKk, DomainExceptionCodes.HouseholdEmptyKk);
+                throw new DomainException(DomainErrorMessages.HouseholdEmptyKk, DomainErrorCodes.HouseholdEmptyKk);
 
             HouseNumber = houseNumber.Trim();
             FamilyCardNumber = familyCardNumber.Trim();

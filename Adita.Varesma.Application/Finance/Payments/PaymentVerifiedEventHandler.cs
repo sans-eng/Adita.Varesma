@@ -1,8 +1,8 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Finance.Bills;
 using Adita.Varesma.Domain.Finance.CashAccounts;
 using Adita.Varesma.Domain.Finance.Payments;
-using Adita.Varesma.Domain.Primitives;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Finance.Payments;

@@ -1,4 +1,4 @@
-using Adita.Varesma.Domain.Primitives;
+using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Finance.Payments
@@ -16,13 +16,13 @@ namespace Adita.Varesma.Domain.Finance.Payments
             string? proofImagePath = null)
         {
             if (billId == Guid.Empty)
-                throw new DomainException(DomainMessages.PaymentInvalidBill, DomainExceptionCodes.PaymentInvalidBill);
+                throw new DomainException(DomainErrorMessages.PaymentInvalidBill, DomainErrorCodes.PaymentInvalidBill);
 
             if (cashAccountId == Guid.Empty)
-                throw new DomainException(DomainMessages.PaymentInvalidCashAccount, DomainExceptionCodes.PaymentInvalidCashAccount);
+                throw new DomainException(DomainErrorMessages.PaymentInvalidCashAccount, DomainErrorCodes.PaymentInvalidCashAccount);
 
             if (amount <= 0)
-                throw new DomainException(DomainMessages.PaymentInvalidAmount, DomainExceptionCodes.PaymentInvalidAmount);
+                throw new DomainException(DomainErrorMessages.PaymentInvalidAmount, DomainErrorCodes.PaymentInvalidAmount);
 
             BillId = billId;
             CashAccountId = cashAccountId;
@@ -50,10 +50,10 @@ namespace Adita.Varesma.Domain.Finance.Payments
         public void Verify(Guid verifierUserId)
         {
             if (verifierUserId == Guid.Empty)
-                throw new DomainException(DomainMessages.PaymentInvalidVerifier, DomainExceptionCodes.PaymentInvalidVerifier);
+                throw new DomainException(DomainErrorMessages.PaymentInvalidVerifier, DomainErrorCodes.PaymentInvalidVerifier);
 
             if (Status != PaymentStatus.PendingVerification)
-                throw new DomainException(DomainMessages.PaymentInvalidStatusForApproval, DomainExceptionCodes.PaymentInvalidStatus);
+                throw new DomainException(DomainErrorMessages.PaymentInvalidStatus, DomainErrorCodes.PaymentInvalidStatus);
 
             Status = PaymentStatus.Verified;
             VerifiedByUserId = verifierUserId;
@@ -64,10 +64,10 @@ namespace Adita.Varesma.Domain.Finance.Payments
         public void Reject(string reason)
         {
             if (Status != PaymentStatus.PendingVerification)
-                throw new DomainException(DomainMessages.PaymentInvalidStatusForRejection, DomainExceptionCodes.PaymentInvalidStatus);
+                throw new DomainException(DomainErrorMessages.PaymentInvalidStatus, DomainErrorCodes.PaymentInvalidStatus);
 
             if (string.IsNullOrWhiteSpace(reason))
-                throw new DomainException(DomainMessages.PaymentEmptyRejectionReason, DomainExceptionCodes.PaymentEmptyRejectionReason);
+                throw new DomainException(DomainErrorMessages.PaymentEmptyRejectionReason, DomainErrorCodes.PaymentEmptyRejectionReason);
 
             Status = PaymentStatus.Rejected;
             RejectionReason = reason.Trim();

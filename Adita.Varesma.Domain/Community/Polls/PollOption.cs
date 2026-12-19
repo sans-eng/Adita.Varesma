@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Community.Polls
@@ -11,7 +11,7 @@ namespace Adita.Varesma.Domain.Community.Polls
         internal PollOption(Guid pollId, string label, int sortOrder) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(label))
-                throw new DomainException(DomainMessages.PollEmptyOption, DomainExceptionCodes.PollEmptyOption);
+                throw new DomainException(DomainErrorMessages.PollEmptyOption, DomainErrorCodes.PollEmptyOption);
 
             PollId = pollId;
             Label = label.Trim();

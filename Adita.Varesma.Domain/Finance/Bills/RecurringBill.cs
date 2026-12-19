@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Finance.Bills
@@ -11,13 +11,13 @@ namespace Adita.Varesma.Domain.Finance.Bills
         public RecurringBill(string title, decimal defaultAmount, int dueDayOfMonth)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.RecurringBillEmptyTitle, DomainExceptionCodes.RecurringBillEmptyTitle);
+                throw new DomainException(DomainErrorMessages.RecurringBillEmptyTitle, DomainErrorCodes.RecurringBillEmptyTitle);
 
             if (defaultAmount <= 0)
-                throw new DomainException(DomainMessages.RecurringBillInvalidAmount, DomainExceptionCodes.RecurringBillInvalidAmount);
+                throw new DomainException(DomainErrorMessages.RecurringBillInvalidAmount, DomainErrorCodes.RecurringBillInvalidAmount);
 
             if (dueDayOfMonth is < 1 or > 28)
-                throw new DomainException(DomainMessages.RecurringBillInvalidDueDay, DomainExceptionCodes.RecurringBillInvalidDueDay);
+                throw new DomainException(DomainErrorMessages.RecurringBillInvalidDueDay, DomainErrorCodes.RecurringBillInvalidDueDay);
 
             Title = title.Trim();
             DefaultAmount = defaultAmount;
@@ -37,13 +37,13 @@ namespace Adita.Varesma.Domain.Finance.Bills
         public void Update(string title, decimal defaultAmount, int dueDayOfMonth)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.RecurringBillEmptyTitle, DomainExceptionCodes.RecurringBillEmptyTitle);
+                throw new DomainException(DomainErrorMessages.RecurringBillEmptyTitle, DomainErrorCodes.RecurringBillEmptyTitle);
 
             if (defaultAmount <= 0)
-                throw new DomainException(DomainMessages.RecurringBillInvalidAmount, DomainExceptionCodes.RecurringBillInvalidAmount);
+                throw new DomainException(DomainErrorMessages.RecurringBillInvalidAmount, DomainErrorCodes.RecurringBillInvalidAmount);
 
             if (dueDayOfMonth is < 1 or > 28)
-                throw new DomainException(DomainMessages.RecurringBillInvalidDueDay, DomainExceptionCodes.RecurringBillInvalidDueDay);
+                throw new DomainException(DomainErrorMessages.RecurringBillInvalidDueDay, DomainErrorCodes.RecurringBillInvalidDueDay);
 
             Title = title.Trim();
             DefaultAmount = defaultAmount;

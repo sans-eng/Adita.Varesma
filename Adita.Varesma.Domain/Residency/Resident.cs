@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 using System.ComponentModel.DataAnnotations;
 
@@ -23,7 +23,7 @@ namespace Adita.Varesma.Domain.Residency
             ValidateName(fullName);
 
             FullName = fullName.Trim();
-            NationalId = nik ?? throw new DomainException(DomainMessages.ResidentEmptyNik, DomainExceptionCodes.ResidentEmptyNik);
+            NationalId = nik ?? throw new DomainException(DomainErrorMessages.ResidentEmptyNationalId, DomainErrorCodes.ResidentEmptyNationalId);
             Role = role;
             HouseholdId = householdId;
         }
@@ -56,13 +56,13 @@ namespace Adita.Varesma.Domain.Residency
             ValidateName(fullName);
 
             FullName = fullName.Trim();
-            NationalId = nik ?? throw new DomainException(DomainMessages.ResidentEmptyNik, DomainExceptionCodes.ResidentEmptyNik);
+            NationalId = nik ?? throw new DomainException(DomainErrorMessages.ResidentEmptyNationalId, DomainErrorCodes.ResidentEmptyNationalId);
         }
 
         public void AssignToHousehold(Guid householdId, FamilyRole role)
         {
             if (householdId == Guid.Empty)
-                throw new DomainException(DomainMessages.ResidentInvalidHousehold, DomainExceptionCodes.ResidentInvalidHousehold);
+                throw new DomainException(DomainErrorMessages.ResidentInvalidHousehold, DomainErrorCodes.ResidentInvalidHousehold);
 
             HouseholdId = householdId;
             Role = role;
@@ -80,10 +80,10 @@ namespace Adita.Varesma.Domain.Residency
         private static void ValidateName(string fullName)
         {
             if (string.IsNullOrWhiteSpace(fullName))
-                throw new DomainException(DomainMessages.ResidentEmptyName, DomainExceptionCodes.ResidentEmptyName);
+                throw new DomainException(DomainErrorMessages.ResidentEmptyName, DomainErrorCodes.ResidentEmptyName);
 
             if (fullName.Trim().Length > MaxFullNameLength)
-                throw new DomainException(string.Format(DomainMessages.ResidentNameTooLong, MaxFullNameLength), DomainExceptionCodes.ResidentNameTooLong);
+                throw new DomainException(string.Format(DomainErrorMessages.ResidentNameTooLong, MaxFullNameLength), DomainErrorCodes.ResidentNameTooLong);
         }
 
         #endregion Private Methods

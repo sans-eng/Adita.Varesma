@@ -1,0 +1,534 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ValidationError" xml:space="preserve">
+    <value>Terjadi satu atau beberapa kesalahan validasi.</value>
+  </data>
+  <data name="DomainRuleViolation" xml:space="preserve">
+    <value>Terjadi pelanggaran aturan domain.</value>
+  </data>
+  <data name="AnnouncementEmptyContent" xml:space="preserve">
+    <value>Isi pengumuman tidak boleh kosong.</value>
+  </data>
+  <data name="AnnouncementEmptyTitle" xml:space="preserve">
+    <value>Judul pengumuman tidak boleh kosong.</value>
+  </data>
+  <data name="AnnouncementNotFound" xml:space="preserve">
+    <value>Pengumuman dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="EventAlreadyCancelled" xml:space="preserve">
+    <value>Acara dengan ID {0} sudah dibatalkan.</value>
+  </data>
+  <data name="EventEmptyLocation" xml:space="preserve">
+    <value>Lokasi acara tidak boleh kosong.</value>
+  </data>
+  <data name="EventEmptyTitle" xml:space="preserve">
+    <value>Judul acara tidak boleh kosong.</value>
+  </data>
+  <data name="EventInvalidDateRange" xml:space="preserve">
+    <value>Rentang tanggal acara tidak valid.</value>
+  </data>
+  <data name="EventNotFound" xml:space="preserve">
+    <value>Acara dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="PollAlreadyVoted" xml:space="preserve">
+    <value>Anda sudah memberikan suara pada polling {0}.</value>
+  </data>
+  <data name="PollClosed" xml:space="preserve">
+    <value>Polling dengan ID {0} sudah ditutup.</value>
+  </data>
+  <data name="PollDuplicateOption" xml:space="preserve">
+    <value>Opsi polling tidak boleh duplikat.</value>
+  </data>
+  <data name="PollEmptyOption" xml:space="preserve">
+    <value>Opsi polling tidak boleh kosong.</value>
+  </data>
+  <data name="PollEmptyQuestion" xml:space="preserve">
+    <value>Pertanyaan polling tidak boleh kosong.</value>
+  </data>
+  <data name="PollEmptySelection" xml:space="preserve">
+    <value>Pilihan suara tidak boleh kosong.</value>
+  </data>
+  <data name="PollInsufficientOptions" xml:space="preserve">
+    <value>Polling minimal harus memiliki {0} opsi.</value>
+  </data>
+  <data name="PollInvalidOption" xml:space="preserve">
+    <value>Opsi polling dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="PollLocked" xml:space="preserve">
+    <value>Polling dengan ID {0} sedang dikunci.</value>
+  </data>
+  <data name="PollNoResidentProfile" xml:space="preserve">
+    <value>Profil warga tidak ditemukan.</value>
+  </data>
+  <data name="PollNotFound" xml:space="preserve">
+    <value>Polling dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="PollSingleChoiceOnly" xml:space="preserve">
+    <value>Polling ini hanya mengizinkan satu pilihan.</value>
+  </data>
+  <data name="BillAlreadyCancelled" xml:space="preserve">
+    <value>Tagihan dengan ID {0} sudah dibatalkan.</value>
+  </data>
+  <data name="BillAlreadyClosed" xml:space="preserve">
+    <value>Tagihan dengan ID {0} sudah ditutup.</value>
+  </data>
+  <data name="BillEmptyNumber" xml:space="preserve">
+    <value>Nomor tagihan tidak boleh kosong.</value>
+  </data>
+  <data name="BillEmptyTitle" xml:space="preserve">
+    <value>Judul tagihan tidak boleh kosong.</value>
+  </data>
+  <data name="BillHasPayments" xml:space="preserve">
+    <value>Tagihan dengan ID {0} sudah memiliki pembayaran.</value>
+  </data>
+  <data name="BillInvalidAmount" xml:space="preserve">
+    <value>Nominal tagihan tidak valid.</value>
+  </data>
+  <data name="BillInvalidHousehold" xml:space="preserve">
+    <value>Data KK/rumah dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="BillInvalidPaymentAmount" xml:space="preserve">
+    <value>Nominal pembayaran tidak valid.</value>
+  </data>
+  <data name="BillInvalidPeriodMonth" xml:space="preserve">
+    <value>Periode bulan tagihan tidak valid.</value>
+  </data>
+  <data name="BillNotFound" xml:space="preserve">
+    <value>Tagihan dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="BillOverpayment" xml:space="preserve">
+    <value>Pembayaran melebihi sisa tagihan ({0}).</value>
+  </data>
+  <data name="RecurringBillEmptyTitle" xml:space="preserve">
+    <value>Judul tagihan rutin tidak boleh kosong.</value>
+  </data>
+  <data name="RecurringBillInactive" xml:space="preserve">
+    <value>Tagihan rutin dengan ID {0} tidak aktif.</value>
+  </data>
+  <data name="RecurringBillInvalidAmount" xml:space="preserve">
+    <value>Nominal tagihan rutin tidak valid.</value>
+  </data>
+  <data name="RecurringBillInvalidDueDay" xml:space="preserve">
+    <value>Tanggal jatuh tempo tagihan rutin tidak valid.</value>
+  </data>
+  <data name="RecurringBillNotFound" xml:space="preserve">
+    <value>Tagihan rutin dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="CashEmptyName" xml:space="preserve">
+    <value>Nama akun kas tidak boleh kosong.</value>
+  </data>
+  <data name="CashInactiveAccount" xml:space="preserve">
+    <value>Akun kas dengan ID {0} tidak aktif.</value>
+  </data>
+  <data name="CashInsufficientBalance" xml:space="preserve">
+    <value>Saldo kas tidak mencukupi (tersedia: {0}, diminta: {1}).</value>
+  </data>
+  <data name="CashInvalidAmount" xml:space="preserve">
+    <value>Nominal kas tidak valid.</value>
+  </data>
+  <data name="CashNotFound" xml:space="preserve">
+    <value>Akun kas dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="CashBookEmptyDescription" xml:space="preserve">
+    <value>Deskripsi buku kas tidak boleh kosong.</value>
+  </data>
+  <data name="CashBookInvalidAccount" xml:space="preserve">
+    <value>Akun kas dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="CashBookInvalidAmount" xml:space="preserve">
+    <value>Nominal buku kas tidak valid.</value>
+  </data>
+  <data name="ExpenseEmptyCategory" xml:space="preserve">
+    <value>Kategori pengeluaran tidak boleh kosong.</value>
+  </data>
+  <data name="ExpenseEmptyTitle" xml:space="preserve">
+    <value>Judul pengeluaran tidak boleh kosong.</value>
+  </data>
+  <data name="ExpenseInvalidAmount" xml:space="preserve">
+    <value>Nominal pengeluaran tidak valid.</value>
+  </data>
+  <data name="ExpenseInvalidCashAccount" xml:space="preserve">
+    <value>Akun kas dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="ExpenseInvalidRecorder" xml:space="preserve">
+    <value>Pencatat dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="PaymentEmptyRejectionReason" xml:space="preserve">
+    <value>Alasan penolakan pembayaran tidak boleh kosong.</value>
+  </data>
+  <data name="PaymentExceedsRemaining" xml:space="preserve">
+    <value>Pembayaran melebihi sisa tagihan ({0}).</value>
+  </data>
+  <data name="PaymentInvalidAmount" xml:space="preserve">
+    <value>Nominal pembayaran tidak valid.</value>
+  </data>
+  <data name="PaymentInvalidBill" xml:space="preserve">
+    <value>Tagihan dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="PaymentInvalidCashAccount" xml:space="preserve">
+    <value>Akun kas dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="PaymentInvalidStatus" xml:space="preserve">
+    <value>Status pembayaran tidak valid.</value>
+  </data>
+  <data name="PaymentInvalidVerifier" xml:space="preserve">
+    <value>Verifikator dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="PaymentNotFound" xml:space="preserve">
+    <value>Pembayaran dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="PaymentPendingExists" xml:space="preserve">
+    <value>Sudah ada pembayaran yang menunggu verifikasi untuk tagihan {0}.</value>
+  </data>
+  <data name="AssetDuplicateCode" xml:space="preserve">
+    <value>Kode aset '{0}' sudah digunakan.</value>
+  </data>
+  <data name="AssetInsufficientStock" xml:space="preserve">
+    <value>Stok aset tidak mencukupi (tersedia: {0}, diminta: {1}).</value>
+  </data>
+  <data name="AssetInvalidCode" xml:space="preserve">
+    <value>Kode aset tidak valid.</value>
+  </data>
+  <data name="AssetInvalidName" xml:space="preserve">
+    <value>Nama aset tidak valid.</value>
+  </data>
+  <data name="AssetInvalidQuantity" xml:space="preserve">
+    <value>Jumlah aset tidak valid.</value>
+  </data>
+  <data name="AssetInvalidRepairQty" xml:space="preserve">
+    <value>Jumlah perbaikan aset tidak valid.</value>
+  </data>
+  <data name="AssetInvalidReturnQty" xml:space="preserve">
+    <value>Jumlah pengembalian aset tidak valid.</value>
+  </data>
+  <data name="AssetInvalidWriteoffQty" xml:space="preserve">
+    <value>Jumlah penghapusan aset tidak valid.</value>
+  </data>
+  <data name="AssetLocationTooLong" xml:space="preserve">
+    <value>Lokasi aset melebihi batas {0} karakter.</value>
+  </data>
+  <data name="AssetNotBorrowable" xml:space="preserve">
+    <value>Aset dengan ID {0} tidak dapat dipinjam.</value>
+  </data>
+  <data name="AssetNotFound" xml:space="preserve">
+    <value>Aset dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="LoanDuplicateItem" xml:space="preserve">
+    <value>Item dengan ID {0} duplikat dalam peminjaman.</value>
+  </data>
+  <data name="LoanEmptyItems" xml:space="preserve">
+    <value>Daftar item peminjaman tidak boleh kosong.</value>
+  </data>
+  <data name="LoanIncompleteReturn" xml:space="preserve">
+    <value>Pengembalian pinjaman dengan ID {0} belum lengkap.</value>
+  </data>
+  <data name="LoanInvalidApprover" xml:space="preserve">
+    <value>Penyetuju dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="LoanInvalidBorrower" xml:space="preserve">
+    <value>Peminjam dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="LoanInvalidDateRange" xml:space="preserve">
+    <value>Rentang tanggal peminjaman tidak valid.</value>
+  </data>
+  <data name="LoanInvalidItemQty" xml:space="preserve">
+    <value>Jumlah item peminjaman tidak valid.</value>
+  </data>
+  <data name="LoanInvalidNumber" xml:space="preserve">
+    <value>Nomor peminjaman tidak valid.</value>
+  </data>
+  <data name="LoanInvalidPurpose" xml:space="preserve">
+    <value>Tujuan peminjaman tidak valid.</value>
+  </data>
+  <data name="LoanInvalidRejection" xml:space="preserve">
+    <value>Alasan penolakan peminjaman tidak valid.</value>
+  </data>
+  <data name="LoanInvalidStatus" xml:space="preserve">
+    <value>Status peminjaman tidak valid.</value>
+  </data>
+  <data name="LoanItemNotFound" xml:space="preserve">
+    <value>Item peminjaman dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="LoanMismatchReturnQty" xml:space="preserve">
+    <value>Jumlah pengembalian item {0} tidak sesuai.</value>
+  </data>
+  <data name="LoanNotFound" xml:space="preserve">
+    <value>Peminjaman dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="MaintenanceEmptyDescription" xml:space="preserve">
+    <value>Deskripsi perawatan tidak boleh kosong.</value>
+  </data>
+  <data name="MaintenanceInvalidQty" xml:space="preserve">
+    <value>Jumlah perawatan tidak valid.</value>
+  </data>
+  <data name="MaintenanceNegativeCost" xml:space="preserve">
+    <value>Biaya perawatan tidak boleh negatif.</value>
+  </data>
+  <data name="ComplaintAlreadyClosed" xml:space="preserve">
+    <value>Pengaduan dengan ID {0} sudah ditutup.</value>
+  </data>
+  <data name="ComplaintEmptyDescription" xml:space="preserve">
+    <value>Deskripsi pengaduan tidak boleh kosong.</value>
+  </data>
+  <data name="ComplaintEmptyRejection" xml:space="preserve">
+    <value>Alasan penolakan pengaduan tidak boleh kosong.</value>
+  </data>
+  <data name="ComplaintEmptyResolution" xml:space="preserve">
+    <value>Penyelesaian pengaduan tidak boleh kosong.</value>
+  </data>
+  <data name="ComplaintEmptyTitle" xml:space="preserve">
+    <value>Judul pengaduan tidak boleh kosong.</value>
+  </data>
+  <data name="ComplaintNoResidentProfile" xml:space="preserve">
+    <value>Profil warga tidak ditemukan.</value>
+  </data>
+  <data name="ComplaintNotFound" xml:space="preserve">
+    <value>Pengaduan dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="LetterCannotCancel" xml:space="preserve">
+    <value>Surat dengan ID {0} tidak dapat dibatalkan.</value>
+  </data>
+  <data name="LetterDestinationTooLong" xml:space="preserve">
+    <value>Tujuan surat melebihi batas {0} karakter.</value>
+  </data>
+  <data name="LetterEmptyNumber" xml:space="preserve">
+    <value>Nomor surat tidak boleh kosong.</value>
+  </data>
+  <data name="LetterEmptyRejection" xml:space="preserve">
+    <value>Alasan penolakan surat tidak boleh kosong.</value>
+  </data>
+  <data name="LetterEmptyRenderedContent" xml:space="preserve">
+    <value>Isi surat yang dirender tidak boleh kosong.</value>
+  </data>
+  <data name="LetterInvalidApprover" xml:space="preserve">
+    <value>Penyetuju dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="LetterInvalidResident" xml:space="preserve">
+    <value>Warga dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="LetterInvalidStatus" xml:space="preserve">
+    <value>Status surat tidak valid.</value>
+  </data>
+  <data name="LetterInvalidType" xml:space="preserve">
+    <value>Jenis surat tidak valid.</value>
+  </data>
+  <data name="LetterInvalidValidityDate" xml:space="preserve">
+    <value>Tanggal berlaku surat tidak valid.</value>
+  </data>
+  <data name="LetterNotFound" xml:space="preserve">
+    <value>Surat dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="LetterNumberTooLong" xml:space="preserve">
+    <value>Nomor surat melebihi batas {0} karakter.</value>
+  </data>
+  <data name="LetterPurposeTooLong" xml:space="preserve">
+    <value>Keperluan surat melebihi batas {0} karakter.</value>
+  </data>
+  <data name="PatrolAlreadyCompleted" xml:space="preserve">
+    <value>Jadwal ronda dengan ID {0} sudah selesai.</value>
+  </data>
+  <data name="PatrolDuplicateDate" xml:space="preserve">
+    <value>Jadwal ronda untuk tanggal {0} sudah ada.</value>
+  </data>
+  <data name="PatrolDuplicateMember" xml:space="preserve">
+    <value>Anggota dengan ID {0} sudah terdaftar di jadwal ini.</value>
+  </data>
+  <data name="PatrolInvalidGroup" xml:space="preserve">
+    <value>Kelompok ronda tidak valid.</value>
+  </data>
+  <data name="PatrolMemberNotFound" xml:space="preserve">
+    <value>Anggota ronda dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="PatrolNotFound" xml:space="preserve">
+    <value>Jadwal ronda dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="HouseholdDuplicateHouseNumber" xml:space="preserve">
+    <value>Nomor rumah '{0}' sudah terdaftar.</value>
+  </data>
+  <data name="HouseholdDuplicateKk" xml:space="preserve">
+    <value>Nomor KK '{0}' sudah terdaftar.</value>
+  </data>
+  <data name="HouseholdEmptyHouseNumber" xml:space="preserve">
+    <value>Nomor rumah tidak boleh kosong.</value>
+  </data>
+  <data name="HouseholdEmptyKk" xml:space="preserve">
+    <value>Nomor KK tidak boleh kosong.</value>
+  </data>
+  <data name="HouseholdNotFound" xml:space="preserve">
+    <value>Rumah/KK dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="ResidentDuplicateNationalId" xml:space="preserve">
+    <value>NIK '{0}' sudah terdaftar.</value>
+  </data>
+  <data name="ResidentEmptyName" xml:space="preserve">
+    <value>Nama warga tidak boleh kosong.</value>
+  </data>
+  <data name="ResidentEmptyNationalId" xml:space="preserve">
+    <value>NIK tidak boleh kosong.</value>
+  </data>
+  <data name="ResidentHeadAlreadyExists" xml:space="preserve">
+    <value>Kepala keluarga untuk rumah/KK {0} sudah ada.</value>
+  </data>
+  <data name="ResidentInvalidHousehold" xml:space="preserve">
+    <value>Data rumah/KK dengan ID {0} tidak valid.</value>
+  </data>
+  <data name="ResidentInvalidNationalId" xml:space="preserve">
+    <value>Format NIK tidak valid.</value>
+  </data>
+  <data name="ResidentNameTooLong" xml:space="preserve">
+    <value>Nama warga melebihi batas {0} karakter.</value>
+  </data>
+  <data name="ResidentNoHousehold" xml:space="preserve">
+    <value>Warga dengan ID {0} belum terhubung dengan rumah/KK.</value>
+  </data>
+  <data name="ResidentNotFound" xml:space="preserve">
+    <value>Warga dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="ResidentInactive" xml:space="preserve">
+    <value>Warga dengan ID {0} tidak aktif.</value>
+  </data>
+  <data name="CommitteePositionRequired" xml:space="preserve">
+    <value>Jabatan pengurus wajib diisi.</value>
+  </data>
+  <data name="CommitteePeriodRequired" xml:space="preserve">
+    <value>Periode kepengurusan wajib diisi.</value>
+  </data>
+  <data name="CommitteeMemberAlreadyAssigned" xml:space="preserve">
+    <value>Warga dengan ID {0} sudah terdaftar sebagai pengurus.</value>
+  </data>
+  <data name="CommitteeMemberNotFound" xml:space="preserve">
+    <value>Anggota pengurus dengan ID {0} tidak ditemukan.</value>
+  </data>
+  <data name="LoanNotApproved" xml:space="preserve">
+    <value>Peminjaman dengan ID {0} belum disetujui.</value>
+  </data>
+  <data name="LoanNotBorrowed" xml:space="preserve">
+    <value>Peminjaman dengan ID {0} tidak sedang dipinjam.</value>
+  </data>
+  <data name="LoanItemEditLocked" xml:space="preserve">
+    <value>Item peminjaman tidak dapat diubah pada status saat ini.</value>
+  </data>
+  <data name="LoanItemRemoveLocked" xml:space="preserve">
+    <value>Item peminjaman tidak dapat dihapus pada status saat ini.</value>
+  </data>
+  <data name="LoanCannotCancel" xml:space="preserve">
+    <value>Peminjaman dengan ID {0} tidak dapat dibatalkan.</value>
+  </data>
+</root>

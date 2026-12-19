@@ -1,4 +1,4 @@
-﻿namespace Adita.Varesma.Domain.Primitives
+﻿namespace Adita.Varesma.Domain.Common
 {
     public class DomainException : Exception
     {

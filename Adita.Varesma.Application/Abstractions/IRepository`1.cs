@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using System.Linq.Expressions;
 
 namespace Adita.Varesma.Application.Abstractions;

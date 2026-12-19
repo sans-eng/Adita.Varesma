@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Domain.Primitives;
+﻿using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 using System;
 using System.Collections.Generic;
@@ -20,13 +20,13 @@ namespace Adita.Varesma.Domain.Community.Events
             Guid createdByUserId) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new DomainException(DomainMessages.EventEmptyTitle, DomainExceptionCodes.EventEmptyTitle);
+                throw new DomainException(DomainErrorMessages.EventEmptyTitle, DomainErrorCodes.EventEmptyTitle);
 
             if (string.IsNullOrWhiteSpace(location))
-                throw new DomainException(DomainMessages.EventEmptyLocation, DomainExceptionCodes.EventEmptyLocation);
+                throw new DomainException(DomainErrorMessages.EventEmptyLocation, DomainErrorCodes.EventEmptyLocation);
 
             if (endAtUtc.HasValue && endAtUtc.Value < startAtUtc)
-                throw new DomainException(DomainMessages.EventInvalidDateRange, DomainExceptionCodes.EventInvalidDateRange);
+                throw new DomainException(DomainErrorMessages.EventInvalidDateRange, DomainErrorCodes.EventInvalidDateRange);
 
             Title = title.Trim();
             Description = description?.Trim() ?? string.Empty;
@@ -52,10 +52,10 @@ namespace Adita.Varesma.Domain.Community.Events
         public void Reschedule(string location, DateTime startAtUtc, DateTime? endAtUtc)
         {
             if (IsCancelled)
-                throw new DomainException(DomainMessages.EventAlreadyCancelled, DomainExceptionCodes.EventAlreadyCancelled);
+                throw new DomainException(DomainErrorMessages.EventAlreadyCancelled, DomainErrorCodes.EventAlreadyCancelled);
 
             if (endAtUtc.HasValue && endAtUtc.Value < startAtUtc)
-                throw new DomainException(DomainMessages.EventInvalidDateRange, DomainExceptionCodes.EventInvalidDateRange);
+                throw new DomainException(DomainErrorMessages.EventInvalidDateRange, DomainErrorCodes.EventInvalidDateRange);
 
             Location = location.Trim();
             StartAtUtc = startAtUtc;
