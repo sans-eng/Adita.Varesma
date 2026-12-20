@@ -1,3 +1,3 @@
-# Adita.Varesma
+# Varesma
 
 Villa Athaland Resident Management
