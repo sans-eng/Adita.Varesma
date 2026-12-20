@@ -33,13 +33,13 @@ public sealed class ExpenseManager(
         CancellationToken cancellationToken = default)
     {
         var cashAccount = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CashSourceAccountNotFound, DomainExceptionCodes.CashNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CashSourceAccountNotFound, DomainExceptionCodes.CashNotFound);
 
         if (!cashAccount.IsActive)
-            throw new DomainException(DomainMessages.CashInactiveAccountForExpense, DomainExceptionCodes.CashInactiveAccount);
+            throw new DomainException(DomainErrorMessages.CashInactiveAccountForExpense, DomainExceptionCodes.CashInactiveAccount);
 
         if (cashAccount.CurrentBalance < amount)
-            throw new DomainException(DomainMessages.CashInsufficientBalanceForExpense, DomainExceptionCodes.CashInsufficientBalance);
+            throw new DomainException(DomainErrorMessages.CashInsufficientBalanceForExpense, DomainExceptionCodes.CashInsufficientBalance);
 
         var expense = new Expense(
             cashAccountId,

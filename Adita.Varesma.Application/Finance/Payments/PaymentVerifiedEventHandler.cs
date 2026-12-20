@@ -36,10 +36,10 @@ internal sealed class PaymentVerifiedEventHandler : IDomainEventHandler<PaymentV
     public async Task HandleAsync(PaymentVerifiedEvent domainEvent, CancellationToken cancellationToken = default)
     {
         var bill = await _billRepository.GetByIdAsync(domainEvent.BillId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.BillNotFoundOnPaymentVerified, DomainExceptionCodes.BillNotFound);
+            ?? throw new DomainException(DomainErrorMessages.BillNotFoundOnPaymentVerified, DomainExceptionCodes.BillNotFound);
 
         var cashAccount = await _cashAccountRepository.GetByIdAsync(domainEvent.CashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CashNotFoundOnPaymentVerified, DomainExceptionCodes.CashNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CashNotFoundOnPaymentVerified, DomainExceptionCodes.CashNotFound);
 
         bill.ApplyPayment(domainEvent.Amount);
         cashAccount.Deposit(domainEvent.Amount);

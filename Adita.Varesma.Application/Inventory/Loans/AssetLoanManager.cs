@@ -38,10 +38,10 @@ public sealed class AssetLoanManager(
         CancellationToken cancellationToken = default)
     {
         if (items.Count == 0)
-            throw new DomainException(DomainMessages.LoanItemsRequired, DomainExceptionCodes.LoanEmptyItems);
+            throw new DomainException(DomainErrorMessages.LoanEmptyItems, DomainExceptionCodes.LoanEmptyItems);
 
         _ = await _residentRepository.GetByIdAsync(borrowerResidentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentBorrowerNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         var year = borrowDate.Year;
         var sequence = await _loanQueryService.CountLoansInYearAsync(year, cancellationToken) + 1;
@@ -52,13 +52,13 @@ public sealed class AssetLoanManager(
         foreach (var item in items)
         {
             var asset = await _assetRepository.GetByIdAsync(item.AssetId, cancellationToken)
-                ?? throw new DomainException(DomainMessages.AssetDataNotFound, DomainExceptionCodes.AssetNotFound);
+                ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
 
             if (!asset.IsBorrowable)
-                throw new DomainException(string.Format(DomainMessages.AssetUnavailableForLoan, asset.Name), DomainExceptionCodes.AssetNotBorrowable);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetNotBorrowable, asset.Name), DomainExceptionCodes.AssetNotBorrowable);
 
             if (asset.AvailableQuantity < item.Quantity)
-                throw new DomainException(string.Format(DomainMessages.AssetInsufficientStock, asset.Name, asset.AvailableQuantity), DomainExceptionCodes.AssetInsufficientStock);
+                throw new DomainException(string.Format(DomainErrorMessages.AssetInsufficientStock, asset.Name, asset.AvailableQuantity), DomainExceptionCodes.AssetInsufficientStock);
 
             loan.AddItem(item.AssetId, item.Quantity);
         }
@@ -72,7 +72,7 @@ public sealed class AssetLoanManager(
     public async Task ApproveAsync(Guid loanId, CancellationToken cancellationToken = default)
     {
         var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
 
         loan.Approve(_currentUser.UserId);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -81,12 +81,12 @@ public sealed class AssetLoanManager(
     public async Task MarkAsBorrowedAsync(Guid loanId, CancellationToken cancellationToken = default)
     {
         var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
 
         foreach (var item in loan.Items)
         {
             var asset = await _assetRepository.GetByIdAsync(item.AssetId, cancellationToken)
-                ?? throw new DomainException(DomainMessages.AssetDataNotFound, DomainExceptionCodes.AssetNotFound);
+                ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
 
             asset.ReserveForLoan(item.RequestedQuantity);
         }
@@ -101,14 +101,14 @@ public sealed class AssetLoanManager(
         CancellationToken cancellationToken = default)
     {
         var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
 
         foreach (var returned in returnedItems)
         {
             loan.ReturnItem(returned.AssetId, returned.GoodQuantity, returned.DamagedQuantity, returned.ConditionNote);
 
             var asset = await _assetRepository.GetByIdAsync(returned.AssetId, cancellationToken)
-                ?? throw new DomainException(DomainMessages.AssetDataNotFound, DomainExceptionCodes.AssetNotFound);
+                ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
 
             asset.ReturnFromLoan(returned.GoodQuantity, returned.DamagedQuantity);
         }
@@ -120,7 +120,7 @@ public sealed class AssetLoanManager(
     public async Task RejectAsync(Guid loanId, string reason, CancellationToken cancellationToken = default)
     {
         var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
 
         loan.Reject(reason);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -129,7 +129,7 @@ public sealed class AssetLoanManager(
     public async Task CancelAsync(Guid loanId, CancellationToken cancellationToken = default)
     {
         var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
 
         loan.Cancel();
         await _unitOfWork.SaveChangesAsync(cancellationToken);

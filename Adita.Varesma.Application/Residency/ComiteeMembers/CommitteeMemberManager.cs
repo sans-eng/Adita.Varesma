@@ -27,16 +27,16 @@ public sealed class CommitteeMemberManager(
         CancellationToken cancellationToken = default)
     {
         var resident = await _residentRepository.GetByIdAsync(residentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         if (resident.Status != ResidentStatus.Active)
-            throw new DomainException(DomainMessages.ResidentInactive, DomainExceptionCodes.ResidentInactive);
+            throw new DomainException(DomainErrorMessages.ResidentInactive, DomainExceptionCodes.ResidentInactive);
 
         if (string.IsNullOrWhiteSpace(position))
-            throw new DomainException(DomainMessages.CommitteePositionRequired, DomainExceptionCodes.CommitteePositionRequired);
+            throw new DomainException(DomainErrorMessages.CommitteePositionRequired, DomainExceptionCodes.CommitteePositionRequired);
 
         if (string.IsNullOrWhiteSpace(period))
-            throw new DomainException(DomainMessages.CommitteePeriodRequired, DomainExceptionCodes.CommitteePeriodRequired);
+            throw new DomainException(DomainErrorMessages.CommitteePeriodRequired, DomainExceptionCodes.CommitteePeriodRequired);
 
         var normalizedPosition = position.Trim();
         var normalizedPeriod = period.Trim();
@@ -48,7 +48,7 @@ public sealed class CommitteeMemberManager(
             cancellationToken);
 
         if (alreadyAssigned)
-            throw new DomainException(DomainMessages.CommitteeMemberAlreadyAssigned, DomainExceptionCodes.CommitteeMemberAlreadyAssigned);
+            throw new DomainException(DomainErrorMessages.CommitteeMemberAlreadyAssigned, DomainExceptionCodes.CommitteeMemberAlreadyAssigned);
 
         var member = new CommitteeMember
         {
@@ -71,13 +71,13 @@ public sealed class CommitteeMemberManager(
         CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(position))
-            throw new DomainException(DomainMessages.CommitteePositionRequired, DomainExceptionCodes.CommitteePositionRequired);
+            throw new DomainException(DomainErrorMessages.CommitteePositionRequired, DomainExceptionCodes.CommitteePositionRequired);
 
         if (string.IsNullOrWhiteSpace(period))
-            throw new DomainException(DomainMessages.CommitteePeriodRequired, DomainExceptionCodes.CommitteePeriodRequired);
+            throw new DomainException(DomainErrorMessages.CommitteePeriodRequired, DomainExceptionCodes.CommitteePeriodRequired);
 
         var member = await _committeeMemberRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CommitteeMemberNotFound, DomainExceptionCodes.CommitteeMemberNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CommitteeMemberNotFound, DomainExceptionCodes.CommitteeMemberNotFound);
 
         member.Position = position.Trim();
         member.Period = period.Trim();
@@ -91,7 +91,7 @@ public sealed class CommitteeMemberManager(
         CancellationToken cancellationToken = default)
     {
         var member = await _committeeMemberRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CommitteeMemberNotFound, DomainExceptionCodes.CommitteeMemberNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CommitteeMemberNotFound, DomainExceptionCodes.CommitteeMemberNotFound);
 
         member.IsActive = isActive;
 

@@ -1,4 +1,6 @@
-﻿using Adita.Varesma.Domain.Community.Announcements;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Community.Announcements;
+using MediatR;
 
 namespace Adita.Varesma.Application.Abstractions.Community.Announcements;
 
@@ -6,7 +8,7 @@ public interface IAnnouncementManager
 {
     #region Methods
 
-    Task<Guid> PublishAsync(
+    Task<Outcome<Guid, AnnouncementError>> PublishAsync(
         string title,
         string content,
         AnnouncementCategory category,
@@ -14,7 +16,7 @@ public interface IAnnouncementManager
         string? attachmentPath = null,
         CancellationToken cancellationToken = default);
 
-    Task UpdateAsync(
+    Task<Outcome<Unit, AnnouncementError>> UpdateAsync(
         Guid id,
         string title,
         string content,
@@ -23,12 +25,12 @@ public interface IAnnouncementManager
         string? attachmentPath,
         CancellationToken cancellationToken = default);
 
-    Task TogglePinAsync(
+    Task<Outcome<Unit, AnnouncementError>> TogglePinAsync(
         Guid id,
         bool isPinned,
         CancellationToken cancellationToken = default);
 
-    Task DeleteAsync(
+    Task<Outcome<Unit, AnnouncementError>> DeleteAsync(
         Guid id,
         CancellationToken cancellationToken = default);
 

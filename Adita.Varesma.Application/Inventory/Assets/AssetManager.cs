@@ -45,7 +45,7 @@ public sealed class AssetManager
         var normalizedCode = code.Trim().ToUpperInvariant();
 
         if (await _assetQueryService.ExistsByCodeAsync(normalizedCode, null, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.AssetDuplicateCode, normalizedCode), DomainExceptionCodes.AssetDuplicateCode);
+            throw new DomainException(string.Format(DomainErrorMessages.AssetDuplicateCode, normalizedCode), DomainExceptionCodes.AssetDuplicateCode);
 
         var asset = new Asset(
             normalizedCode,
@@ -72,7 +72,7 @@ public sealed class AssetManager
         CancellationToken cancellationToken = default)
     {
         var asset = await _assetRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
+            ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
 
         asset.UpdateInfo(name, category, storageLocation, isBorrowable, photoPath);
         await _unitOfWork.SaveChangesAsync(cancellationToken);

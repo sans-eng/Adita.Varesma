@@ -38,19 +38,19 @@ public sealed class PaymentManager(
         CancellationToken cancellationToken = default)
     {
         var bill = await _billRepository.GetByIdAsync(billId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.BillNotFoundOnPayment, DomainExceptionCodes.BillNotFound);
+            ?? throw new DomainException(DomainErrorMessages.BillNotFoundOnPayment, DomainExceptionCodes.BillNotFound);
 
         if (amount > bill.RemainingAmount)
-            throw new DomainException(DomainMessages.PaymentExceedsRemaining, DomainExceptionCodes.PaymentExceedsRemaining);
+            throw new DomainException(DomainErrorMessages.PaymentExceedsRemaining, DomainExceptionCodes.PaymentExceedsRemaining);
 
         var cashAccount = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
 
         if (!cashAccount.IsActive)
-            throw new DomainException(DomainMessages.CashInactiveDestinationAccount, DomainExceptionCodes.CashInactiveAccount);
+            throw new DomainException(DomainErrorMessages.CashInactiveDestinationAccount, DomainExceptionCodes.CashInactiveAccount);
 
         if (await _paymentQueryService.HasPendingPaymentForBillAsync(billId, cancellationToken))
-            throw new DomainException(DomainMessages.PaymentPendingExists, DomainExceptionCodes.PaymentPendingExists);
+            throw new DomainException(DomainErrorMessages.PaymentPendingExists, DomainExceptionCodes.PaymentPendingExists);
 
         var payment = new Payment(billId, cashAccountId, amount, method, proofImagePath);
 
@@ -63,7 +63,7 @@ public sealed class PaymentManager(
     public async Task VerifyAsync(Guid paymentId, CancellationToken cancellationToken = default)
     {
         var payment = await _paymentRepository.GetByIdAsync(paymentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PaymentNotFound, DomainExceptionCodes.PaymentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PaymentNotFound, DomainExceptionCodes.PaymentNotFound);
 
         payment.Verify(_currentUser.UserId);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -72,7 +72,7 @@ public sealed class PaymentManager(
     public async Task RejectAsync(Guid paymentId, string reason, CancellationToken cancellationToken = default)
     {
         var payment = await _paymentRepository.GetByIdAsync(paymentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PaymentNotFound, DomainExceptionCodes.PaymentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PaymentNotFound, DomainExceptionCodes.PaymentNotFound);
 
         payment.Reject(reason);
         await _unitOfWork.SaveChangesAsync(cancellationToken);

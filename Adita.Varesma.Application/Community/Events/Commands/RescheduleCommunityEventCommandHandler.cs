@@ -1,25 +1,27 @@
-﻿using Adita.Varesma.Application.Community.Events;
+﻿using Adita.Varesma.Application.Abstractions.Community.Events;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Community.Events;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Events.Commands;
 
 public sealed class RescheduleCommunityEventCommandHandler(
-    CommunityEventManager communityEventManager)
-    : IRequestHandler<RescheduleCommunityEventCommand>
+    ICommunityEventManager communityEventManager)
+    : IRequestHandler<RescheduleCommunityEventCommand, Outcome<Unit, CommunityEventEventError>>
 {
     #region Private Fields
 
-    private readonly CommunityEventManager _communityEventManager = communityEventManager;
+    private readonly ICommunityEventManager _communityEventManager = communityEventManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, CommunityEventEventError>> Handle(
         RescheduleCommunityEventCommand request,
         CancellationToken cancellationToken)
     {
-        await _communityEventManager.RescheduleAsync(
+        return await _communityEventManager.RescheduleAsync(
             request.Id,
             request.Location,
             request.StartAtUtc,

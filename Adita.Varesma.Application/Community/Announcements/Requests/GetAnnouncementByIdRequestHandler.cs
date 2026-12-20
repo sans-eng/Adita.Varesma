@@ -1,13 +1,15 @@
-﻿using Adita.Varesma.Application.Common.Results;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Common.Results;
 using Adita.Varesma.Application.Community.Announcements.Responses;
 using Adita.Varesma.Application.Resources;
+using Adita.Varesma.Domain.Community.Announcements;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Announcements.Requests;
 
 public sealed class GetAnnouncementByIdRequestHandler(
     IAnnouncementQueryService announcementQueryService)
-    : IRequestHandler<GetAnnouncementByIdRequest, Result<GetAnnouncementByIdResponse>>
+    : IRequestHandler<GetAnnouncementByIdRequest, Outcome<GetAnnouncementByIdResponse, AnnouncementError>>
 {
     #region Private Fields
 
@@ -17,7 +19,7 @@ public sealed class GetAnnouncementByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<Result<GetAnnouncementByIdResponse>> Handle(
+    public async Task<Outcome<GetAnnouncementByIdResponse, AnnouncementError>> Handle(
     GetAnnouncementByIdRequest request,
     CancellationToken cancellationToken)
     {
@@ -27,10 +29,10 @@ public sealed class GetAnnouncementByIdRequestHandler(
 
         if (announcement is null)
         {
-            return Error.NotFound(ErrorCodes.AnnouncementNotFound, ErrorMessages.Announcement_NotFound);
+            return new AnnouncementNotFoundError(request.Id);
         }
 
-        return Result.Success(new GetAnnouncementByIdResponse(announcement));
+        return new GetAnnouncementByIdResponse(announcement);
     }
 
     #endregion Public Methods

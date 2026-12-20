@@ -1,26 +1,29 @@
-﻿using Adita.Varesma.Application.Community.Events;
+﻿using Adita.Varesma.Application.Abstractions.Community.Events;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Community.Events.Responses;
+using Adita.Varesma.Application.Extensions;
+using Adita.Varesma.Domain.Community.Events;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Events.Commands;
 
 public sealed class CreateCommunityEventCommandHandler(
-    CommunityEventManager communityEventManager)
-    : IRequestHandler<CreateCommunityEventCommand, CreateCommunityEventResponse>
+    ICommunityEventManager communityEventManager)
+    : IRequestHandler<CreateCommunityEventCommand, Outcome<CreateCommunityEventResponse, CommunityEventEventError>>
 {
     #region Private Fields
 
-    private readonly CommunityEventManager _communityEventManager = communityEventManager;
+    private readonly ICommunityEventManager _communityEventManager = communityEventManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task<CreateCommunityEventResponse> Handle(
+    public async Task<Outcome<CreateCommunityEventResponse, CommunityEventEventError>> Handle(
         CreateCommunityEventCommand request,
         CancellationToken cancellationToken)
     {
-        var id = await _communityEventManager.CreateAsync(
+        var result = await _communityEventManager.CreateAsync(
             request.Title,
             request.Description,
             request.Location,
@@ -28,7 +31,7 @@ public sealed class CreateCommunityEventCommandHandler(
             request.EndAtUtc,
             cancellationToken);
 
-        return new CreateCommunityEventResponse(id);
+        return result.Map(p => new CreateCommunityEventResponse(p));
     }
 
     #endregion Public Methods

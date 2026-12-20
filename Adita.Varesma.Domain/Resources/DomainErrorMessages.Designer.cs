@@ -22,7 +22,7 @@ namespace Adita.Varesma.Domain.Resources {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class DomainErrorMessages {
+    public class DomainErrorMessages {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace Adita.Varesma.Domain.Resources {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Adita.Varesma.Domain.Resources.DomainErrorMessages", typeof(DomainErrorMessages).Assembly);
@@ -51,7 +51,7 @@ namespace Adita.Varesma.Domain.Resources {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Announcement content cannot be empty..
         /// </summary>
-        internal static string AnnouncementEmptyContent {
+        public static string AnnouncementEmptyContent {
             get {
                 return ResourceManager.GetString("AnnouncementEmptyContent", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Announcement title cannot be empty..
         /// </summary>
-        internal static string AnnouncementEmptyTitle {
+        public static string AnnouncementEmptyTitle {
             get {
                 return ResourceManager.GetString("AnnouncementEmptyTitle", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Announcement with ID {0} was not found..
         /// </summary>
-        internal static string AnnouncementNotFound {
+        public static string AnnouncementNotFound {
             get {
                 return ResourceManager.GetString("AnnouncementNotFound", resourceCulture);
             }
@@ -90,7 +90,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset code &apos;{0}&apos; is already in use..
         /// </summary>
-        internal static string AssetDuplicateCode {
+        public static string AssetDuplicateCode {
             get {
                 return ResourceManager.GetString("AssetDuplicateCode", resourceCulture);
             }
@@ -99,7 +99,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Insufficient asset stock (available: {0}, requested: {1})..
         /// </summary>
-        internal static string AssetInsufficientStock {
+        public static string AssetInsufficientStock {
             get {
                 return ResourceManager.GetString("AssetInsufficientStock", resourceCulture);
             }
@@ -108,7 +108,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset code is invalid..
         /// </summary>
-        internal static string AssetInvalidCode {
+        public static string AssetInvalidCode {
             get {
                 return ResourceManager.GetString("AssetInvalidCode", resourceCulture);
             }
@@ -117,7 +117,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset name is invalid..
         /// </summary>
-        internal static string AssetInvalidName {
+        public static string AssetInvalidName {
             get {
                 return ResourceManager.GetString("AssetInvalidName", resourceCulture);
             }
@@ -126,7 +126,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset quantity is invalid..
         /// </summary>
-        internal static string AssetInvalidQuantity {
+        public static string AssetInvalidQuantity {
             get {
                 return ResourceManager.GetString("AssetInvalidQuantity", resourceCulture);
             }
@@ -135,7 +135,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset repair quantity is invalid..
         /// </summary>
-        internal static string AssetInvalidRepairQty {
+        public static string AssetInvalidRepairQty {
             get {
                 return ResourceManager.GetString("AssetInvalidRepairQty", resourceCulture);
             }
@@ -144,7 +144,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset return quantity is invalid..
         /// </summary>
-        internal static string AssetInvalidReturnQty {
+        public static string AssetInvalidReturnQty {
             get {
                 return ResourceManager.GetString("AssetInvalidReturnQty", resourceCulture);
             }
@@ -153,7 +153,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset write-off quantity is invalid..
         /// </summary>
-        internal static string AssetInvalidWriteoffQty {
+        public static string AssetInvalidWriteoffQty {
             get {
                 return ResourceManager.GetString("AssetInvalidWriteoffQty", resourceCulture);
             }
@@ -162,7 +162,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset location exceeds the maximum length of {0} characters..
         /// </summary>
-        internal static string AssetLocationTooLong {
+        public static string AssetLocationTooLong {
             get {
                 return ResourceManager.GetString("AssetLocationTooLong", resourceCulture);
             }
@@ -171,7 +171,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset with ID {0} is not borrowable..
         /// </summary>
-        internal static string AssetNotBorrowable {
+        public static string AssetNotBorrowable {
             get {
                 return ResourceManager.GetString("AssetNotBorrowable", resourceCulture);
             }
@@ -180,7 +180,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Asset with ID {0} was not found..
         /// </summary>
-        internal static string AssetNotFound {
+        public static string AssetNotFound {
             get {
                 return ResourceManager.GetString("AssetNotFound", resourceCulture);
             }
@@ -189,7 +189,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill with ID {0} is already cancelled..
         /// </summary>
-        internal static string BillAlreadyCancelled {
+        public static string BillAlreadyCancelled {
             get {
                 return ResourceManager.GetString("BillAlreadyCancelled", resourceCulture);
             }
@@ -198,7 +198,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill with ID {0} is already closed..
         /// </summary>
-        internal static string BillAlreadyClosed {
+        public static string BillAlreadyClosed {
             get {
                 return ResourceManager.GetString("BillAlreadyClosed", resourceCulture);
             }
@@ -207,7 +207,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill number cannot be empty..
         /// </summary>
-        internal static string BillEmptyNumber {
+        public static string BillEmptyNumber {
             get {
                 return ResourceManager.GetString("BillEmptyNumber", resourceCulture);
             }
@@ -216,7 +216,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill title cannot be empty..
         /// </summary>
-        internal static string BillEmptyTitle {
+        public static string BillEmptyTitle {
             get {
                 return ResourceManager.GetString("BillEmptyTitle", resourceCulture);
             }
@@ -225,7 +225,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill with ID {0} already has payments..
         /// </summary>
-        internal static string BillHasPayments {
+        public static string BillHasPayments {
             get {
                 return ResourceManager.GetString("BillHasPayments", resourceCulture);
             }
@@ -234,7 +234,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill amount is invalid..
         /// </summary>
-        internal static string BillInvalidAmount {
+        public static string BillInvalidAmount {
             get {
                 return ResourceManager.GetString("BillInvalidAmount", resourceCulture);
             }
@@ -243,7 +243,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Household with ID {0} is invalid..
         /// </summary>
-        internal static string BillInvalidHousehold {
+        public static string BillInvalidHousehold {
             get {
                 return ResourceManager.GetString("BillInvalidHousehold", resourceCulture);
             }
@@ -252,7 +252,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Payment amount is invalid..
         /// </summary>
-        internal static string BillInvalidPaymentAmount {
+        public static string BillInvalidPaymentAmount {
             get {
                 return ResourceManager.GetString("BillInvalidPaymentAmount", resourceCulture);
             }
@@ -261,7 +261,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill period month is invalid..
         /// </summary>
-        internal static string BillInvalidPeriodMonth {
+        public static string BillInvalidPeriodMonth {
             get {
                 return ResourceManager.GetString("BillInvalidPeriodMonth", resourceCulture);
             }
@@ -270,16 +270,34 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill with ID {0} was not found..
         /// </summary>
-        internal static string BillNotFound {
+        public static string BillNotFound {
             get {
                 return ResourceManager.GetString("BillNotFound", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string BillNotFoundOnPayment {
+            get {
+                return ResourceManager.GetString("BillNotFoundOnPayment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string BillNotFoundOnPaymentVerified {
+            get {
+                return ResourceManager.GetString("BillNotFoundOnPaymentVerified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Payment exceeds the remaining bill balance ({0})..
         /// </summary>
-        internal static string BillOverpayment {
+        public static string BillOverpayment {
             get {
                 return ResourceManager.GetString("BillOverpayment", resourceCulture);
             }
@@ -288,7 +306,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash book description cannot be empty..
         /// </summary>
-        internal static string CashBookEmptyDescription {
+        public static string CashBookEmptyDescription {
             get {
                 return ResourceManager.GetString("CashBookEmptyDescription", resourceCulture);
             }
@@ -297,7 +315,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash account with ID {0} is invalid..
         /// </summary>
-        internal static string CashBookInvalidAccount {
+        public static string CashBookInvalidAccount {
             get {
                 return ResourceManager.GetString("CashBookInvalidAccount", resourceCulture);
             }
@@ -306,7 +324,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash book amount is invalid..
         /// </summary>
-        internal static string CashBookInvalidAmount {
+        public static string CashBookInvalidAmount {
             get {
                 return ResourceManager.GetString("CashBookInvalidAmount", resourceCulture);
             }
@@ -315,7 +333,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash account name cannot be empty..
         /// </summary>
-        internal static string CashEmptyName {
+        public static string CashEmptyName {
             get {
                 return ResourceManager.GetString("CashEmptyName", resourceCulture);
             }
@@ -324,25 +342,52 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash account with ID {0} is inactive..
         /// </summary>
-        internal static string CashInactiveAccount {
+        public static string CashInactiveAccount {
             get {
                 return ResourceManager.GetString("CashInactiveAccount", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CashInactiveAccountForExpense {
+            get {
+                return ResourceManager.GetString("CashInactiveAccountForExpense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CashInactiveDestinationAccount {
+            get {
+                return ResourceManager.GetString("CashInactiveDestinationAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Insufficient cash balance (available: {0}, requested: {1})..
         /// </summary>
-        internal static string CashInsufficientBalance {
+        public static string CashInsufficientBalance {
             get {
                 return ResourceManager.GetString("CashInsufficientBalance", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CashInsufficientBalanceForExpense {
+            get {
+                return ResourceManager.GetString("CashInsufficientBalanceForExpense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cash amount is invalid..
         /// </summary>
-        internal static string CashInvalidAmount {
+        public static string CashInvalidAmount {
             get {
                 return ResourceManager.GetString("CashInvalidAmount", resourceCulture);
             }
@@ -351,16 +396,43 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash account with ID {0} was not found..
         /// </summary>
-        internal static string CashNotFound {
+        public static string CashNotFound {
             get {
                 return ResourceManager.GetString("CashNotFound", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CashNotFoundOnExpenseRecorded {
+            get {
+                return ResourceManager.GetString("CashNotFoundOnExpenseRecorded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CashNotFoundOnPaymentVerified {
+            get {
+                return ResourceManager.GetString("CashNotFoundOnPaymentVerified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CashSourceAccountNotFound {
+            get {
+                return ResourceManager.GetString("CashSourceAccountNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Resident with ID {0} is already assigned as a committee member..
         /// </summary>
-        internal static string CommitteeMemberAlreadyAssigned {
+        public static string CommitteeMemberAlreadyAssigned {
             get {
                 return ResourceManager.GetString("CommitteeMemberAlreadyAssigned", resourceCulture);
             }
@@ -369,7 +441,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Committee member with ID {0} was not found..
         /// </summary>
-        internal static string CommitteeMemberNotFound {
+        public static string CommitteeMemberNotFound {
             get {
                 return ResourceManager.GetString("CommitteeMemberNotFound", resourceCulture);
             }
@@ -378,7 +450,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Committee period is required..
         /// </summary>
-        internal static string CommitteePeriodRequired {
+        public static string CommitteePeriodRequired {
             get {
                 return ResourceManager.GetString("CommitteePeriodRequired", resourceCulture);
             }
@@ -387,7 +459,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Committee position is required..
         /// </summary>
-        internal static string CommitteePositionRequired {
+        public static string CommitteePositionRequired {
             get {
                 return ResourceManager.GetString("CommitteePositionRequired", resourceCulture);
             }
@@ -396,7 +468,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Complaint with ID {0} is already closed..
         /// </summary>
-        internal static string ComplaintAlreadyClosed {
+        public static string ComplaintAlreadyClosed {
             get {
                 return ResourceManager.GetString("ComplaintAlreadyClosed", resourceCulture);
             }
@@ -405,7 +477,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Complaint description cannot be empty..
         /// </summary>
-        internal static string ComplaintEmptyDescription {
+        public static string ComplaintEmptyDescription {
             get {
                 return ResourceManager.GetString("ComplaintEmptyDescription", resourceCulture);
             }
@@ -414,7 +486,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Complaint rejection reason cannot be empty..
         /// </summary>
-        internal static string ComplaintEmptyRejection {
+        public static string ComplaintEmptyRejection {
             get {
                 return ResourceManager.GetString("ComplaintEmptyRejection", resourceCulture);
             }
@@ -423,7 +495,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Complaint resolution cannot be empty..
         /// </summary>
-        internal static string ComplaintEmptyResolution {
+        public static string ComplaintEmptyResolution {
             get {
                 return ResourceManager.GetString("ComplaintEmptyResolution", resourceCulture);
             }
@@ -432,7 +504,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Complaint title cannot be empty..
         /// </summary>
-        internal static string ComplaintEmptyTitle {
+        public static string ComplaintEmptyTitle {
             get {
                 return ResourceManager.GetString("ComplaintEmptyTitle", resourceCulture);
             }
@@ -441,7 +513,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Resident profile was not found..
         /// </summary>
-        internal static string ComplaintNoResidentProfile {
+        public static string ComplaintNoResidentProfile {
             get {
                 return ResourceManager.GetString("ComplaintNoResidentProfile", resourceCulture);
             }
@@ -450,7 +522,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Complaint with ID {0} was not found..
         /// </summary>
-        internal static string ComplaintNotFound {
+        public static string ComplaintNotFound {
             get {
                 return ResourceManager.GetString("ComplaintNotFound", resourceCulture);
             }
@@ -459,7 +531,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to A domain rule violation occurred..
         /// </summary>
-        internal static string DomainRuleViolation {
+        public static string DomainRuleViolation {
             get {
                 return ResourceManager.GetString("DomainRuleViolation", resourceCulture);
             }
@@ -468,7 +540,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Event with ID {0} is already cancelled..
         /// </summary>
-        internal static string EventAlreadyCancelled {
+        public static string EventAlreadyCancelled {
             get {
                 return ResourceManager.GetString("EventAlreadyCancelled", resourceCulture);
             }
@@ -477,7 +549,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Event location cannot be empty..
         /// </summary>
-        internal static string EventEmptyLocation {
+        public static string EventEmptyLocation {
             get {
                 return ResourceManager.GetString("EventEmptyLocation", resourceCulture);
             }
@@ -486,7 +558,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Event title cannot be empty..
         /// </summary>
-        internal static string EventEmptyTitle {
+        public static string EventEmptyTitle {
             get {
                 return ResourceManager.GetString("EventEmptyTitle", resourceCulture);
             }
@@ -495,7 +567,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Event date range is invalid..
         /// </summary>
-        internal static string EventInvalidDateRange {
+        public static string EventInvalidDateRange {
             get {
                 return ResourceManager.GetString("EventInvalidDateRange", resourceCulture);
             }
@@ -504,7 +576,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Event with ID {0} was not found..
         /// </summary>
-        internal static string EventNotFound {
+        public static string EventNotFound {
             get {
                 return ResourceManager.GetString("EventNotFound", resourceCulture);
             }
@@ -513,7 +585,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Expense category cannot be empty..
         /// </summary>
-        internal static string ExpenseEmptyCategory {
+        public static string ExpenseEmptyCategory {
             get {
                 return ResourceManager.GetString("ExpenseEmptyCategory", resourceCulture);
             }
@@ -522,7 +594,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Expense title cannot be empty..
         /// </summary>
-        internal static string ExpenseEmptyTitle {
+        public static string ExpenseEmptyTitle {
             get {
                 return ResourceManager.GetString("ExpenseEmptyTitle", resourceCulture);
             }
@@ -531,7 +603,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Expense amount is invalid..
         /// </summary>
-        internal static string ExpenseInvalidAmount {
+        public static string ExpenseInvalidAmount {
             get {
                 return ResourceManager.GetString("ExpenseInvalidAmount", resourceCulture);
             }
@@ -540,7 +612,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash account with ID {0} is invalid..
         /// </summary>
-        internal static string ExpenseInvalidCashAccount {
+        public static string ExpenseInvalidCashAccount {
             get {
                 return ResourceManager.GetString("ExpenseInvalidCashAccount", resourceCulture);
             }
@@ -549,7 +621,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Recorder with ID {0} is invalid..
         /// </summary>
-        internal static string ExpenseInvalidRecorder {
+        public static string ExpenseInvalidRecorder {
             get {
                 return ResourceManager.GetString("ExpenseInvalidRecorder", resourceCulture);
             }
@@ -558,7 +630,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to House number &apos;{0}&apos; is already registered..
         /// </summary>
-        internal static string HouseholdDuplicateHouseNumber {
+        public static string HouseholdDuplicateHouseNumber {
             get {
                 return ResourceManager.GetString("HouseholdDuplicateHouseNumber", resourceCulture);
             }
@@ -567,7 +639,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Family card (KK) number &apos;{0}&apos; is already registered..
         /// </summary>
-        internal static string HouseholdDuplicateKk {
+        public static string HouseholdDuplicateKk {
             get {
                 return ResourceManager.GetString("HouseholdDuplicateKk", resourceCulture);
             }
@@ -576,7 +648,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to House number cannot be empty..
         /// </summary>
-        internal static string HouseholdEmptyHouseNumber {
+        public static string HouseholdEmptyHouseNumber {
             get {
                 return ResourceManager.GetString("HouseholdEmptyHouseNumber", resourceCulture);
             }
@@ -585,16 +657,34 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Family card (KK) number cannot be empty..
         /// </summary>
-        internal static string HouseholdEmptyKk {
+        public static string HouseholdEmptyKk {
             get {
                 return ResourceManager.GetString("HouseholdEmptyKk", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string HouseholdFamilyCardNumberUsedByOther {
+            get {
+                return ResourceManager.GetString("HouseholdFamilyCardNumberUsedByOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string HouseholdHouseNumberUsedByOther {
+            get {
+                return ResourceManager.GetString("HouseholdHouseNumberUsedByOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Household with ID {0} was not found..
         /// </summary>
-        internal static string HouseholdNotFound {
+        public static string HouseholdNotFound {
             get {
                 return ResourceManager.GetString("HouseholdNotFound", resourceCulture);
             }
@@ -603,7 +693,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter with ID {0} cannot be cancelled..
         /// </summary>
-        internal static string LetterCannotCancel {
+        public static string LetterCannotCancel {
             get {
                 return ResourceManager.GetString("LetterCannotCancel", resourceCulture);
             }
@@ -612,7 +702,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter destination exceeds the maximum length of {0} characters..
         /// </summary>
-        internal static string LetterDestinationTooLong {
+        public static string LetterDestinationTooLong {
             get {
                 return ResourceManager.GetString("LetterDestinationTooLong", resourceCulture);
             }
@@ -621,7 +711,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter number cannot be empty..
         /// </summary>
-        internal static string LetterEmptyNumber {
+        public static string LetterEmptyNumber {
             get {
                 return ResourceManager.GetString("LetterEmptyNumber", resourceCulture);
             }
@@ -630,7 +720,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter rejection reason cannot be empty..
         /// </summary>
-        internal static string LetterEmptyRejection {
+        public static string LetterEmptyRejection {
             get {
                 return ResourceManager.GetString("LetterEmptyRejection", resourceCulture);
             }
@@ -639,7 +729,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Rendered letter content cannot be empty..
         /// </summary>
-        internal static string LetterEmptyRenderedContent {
+        public static string LetterEmptyRenderedContent {
             get {
                 return ResourceManager.GetString("LetterEmptyRenderedContent", resourceCulture);
             }
@@ -648,7 +738,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Approver with ID {0} is invalid..
         /// </summary>
-        internal static string LetterInvalidApprover {
+        public static string LetterInvalidApprover {
             get {
                 return ResourceManager.GetString("LetterInvalidApprover", resourceCulture);
             }
@@ -657,7 +747,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Resident with ID {0} is invalid..
         /// </summary>
-        internal static string LetterInvalidResident {
+        public static string LetterInvalidResident {
             get {
                 return ResourceManager.GetString("LetterInvalidResident", resourceCulture);
             }
@@ -666,7 +756,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter status is invalid..
         /// </summary>
-        internal static string LetterInvalidStatus {
+        public static string LetterInvalidStatus {
             get {
                 return ResourceManager.GetString("LetterInvalidStatus", resourceCulture);
             }
@@ -675,7 +765,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter type is invalid..
         /// </summary>
-        internal static string LetterInvalidType {
+        public static string LetterInvalidType {
             get {
                 return ResourceManager.GetString("LetterInvalidType", resourceCulture);
             }
@@ -684,7 +774,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter validity date is invalid..
         /// </summary>
-        internal static string LetterInvalidValidityDate {
+        public static string LetterInvalidValidityDate {
             get {
                 return ResourceManager.GetString("LetterInvalidValidityDate", resourceCulture);
             }
@@ -693,7 +783,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter with ID {0} was not found..
         /// </summary>
-        internal static string LetterNotFound {
+        public static string LetterNotFound {
             get {
                 return ResourceManager.GetString("LetterNotFound", resourceCulture);
             }
@@ -702,7 +792,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter number exceeds the maximum length of {0} characters..
         /// </summary>
-        internal static string LetterNumberTooLong {
+        public static string LetterNumberTooLong {
             get {
                 return ResourceManager.GetString("LetterNumberTooLong", resourceCulture);
             }
@@ -711,7 +801,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Letter purpose exceeds the maximum length of {0} characters..
         /// </summary>
-        internal static string LetterPurposeTooLong {
+        public static string LetterPurposeTooLong {
             get {
                 return ResourceManager.GetString("LetterPurposeTooLong", resourceCulture);
             }
@@ -720,7 +810,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan with ID {0} cannot be cancelled..
         /// </summary>
-        internal static string LoanCannotCancel {
+        public static string LoanCannotCancel {
             get {
                 return ResourceManager.GetString("LoanCannotCancel", resourceCulture);
             }
@@ -729,7 +819,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Item with ID {0} is duplicated in the loan..
         /// </summary>
-        internal static string LoanDuplicateItem {
+        public static string LoanDuplicateItem {
             get {
                 return ResourceManager.GetString("LoanDuplicateItem", resourceCulture);
             }
@@ -738,7 +828,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan items list cannot be empty..
         /// </summary>
-        internal static string LoanEmptyItems {
+        public static string LoanEmptyItems {
             get {
                 return ResourceManager.GetString("LoanEmptyItems", resourceCulture);
             }
@@ -747,7 +837,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Return for loan with ID {0} is incomplete..
         /// </summary>
-        internal static string LoanIncompleteReturn {
+        public static string LoanIncompleteReturn {
             get {
                 return ResourceManager.GetString("LoanIncompleteReturn", resourceCulture);
             }
@@ -756,7 +846,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Approver with ID {0} is invalid..
         /// </summary>
-        internal static string LoanInvalidApprover {
+        public static string LoanInvalidApprover {
             get {
                 return ResourceManager.GetString("LoanInvalidApprover", resourceCulture);
             }
@@ -765,7 +855,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Borrower with ID {0} is invalid..
         /// </summary>
-        internal static string LoanInvalidBorrower {
+        public static string LoanInvalidBorrower {
             get {
                 return ResourceManager.GetString("LoanInvalidBorrower", resourceCulture);
             }
@@ -774,7 +864,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan date range is invalid..
         /// </summary>
-        internal static string LoanInvalidDateRange {
+        public static string LoanInvalidDateRange {
             get {
                 return ResourceManager.GetString("LoanInvalidDateRange", resourceCulture);
             }
@@ -783,7 +873,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan item quantity is invalid..
         /// </summary>
-        internal static string LoanInvalidItemQty {
+        public static string LoanInvalidItemQty {
             get {
                 return ResourceManager.GetString("LoanInvalidItemQty", resourceCulture);
             }
@@ -792,7 +882,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan number is invalid..
         /// </summary>
-        internal static string LoanInvalidNumber {
+        public static string LoanInvalidNumber {
             get {
                 return ResourceManager.GetString("LoanInvalidNumber", resourceCulture);
             }
@@ -801,7 +891,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan purpose is invalid..
         /// </summary>
-        internal static string LoanInvalidPurpose {
+        public static string LoanInvalidPurpose {
             get {
                 return ResourceManager.GetString("LoanInvalidPurpose", resourceCulture);
             }
@@ -810,7 +900,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan rejection reason is invalid..
         /// </summary>
-        internal static string LoanInvalidRejection {
+        public static string LoanInvalidRejection {
             get {
                 return ResourceManager.GetString("LoanInvalidRejection", resourceCulture);
             }
@@ -819,7 +909,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan status is invalid..
         /// </summary>
-        internal static string LoanInvalidStatus {
+        public static string LoanInvalidStatus {
             get {
                 return ResourceManager.GetString("LoanInvalidStatus", resourceCulture);
             }
@@ -828,7 +918,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan items cannot be edited in the current status..
         /// </summary>
-        internal static string LoanItemEditLocked {
+        public static string LoanItemEditLocked {
             get {
                 return ResourceManager.GetString("LoanItemEditLocked", resourceCulture);
             }
@@ -837,7 +927,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan item with ID {0} was not found..
         /// </summary>
-        internal static string LoanItemNotFound {
+        public static string LoanItemNotFound {
             get {
                 return ResourceManager.GetString("LoanItemNotFound", resourceCulture);
             }
@@ -846,7 +936,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan items cannot be removed in the current status..
         /// </summary>
-        internal static string LoanItemRemoveLocked {
+        public static string LoanItemRemoveLocked {
             get {
                 return ResourceManager.GetString("LoanItemRemoveLocked", resourceCulture);
             }
@@ -855,7 +945,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Return quantity for item {0} does not match..
         /// </summary>
-        internal static string LoanMismatchReturnQty {
+        public static string LoanMismatchReturnQty {
             get {
                 return ResourceManager.GetString("LoanMismatchReturnQty", resourceCulture);
             }
@@ -864,7 +954,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan with ID {0} has not been approved..
         /// </summary>
-        internal static string LoanNotApproved {
+        public static string LoanNotApproved {
             get {
                 return ResourceManager.GetString("LoanNotApproved", resourceCulture);
             }
@@ -873,7 +963,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan with ID {0} is not currently borrowed..
         /// </summary>
-        internal static string LoanNotBorrowed {
+        public static string LoanNotBorrowed {
             get {
                 return ResourceManager.GetString("LoanNotBorrowed", resourceCulture);
             }
@@ -882,7 +972,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Loan with ID {0} was not found..
         /// </summary>
-        internal static string LoanNotFound {
+        public static string LoanNotFound {
             get {
                 return ResourceManager.GetString("LoanNotFound", resourceCulture);
             }
@@ -891,7 +981,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Maintenance description cannot be empty..
         /// </summary>
-        internal static string MaintenanceEmptyDescription {
+        public static string MaintenanceEmptyDescription {
             get {
                 return ResourceManager.GetString("MaintenanceEmptyDescription", resourceCulture);
             }
@@ -900,7 +990,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Maintenance quantity is invalid..
         /// </summary>
-        internal static string MaintenanceInvalidQty {
+        public static string MaintenanceInvalidQty {
             get {
                 return ResourceManager.GetString("MaintenanceInvalidQty", resourceCulture);
             }
@@ -909,7 +999,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Maintenance cost cannot be negative..
         /// </summary>
-        internal static string MaintenanceNegativeCost {
+        public static string MaintenanceNegativeCost {
             get {
                 return ResourceManager.GetString("MaintenanceNegativeCost", resourceCulture);
             }
@@ -918,7 +1008,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Patrol schedule with ID {0} is already completed..
         /// </summary>
-        internal static string PatrolAlreadyCompleted {
+        public static string PatrolAlreadyCompleted {
             get {
                 return ResourceManager.GetString("PatrolAlreadyCompleted", resourceCulture);
             }
@@ -927,7 +1017,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to A patrol schedule already exists for date {0}..
         /// </summary>
-        internal static string PatrolDuplicateDate {
+        public static string PatrolDuplicateDate {
             get {
                 return ResourceManager.GetString("PatrolDuplicateDate", resourceCulture);
             }
@@ -936,7 +1026,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Member with ID {0} is already assigned to this schedule..
         /// </summary>
-        internal static string PatrolDuplicateMember {
+        public static string PatrolDuplicateMember {
             get {
                 return ResourceManager.GetString("PatrolDuplicateMember", resourceCulture);
             }
@@ -945,7 +1035,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Patrol group is invalid..
         /// </summary>
-        internal static string PatrolInvalidGroup {
+        public static string PatrolInvalidGroup {
             get {
                 return ResourceManager.GetString("PatrolInvalidGroup", resourceCulture);
             }
@@ -954,7 +1044,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Patrol member with ID {0} was not found..
         /// </summary>
-        internal static string PatrolMemberNotFound {
+        public static string PatrolMemberNotFound {
             get {
                 return ResourceManager.GetString("PatrolMemberNotFound", resourceCulture);
             }
@@ -963,7 +1053,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Patrol schedule with ID {0} was not found..
         /// </summary>
-        internal static string PatrolNotFound {
+        public static string PatrolNotFound {
             get {
                 return ResourceManager.GetString("PatrolNotFound", resourceCulture);
             }
@@ -972,7 +1062,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Payment rejection reason cannot be empty..
         /// </summary>
-        internal static string PaymentEmptyRejectionReason {
+        public static string PaymentEmptyRejectionReason {
             get {
                 return ResourceManager.GetString("PaymentEmptyRejectionReason", resourceCulture);
             }
@@ -981,7 +1071,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Payment exceeds the remaining amount ({0})..
         /// </summary>
-        internal static string PaymentExceedsRemaining {
+        public static string PaymentExceedsRemaining {
             get {
                 return ResourceManager.GetString("PaymentExceedsRemaining", resourceCulture);
             }
@@ -990,7 +1080,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Payment amount is invalid..
         /// </summary>
-        internal static string PaymentInvalidAmount {
+        public static string PaymentInvalidAmount {
             get {
                 return ResourceManager.GetString("PaymentInvalidAmount", resourceCulture);
             }
@@ -999,7 +1089,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Bill with ID {0} is invalid..
         /// </summary>
-        internal static string PaymentInvalidBill {
+        public static string PaymentInvalidBill {
             get {
                 return ResourceManager.GetString("PaymentInvalidBill", resourceCulture);
             }
@@ -1008,7 +1098,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Cash account with ID {0} is invalid..
         /// </summary>
-        internal static string PaymentInvalidCashAccount {
+        public static string PaymentInvalidCashAccount {
             get {
                 return ResourceManager.GetString("PaymentInvalidCashAccount", resourceCulture);
             }
@@ -1017,7 +1107,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Payment status is invalid..
         /// </summary>
-        internal static string PaymentInvalidStatus {
+        public static string PaymentInvalidStatus {
             get {
                 return ResourceManager.GetString("PaymentInvalidStatus", resourceCulture);
             }
@@ -1026,7 +1116,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Verifier with ID {0} is invalid..
         /// </summary>
-        internal static string PaymentInvalidVerifier {
+        public static string PaymentInvalidVerifier {
             get {
                 return ResourceManager.GetString("PaymentInvalidVerifier", resourceCulture);
             }
@@ -1035,7 +1125,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Payment with ID {0} was not found..
         /// </summary>
-        internal static string PaymentNotFound {
+        public static string PaymentNotFound {
             get {
                 return ResourceManager.GetString("PaymentNotFound", resourceCulture);
             }
@@ -1044,7 +1134,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to A pending payment already exists for bill {0}..
         /// </summary>
-        internal static string PaymentPendingExists {
+        public static string PaymentPendingExists {
             get {
                 return ResourceManager.GetString("PaymentPendingExists", resourceCulture);
             }
@@ -1053,7 +1143,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to You have already voted in poll {0}..
         /// </summary>
-        internal static string PollAlreadyVoted {
+        public static string PollAlreadyVoted {
             get {
                 return ResourceManager.GetString("PollAlreadyVoted", resourceCulture);
             }
@@ -1062,7 +1152,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Poll with ID {0} is closed..
         /// </summary>
-        internal static string PollClosed {
+        public static string PollClosed {
             get {
                 return ResourceManager.GetString("PollClosed", resourceCulture);
             }
@@ -1071,7 +1161,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Poll options cannot be duplicated..
         /// </summary>
-        internal static string PollDuplicateOption {
+        public static string PollDuplicateOption {
             get {
                 return ResourceManager.GetString("PollDuplicateOption", resourceCulture);
             }
@@ -1080,7 +1170,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Poll option cannot be empty..
         /// </summary>
-        internal static string PollEmptyOption {
+        public static string PollEmptyOption {
             get {
                 return ResourceManager.GetString("PollEmptyOption", resourceCulture);
             }
@@ -1089,7 +1179,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Poll question cannot be empty..
         /// </summary>
-        internal static string PollEmptyQuestion {
+        public static string PollEmptyQuestion {
             get {
                 return ResourceManager.GetString("PollEmptyQuestion", resourceCulture);
             }
@@ -1098,7 +1188,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Vote selection cannot be empty..
         /// </summary>
-        internal static string PollEmptySelection {
+        public static string PollEmptySelection {
             get {
                 return ResourceManager.GetString("PollEmptySelection", resourceCulture);
             }
@@ -1107,7 +1197,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to A poll must have at least {0} options..
         /// </summary>
-        internal static string PollInsufficientOptions {
+        public static string PollInsufficientOptions {
             get {
                 return ResourceManager.GetString("PollInsufficientOptions", resourceCulture);
             }
@@ -1116,7 +1206,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Poll option with ID {0} is invalid..
         /// </summary>
-        internal static string PollInvalidOption {
+        public static string PollInvalidOption {
             get {
                 return ResourceManager.GetString("PollInvalidOption", resourceCulture);
             }
@@ -1125,7 +1215,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Poll with ID {0} is locked..
         /// </summary>
-        internal static string PollLocked {
+        public static string PollLocked {
             get {
                 return ResourceManager.GetString("PollLocked", resourceCulture);
             }
@@ -1134,7 +1224,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Resident profile was not found..
         /// </summary>
-        internal static string PollNoResidentProfile {
+        public static string PollNoResidentProfile {
             get {
                 return ResourceManager.GetString("PollNoResidentProfile", resourceCulture);
             }
@@ -1143,7 +1233,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Poll with ID {0} was not found..
         /// </summary>
-        internal static string PollNotFound {
+        public static string PollNotFound {
             get {
                 return ResourceManager.GetString("PollNotFound", resourceCulture);
             }
@@ -1152,7 +1242,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to This poll only allows a single choice..
         /// </summary>
-        internal static string PollSingleChoiceOnly {
+        public static string PollSingleChoiceOnly {
             get {
                 return ResourceManager.GetString("PollSingleChoiceOnly", resourceCulture);
             }
@@ -1161,7 +1251,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Recurring bill title cannot be empty..
         /// </summary>
-        internal static string RecurringBillEmptyTitle {
+        public static string RecurringBillEmptyTitle {
             get {
                 return ResourceManager.GetString("RecurringBillEmptyTitle", resourceCulture);
             }
@@ -1170,7 +1260,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Recurring bill with ID {0} is inactive..
         /// </summary>
-        internal static string RecurringBillInactive {
+        public static string RecurringBillInactive {
             get {
                 return ResourceManager.GetString("RecurringBillInactive", resourceCulture);
             }
@@ -1179,7 +1269,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Recurring bill amount is invalid..
         /// </summary>
-        internal static string RecurringBillInvalidAmount {
+        public static string RecurringBillInvalidAmount {
             get {
                 return ResourceManager.GetString("RecurringBillInvalidAmount", resourceCulture);
             }
@@ -1188,7 +1278,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Recurring bill due day is invalid..
         /// </summary>
-        internal static string RecurringBillInvalidDueDay {
+        public static string RecurringBillInvalidDueDay {
             get {
                 return ResourceManager.GetString("RecurringBillInvalidDueDay", resourceCulture);
             }
@@ -1197,7 +1287,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Recurring bill with ID {0} was not found..
         /// </summary>
-        internal static string RecurringBillNotFound {
+        public static string RecurringBillNotFound {
             get {
                 return ResourceManager.GetString("RecurringBillNotFound", resourceCulture);
             }
@@ -1206,7 +1296,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to National ID &apos;{0}&apos; is already registered..
         /// </summary>
-        internal static string ResidentDuplicateNationalId {
+        public static string ResidentDuplicateNationalId {
             get {
                 return ResourceManager.GetString("ResidentDuplicateNationalId", resourceCulture);
             }
@@ -1215,7 +1305,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Resident name cannot be empty..
         /// </summary>
-        internal static string ResidentEmptyName {
+        public static string ResidentEmptyName {
             get {
                 return ResourceManager.GetString("ResidentEmptyName", resourceCulture);
             }
@@ -1224,7 +1314,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to National ID cannot be empty..
         /// </summary>
-        internal static string ResidentEmptyNationalId {
+        public static string ResidentEmptyNationalId {
             get {
                 return ResourceManager.GetString("ResidentEmptyNationalId", resourceCulture);
             }
@@ -1233,7 +1323,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to A head of household already exists for household {0}..
         /// </summary>
-        internal static string ResidentHeadAlreadyExists {
+        public static string ResidentHeadAlreadyExists {
             get {
                 return ResourceManager.GetString("ResidentHeadAlreadyExists", resourceCulture);
             }
@@ -1242,7 +1332,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Resident with ID {0} is inactive..
         /// </summary>
-        internal static string ResidentInactive {
+        public static string ResidentInactive {
             get {
                 return ResourceManager.GetString("ResidentInactive", resourceCulture);
             }
@@ -1251,7 +1341,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Household with ID {0} is invalid..
         /// </summary>
-        internal static string ResidentInvalidHousehold {
+        public static string ResidentInvalidHousehold {
             get {
                 return ResourceManager.GetString("ResidentInvalidHousehold", resourceCulture);
             }
@@ -1260,7 +1350,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to National ID format is invalid..
         /// </summary>
-        internal static string ResidentInvalidNationalId {
+        public static string ResidentInvalidNationalId {
             get {
                 return ResourceManager.GetString("ResidentInvalidNationalId", resourceCulture);
             }
@@ -1269,16 +1359,25 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Resident name exceeds the maximum length of {0} characters..
         /// </summary>
-        internal static string ResidentNameTooLong {
+        public static string ResidentNameTooLong {
             get {
                 return ResourceManager.GetString("ResidentNameTooLong", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string ResidentNationalIdUsedByOther {
+            get {
+                return ResourceManager.GetString("ResidentNationalIdUsedByOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Resident with ID {0} is not assigned to any household..
         /// </summary>
-        internal static string ResidentNoHousehold {
+        public static string ResidentNoHousehold {
             get {
                 return ResourceManager.GetString("ResidentNoHousehold", resourceCulture);
             }
@@ -1287,7 +1386,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Resident with ID {0} was not found..
         /// </summary>
-        internal static string ResidentNotFound {
+        public static string ResidentNotFound {
             get {
                 return ResourceManager.GetString("ResidentNotFound", resourceCulture);
             }
@@ -1296,7 +1395,7 @@ namespace Adita.Varesma.Domain.Resources {
         /// <summary>
         ///   Looks up a localized string similar to One or more validation errors occurred..
         /// </summary>
-        internal static string ValidationError {
+        public static string ValidationError {
             get {
                 return ResourceManager.GetString("ValidationError", resourceCulture);
             }

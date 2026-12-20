@@ -1,25 +1,29 @@
-﻿using Adita.Varesma.Application.Community.Announcements.Responses;
+﻿using Adita.Varesma.Application.Abstractions.Community.Announcements;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Community.Announcements.Responses;
+using Adita.Varesma.Application.Extensions;
+using Adita.Varesma.Domain.Community.Announcements;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Announcements.Commands;
 
 public sealed class PublishAnnouncementCommandHandler(
-    AnnouncementManager announcementManager)
-    : IRequestHandler<PublishAnnouncementCommand, PublishAnnouncementResponse>
+    IAnnouncementManager announcementManager)
+    : IRequestHandler<PublishAnnouncementCommand, Outcome<PublishAnnouncementResponse, AnnouncementError>>
 {
     #region Private Fields
 
-    private readonly AnnouncementManager _announcementManager = announcementManager;
+    private readonly IAnnouncementManager _announcementManager = announcementManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task<PublishAnnouncementResponse> Handle(
+    public async Task<Outcome<PublishAnnouncementResponse, AnnouncementError>> Handle(
         PublishAnnouncementCommand request,
         CancellationToken cancellationToken)
     {
-        var id = await _announcementManager.PublishAsync(
+        var result = await _announcementManager.PublishAsync(
             request.Title,
             request.Content,
             request.Category,
@@ -27,7 +31,7 @@ public sealed class PublishAnnouncementCommandHandler(
             request.AttachmentPath,
             cancellationToken);
 
-        return new PublishAnnouncementResponse(id);
+        return result.Map(id => new PublishAnnouncementResponse(id));
     }
 
     #endregion Public Methods

@@ -54,7 +54,7 @@ public sealed class PollManager(
     public async Task AddOptionAsync(Guid pollId, string label, CancellationToken cancellationToken = default)
     {
         var poll = await _pollRepository.GetWithOptionsByIdAsync(pollId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
 
         poll.AddOption(label);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -63,7 +63,7 @@ public sealed class PollManager(
     public async Task OpenAsync(Guid pollId, CancellationToken cancellationToken = default)
     {
         var poll = await _pollRepository.GetWithOptionsByIdAsync(pollId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
 
         poll.Open();
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -72,7 +72,7 @@ public sealed class PollManager(
     public async Task CloseAsync(Guid pollId, CancellationToken cancellationToken = default)
     {
         var poll = await _pollRepository.GetByIdAsync(pollId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
 
         poll.Close();
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -84,29 +84,29 @@ public sealed class PollManager(
         CancellationToken cancellationToken = default)
     {
         var residentId = _currentUser.ResidentId
-            ?? throw new DomainException(DomainMessages.ComplaintNoResidentProfile, DomainExceptionCodes.PollNoResidentProfile);
+            ?? throw new DomainException(DomainErrorMessages.ComplaintNoResidentProfile, DomainExceptionCodes.PollNoResidentProfile);
 
         if (selectedOptionIds.Count == 0)
-            throw new DomainException(DomainMessages.PollEmptySelection, DomainExceptionCodes.PollEmptySelection);
+            throw new DomainException(DomainErrorMessages.PollEmptySelection, DomainExceptionCodes.PollEmptySelection);
 
         var poll = await _pollRepository.GetWithOptionsByIdAsync(pollId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PollNotFound, DomainExceptionCodes.PollNotFound);
 
         if (poll.Status != PollStatus.Open || DateTime.UtcNow > poll.ClosesAtUtc)
-            throw new DomainException(DomainMessages.PollClosed, DomainExceptionCodes.PollClosed);
+            throw new DomainException(DomainErrorMessages.PollClosed, DomainExceptionCodes.PollClosed);
 
         if (!poll.AllowMultipleChoices && selectedOptionIds.Count > 1)
-            throw new DomainException(DomainMessages.PollSingleChoiceOnly, DomainExceptionCodes.PollSingleChoiceOnly);
+            throw new DomainException(DomainErrorMessages.PollSingleChoiceOnly, DomainExceptionCodes.PollSingleChoiceOnly);
 
         if (await _pollQueryService.HasResidentVotedAsync(pollId, residentId, cancellationToken))
-            throw new DomainException(DomainMessages.PollAlreadyVoted, DomainExceptionCodes.PollAlreadyVoted);
+            throw new DomainException(DomainErrorMessages.PollAlreadyVoted, DomainExceptionCodes.PollAlreadyVoted);
 
         var validOptionIds = poll.Options.Select(o => o.Id).ToHashSet();
 
         foreach (var optionId in selectedOptionIds.Distinct())
         {
             if (!validOptionIds.Contains(optionId))
-                throw new DomainException(DomainMessages.PollInvalidOption, DomainExceptionCodes.PollInvalidOption);
+                throw new DomainException(DomainErrorMessages.PollInvalidOption, DomainExceptionCodes.PollInvalidOption);
 
             _voteRepository.Add(new PollVote(pollId, optionId, residentId));
         }

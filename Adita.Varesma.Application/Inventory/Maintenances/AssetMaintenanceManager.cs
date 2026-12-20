@@ -37,7 +37,7 @@ public sealed class AssetMaintenanceManager(
         CancellationToken cancellationToken = default)
     {
         var asset = await _assetRepository.GetByIdAsync(assetId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.AssetDataNotFound, DomainExceptionCodes.AssetNotFound);
+            ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
 
         if (type == MaintenanceType.Repair)
             asset.MarkRepaired(quantity);

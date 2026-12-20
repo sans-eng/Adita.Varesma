@@ -39,10 +39,10 @@ public sealed class AdministrativeLetterManager(
         CancellationToken cancellationToken = default)
     {
         var resident = await _residentRepository.GetByIdAsync(residentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         if (resident.HouseholdId is null)
-            throw new DomainException(DomainMessages.ResidentNoHousehold, DomainExceptionCodes.ResidentNoHousehold);
+            throw new DomainException(DomainErrorMessages.ResidentNoHousehold, DomainExceptionCodes.ResidentNoHousehold);
 
         var letter = new AdministrativeLetter(residentId, type, purpose, destination, additionalNotes);
 
@@ -60,10 +60,10 @@ public sealed class AdministrativeLetterManager(
         CancellationToken cancellationToken = default)
     {
         var letter = await _letterRepository.GetByIdAsync(letterId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LetterNotFound, DomainExceptionCodes.LetterNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LetterNotFound, DomainExceptionCodes.LetterNotFound);
 
         var resident = await _residentRepository.GetByIdAsync(letter.ResidentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentApplicantNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         var household = resident.HouseholdId.HasValue
             ? await _householdRepository.GetByIdAsync(resident.HouseholdId.Value, cancellationToken)
@@ -102,7 +102,7 @@ public sealed class AdministrativeLetterManager(
     public async Task RejectAsync(Guid letterId, string reason, CancellationToken cancellationToken = default)
     {
         var letter = await _letterRepository.GetByIdAsync(letterId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LetterNotFound, DomainExceptionCodes.LetterNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LetterNotFound, DomainExceptionCodes.LetterNotFound);
 
         letter.Reject(reason);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -111,7 +111,7 @@ public sealed class AdministrativeLetterManager(
     public async Task CancelAsync(Guid letterId, CancellationToken cancellationToken = default)
     {
         var letter = await _letterRepository.GetByIdAsync(letterId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.LetterNotFound, DomainExceptionCodes.LetterNotFound);
+            ?? throw new DomainException(DomainErrorMessages.LetterNotFound, DomainExceptionCodes.LetterNotFound);
 
         letter.Cancel();
         await _unitOfWork.SaveChangesAsync(cancellationToken);

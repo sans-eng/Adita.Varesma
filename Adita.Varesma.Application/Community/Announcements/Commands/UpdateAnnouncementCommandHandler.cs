@@ -1,24 +1,26 @@
-﻿using Adita.Varesma.Application.Community.Announcements;
+﻿using Adita.Varesma.Application.Abstractions.Community.Announcements;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Community.Announcements;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Announcements.Commands;
 
 public sealed class UpdateAnnouncementCommandHandler(
-    AnnouncementManager announcementManager) : IRequestHandler<UpdateAnnouncementCommand>
+    IAnnouncementManager announcementManager) : IRequestHandler<UpdateAnnouncementCommand, Outcome<Unit, AnnouncementError>>
 {
     #region Private Fields
 
-    private readonly AnnouncementManager _announcementManager = announcementManager;
+    private readonly IAnnouncementManager _announcementManager = announcementManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public Task<Outcome<Unit, AnnouncementError>> Handle(
         UpdateAnnouncementCommand request,
         CancellationToken cancellationToken)
     {
-        await _announcementManager.UpdateAsync(
+        return _announcementManager.UpdateAsync(
             request.Id,
             request.Title,
             request.Content,

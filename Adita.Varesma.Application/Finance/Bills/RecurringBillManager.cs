@@ -38,7 +38,7 @@ public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBil
         CancellationToken cancellationToken = default)
     {
         var recurringBill = await _recurringBillRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
+            ?? throw new DomainException(DomainErrorMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
 
         recurringBill.Update(title, defaultAmount, dueDayOfMonth);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -47,7 +47,7 @@ public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBil
     public async Task SetActiveStatusAsync(Guid id, bool isActive, CancellationToken cancellationToken = default)
     {
         var recurringBill = await _recurringBillRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
+            ?? throw new DomainException(DomainErrorMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
 
         if (isActive)
             recurringBill.Activate();

@@ -1,11 +1,12 @@
-﻿using Adita.Varesma.Application.Community.Announcements.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Community.Announcements.Responses;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Announcements.Requests;
 
 public sealed class GetAnnouncementsRequestHandler(
     IAnnouncementQueryService announcementQueryService)
-    : IRequestHandler<GetAnnouncementsRequest, GetAnnouncementsResponse>
+    : IRequestHandler<GetAnnouncementsRequest, Outcome<GetAnnouncementsResponse>>
 {
     #region Private Fields
 
@@ -15,7 +16,7 @@ public sealed class GetAnnouncementsRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetAnnouncementsResponse> Handle(
+    public async Task<Outcome<GetAnnouncementsResponse>> Handle(
         GetAnnouncementsRequest request,
         CancellationToken cancellationToken)
     {

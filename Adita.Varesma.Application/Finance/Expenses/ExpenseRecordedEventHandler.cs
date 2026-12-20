@@ -32,7 +32,7 @@ internal sealed class ExpenseRecordedEventHandler : IDomainEventHandler<ExpenseR
     public async Task HandleAsync(ExpenseRecordedEvent domainEvent, CancellationToken cancellationToken = default)
     {
         var cashAccount = await _cashAccountRepository.GetByIdAsync(domainEvent.CashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CashNotFoundOnExpenseRecorded, DomainExceptionCodes.CashNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CashNotFoundOnExpenseRecorded, DomainExceptionCodes.CashNotFound);
 
         cashAccount.Withdraw(domainEvent.Amount);
 

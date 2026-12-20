@@ -45,7 +45,7 @@ public sealed class ResidentManager
         var nik = new NationalId(nationalIdValue);
 
         if (await _residentQueryService.ExistsByNikAsync(nik, null, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.ResidentDuplicateNik, nik.Value), DomainExceptionCodes.ResidentDuplicateNik);
+            throw new DomainException(string.Format(DomainErrorMessages.ResidentDuplicateNationalId, nik.Value), DomainExceptionCodes.ResidentDuplicateNik);
 
         if (householdId.HasValue)
             await ValidateHouseholdAssignmentAsync(householdId.Value, role, null, cancellationToken);
@@ -65,12 +65,12 @@ public sealed class ResidentManager
         CancellationToken cancellationToken = default)
     {
         var resident = await _residentRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         var nik = new NationalId(nationalIdValue);
 
         if (await _residentQueryService.ExistsByNikAsync(nik, id, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.ResidentNikUsedByOther, nik.Value), DomainExceptionCodes.ResidentDuplicateNik);
+            throw new DomainException(string.Format(DomainErrorMessages.ResidentNationalIdUsedByOther, nik.Value), DomainExceptionCodes.ResidentDuplicateNik);
 
         resident.UpdateProfile(fullName, nik);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -83,7 +83,7 @@ public sealed class ResidentManager
         CancellationToken cancellationToken = default)
     {
         var resident = await _residentRepository.GetByIdAsync(residentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         await ValidateHouseholdAssignmentAsync(householdId, role, residentId, cancellationToken);
 
@@ -94,7 +94,7 @@ public sealed class ResidentManager
     public async Task RemoveFromHouseholdAsync(Guid residentId, CancellationToken cancellationToken = default)
     {
         var resident = await _residentRepository.GetByIdAsync(residentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         resident.RemoveFromHousehold();
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -111,12 +111,12 @@ public sealed class ResidentManager
         CancellationToken cancellationToken)
     {
         _ = await _householdRepository.GetByIdAsync(householdId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.HouseholdDataNotFound, DomainExceptionCodes.HouseholdNotFound);
+            ?? throw new DomainException(DomainErrorMessages.HouseholdNotFound, DomainExceptionCodes.HouseholdNotFound);
 
         if (role == FamilyRole.Head &&
             await _residentQueryService.HasHeadOfHouseholdAsync(householdId, excludeResidentId, cancellationToken))
         {
-            throw new DomainException(DomainMessages.ResidentHeadAlreadyExists, DomainExceptionCodes.ResidentHeadAlreadyExists);
+            throw new DomainException(DomainErrorMessages.ResidentHeadAlreadyExists, DomainExceptionCodes.ResidentHeadAlreadyExists);
         }
     }
 

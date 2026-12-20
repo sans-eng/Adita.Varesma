@@ -40,7 +40,7 @@ public sealed class ComplaintManager
         CancellationToken cancellationToken = default)
     {
         var residentId = _currentUser.ResidentId
-            ?? throw new DomainException(DomainMessages.ComplaintNoResidentProfile, DomainExceptionCodes.ComplaintNoResidentProfile);
+            ?? throw new DomainException(DomainErrorMessages.ComplaintNoResidentProfile, DomainExceptionCodes.ComplaintNoResidentProfile);
 
         var complaint = new Complaint(
             residentId,
@@ -59,7 +59,7 @@ public sealed class ComplaintManager
     public async Task MarkInProgressAsync(Guid id, string? response = null, CancellationToken cancellationToken = default)
     {
         var complaint = await _complaintRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ComplaintNotFound, DomainExceptionCodes.ComplaintNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ComplaintNotFound, DomainExceptionCodes.ComplaintNotFound);
 
         complaint.MarkInProgress(response);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -68,7 +68,7 @@ public sealed class ComplaintManager
     public async Task ResolveAsync(Guid id, string resolutionNote, CancellationToken cancellationToken = default)
     {
         var complaint = await _complaintRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ComplaintNotFound, DomainExceptionCodes.ComplaintNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ComplaintNotFound, DomainExceptionCodes.ComplaintNotFound);
 
         complaint.Resolve(resolutionNote);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -77,7 +77,7 @@ public sealed class ComplaintManager
     public async Task RejectAsync(Guid id, string reason, CancellationToken cancellationToken = default)
     {
         var complaint = await _complaintRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ComplaintNotFound, DomainExceptionCodes.ComplaintNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ComplaintNotFound, DomainExceptionCodes.ComplaintNotFound);
 
         complaint.Reject(reason);
         await _unitOfWork.SaveChangesAsync(cancellationToken);

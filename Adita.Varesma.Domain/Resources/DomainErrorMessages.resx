@@ -531,4 +531,37 @@
   <data name="LoanCannotCancel" xml:space="preserve">
     <value>Loan with ID {0} cannot be cancelled.</value>
   </data>
+  <data name="CashSourceAccountNotFound" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CashInactiveAccountForExpense" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CashInsufficientBalanceForExpense" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CashNotFoundOnExpenseRecorded" xml:space="preserve">
+    <value />
+  </data>
+  <data name="BillNotFoundOnPayment" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CashInactiveDestinationAccount" xml:space="preserve">
+    <value />
+  </data>
+  <data name="BillNotFoundOnPaymentVerified" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CashNotFoundOnPaymentVerified" xml:space="preserve">
+    <value />
+  </data>
+  <data name="HouseholdHouseNumberUsedByOther" xml:space="preserve">
+    <value />
+  </data>
+  <data name="HouseholdFamilyCardNumberUsedByOther" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ResidentNationalIdUsedByOther" xml:space="preserve">
+    <value />
+  </data>
 </root>

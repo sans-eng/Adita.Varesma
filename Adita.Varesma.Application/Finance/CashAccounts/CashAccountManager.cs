@@ -51,7 +51,7 @@ public sealed class CashAccountManager(
         CancellationToken cancellationToken = default)
     {
         var account = await _cashAccountRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
 
         account.UpdateInfo(name, accountNumber);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -66,7 +66,7 @@ public sealed class CashAccountManager(
         CancellationToken cancellationToken = default)
     {
         var account = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
 
         if (type == TransactionType.Income)
             account.Deposit(amount);
@@ -87,7 +87,7 @@ public sealed class CashAccountManager(
     public async Task SetActiveStatusAsync(Guid id, bool isActive, CancellationToken cancellationToken = default)
     {
         var account = await _cashAccountRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
 
         if (isActive)
             account.Activate();

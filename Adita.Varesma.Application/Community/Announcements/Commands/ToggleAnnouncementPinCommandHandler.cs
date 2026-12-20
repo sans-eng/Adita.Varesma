@@ -1,23 +1,24 @@
-﻿using MediatR;
+﻿using Adita.Varesma.Application.Abstractions.Community.Announcements;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Community.Announcements;
+using MediatR;
 
 namespace Adita.Varesma.Application.Community.Announcements.Commands;
 
 public sealed class ToggleAnnouncementPinCommandHandler(
-    AnnouncementManager announcementManager) : IRequestHandler<ToggleAnnouncementPinCommand>
+    IAnnouncementManager announcementManager) : IRequestHandler<ToggleAnnouncementPinCommand, Outcome<Unit, AnnouncementError>>
 {
     #region Private Fields
-
-    private readonly AnnouncementManager _announcementManager = announcementManager;
-
+    private readonly IAnnouncementManager _announcementManager = announcementManager;
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public Task<Outcome<Unit, AnnouncementError>> Handle(
         ToggleAnnouncementPinCommand request,
         CancellationToken cancellationToken)
     {
-        await _announcementManager.TogglePinAsync(
+        return _announcementManager.TogglePinAsync(
             request.Id,
             request.IsPinned,
             cancellationToken);

@@ -32,14 +32,14 @@ public sealed class PatrolManager(
         CancellationToken cancellationToken = default)
     {
         if (await _patrolQueryService.ExistsOnDateAsync(patrolDate, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.PatrolDuplicateDate, patrolDate), DomainExceptionCodes.PatrolDuplicateDate);
+            throw new DomainException(string.Format(DomainErrorMessages.PatrolDuplicateDate, patrolDate), DomainExceptionCodes.PatrolDuplicateDate);
 
         var schedule = new PatrolSchedule(patrolDate, groupName, notes);
 
         foreach (var residentId in residentIds.Distinct())
         {
             _ = await _residentRepository.GetByIdAsync(residentId, cancellationToken)
-                ?? throw new DomainException(DomainMessages.ResidentPatrolOfficerNotFound, DomainExceptionCodes.ResidentNotFound);
+                ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
             schedule.AssignMember(residentId);
         }
@@ -53,10 +53,10 @@ public sealed class PatrolManager(
     public async Task AssignMemberAsync(Guid scheduleId, Guid residentId, CancellationToken cancellationToken = default)
     {
         var schedule = await _scheduleRepository.GetWithMembersByIdAsync(scheduleId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
 
         _ = await _residentRepository.GetByIdAsync(residentId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
 
         schedule.AssignMember(residentId);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -65,7 +65,7 @@ public sealed class PatrolManager(
     public async Task RemoveMemberAsync(Guid scheduleId, Guid residentId, CancellationToken cancellationToken = default)
     {
         var schedule = await _scheduleRepository.GetWithMembersByIdAsync(scheduleId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
 
         schedule.RemoveMember(residentId);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -79,7 +79,7 @@ public sealed class PatrolManager(
         CancellationToken cancellationToken = default)
     {
         var schedule = await _scheduleRepository.GetWithMembersByIdAsync(scheduleId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
 
         schedule.RecordAttendance(residentId, status, note);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -91,7 +91,7 @@ public sealed class PatrolManager(
         CancellationToken cancellationToken = default)
     {
         var schedule = await _scheduleRepository.GetByIdAsync(scheduleId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
+            ?? throw new DomainException(DomainErrorMessages.PatrolNotFound, DomainExceptionCodes.PatrolNotFound);
 
         schedule.Complete(reportNotes);
         await _unitOfWork.SaveChangesAsync(cancellationToken);

@@ -28,10 +28,10 @@ public sealed class HouseholdManager(
         CancellationToken cancellationToken = default)
     {
         if (await _householdQueryService.ExistsByHouseNumberAsync(houseNumber.Trim(), null, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.HouseholdDuplicateHouseNumber, houseNumber), DomainExceptionCodes.HouseholdDuplicateHouseNumber);
+            throw new DomainException(string.Format(DomainErrorMessages.HouseholdDuplicateHouseNumber, houseNumber), DomainExceptionCodes.HouseholdDuplicateHouseNumber);
 
         if (await _householdQueryService.ExistsByFamilyCardNumberAsync(familyCardNumber.Trim(), null, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.HouseholdDuplicateKk, familyCardNumber), DomainExceptionCodes.HouseholdDuplicateKk);
+            throw new DomainException(string.Format(DomainErrorMessages.HouseholdDuplicateKk, familyCardNumber), DomainExceptionCodes.HouseholdDuplicateKk);
 
         var household = new Household(houseNumber, familyCardNumber, occupancyStatus);
 
@@ -49,13 +49,13 @@ public sealed class HouseholdManager(
         CancellationToken cancellationToken = default)
     {
         var household = await _householdRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.HouseholdDataNotFound, DomainExceptionCodes.HouseholdNotFound);
+            ?? throw new DomainException(DomainErrorMessages.HouseholdNotFound, DomainExceptionCodes.HouseholdNotFound);
 
         if (await _householdQueryService.ExistsByHouseNumberAsync(houseNumber.Trim(), id, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.HouseholdHouseNumberUsedByOther, houseNumber), DomainExceptionCodes.HouseholdDuplicateHouseNumber);
+            throw new DomainException(string.Format(DomainErrorMessages.HouseholdHouseNumberUsedByOther, houseNumber), DomainExceptionCodes.HouseholdDuplicateHouseNumber);
 
         if (await _householdQueryService.ExistsByFamilyCardNumberAsync(familyCardNumber.Trim(), id, cancellationToken))
-            throw new DomainException(string.Format(DomainMessages.HouseholdFamilyCardNumberUsedByOther, familyCardNumber), DomainExceptionCodes.HouseholdDuplicateKk);
+            throw new DomainException(string.Format(DomainErrorMessages.HouseholdFamilyCardNumberUsedByOther, familyCardNumber), DomainExceptionCodes.HouseholdDuplicateKk);
 
         household.UpdateInfo(houseNumber, familyCardNumber, occupancyStatus);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -64,7 +64,7 @@ public sealed class HouseholdManager(
     public async Task SetActiveStatusAsync(Guid id, bool isActive, CancellationToken cancellationToken = default)
     {
         var household = await _householdRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainMessages.HouseholdDataNotFound, DomainExceptionCodes.HouseholdNotFound);
+            ?? throw new DomainException(DomainErrorMessages.HouseholdNotFound, DomainExceptionCodes.HouseholdNotFound);
 
         if (isActive)
             household.Activate();

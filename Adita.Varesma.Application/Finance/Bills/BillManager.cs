@@ -39,7 +39,7 @@ public sealed class BillManager(
         CancellationToken cancellationToken = default)
     {
         _ = await _householdRepository.GetByIdAsync(householdId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.HouseholdNotFound, DomainExceptionCodes.HouseholdNotFound);
+            ?? throw new DomainException(DomainErrorMessages.HouseholdNotFound, DomainExceptionCodes.HouseholdNotFound);
 
         var sequence = await _billQueryService.CountBillsInMonthAsync(periodMonth, periodYear, cancellationToken) + 1;
         var billNumber = $"INV/{periodYear}{periodMonth:D2}/{sequence:D4}";
@@ -59,13 +59,13 @@ public sealed class BillManager(
         CancellationToken cancellationToken = default)
     {
         var template = await _recurringBillRepository.GetByIdAsync(recurringBillId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
+            ?? throw new DomainException(DomainErrorMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
 
         if (!template.IsActive)
-            throw new DomainException(DomainMessages.RecurringBillInactive, DomainExceptionCodes.RecurringBillInactive);
+            throw new DomainException(DomainErrorMessages.RecurringBillInactive, DomainExceptionCodes.RecurringBillInactive);
 
         if (periodMonth is < 1 or > 12)
-            throw new DomainException(DomainMessages.BillInvalidPeriodMonth, DomainExceptionCodes.BillInvalidPeriodMonth);
+            throw new DomainException(DomainErrorMessages.BillInvalidPeriodMonth, DomainExceptionCodes.BillInvalidPeriodMonth);
 
         var activeHouseholdIds = await _householdQueryService.GetActiveHouseholdIdsAsync(cancellationToken);
         var currentSequence = await _billQueryService.CountBillsInMonthAsync(periodMonth, periodYear, cancellationToken);
@@ -103,7 +103,7 @@ public sealed class BillManager(
     public async Task CancelAsync(Guid billId, CancellationToken cancellationToken = default)
     {
         var bill = await _billRepository.GetByIdAsync(billId, cancellationToken)
-            ?? throw new DomainException(DomainMessages.BillNotFound, DomainExceptionCodes.BillNotFound);
+            ?? throw new DomainException(DomainErrorMessages.BillNotFound, DomainExceptionCodes.BillNotFound);
 
         bill.Cancel();
         await _unitOfWork.SaveChangesAsync(cancellationToken);
