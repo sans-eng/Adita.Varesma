@@ -31,7 +31,7 @@ public sealed class CreateCommunityEventCommandHandler(
             request.EndAtUtc,
             cancellationToken);
 
-        return result.Map(p => new CreateCommunityEventResponse(p));
+        return result.Map(communityEvent => new CreateCommunityEventResponse(communityEvent));
     }
 
     #endregion Public Methods
