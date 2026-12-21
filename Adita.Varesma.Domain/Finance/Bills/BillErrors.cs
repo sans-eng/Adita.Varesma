@@ -38,3 +38,9 @@ public sealed record BillNotFoundError(Guid BillId)
 
 public sealed record BillOverpaymentError(decimal RemainingAmount)
     : BillError(DomainErrorCodes.BillOverpayment, string.Format(DomainErrorMessages.BillOverpayment, RemainingAmount));
+
+public sealed record BillRecurringBillNotFoundError(Guid RecurringBillId)
+    : BillError(DomainErrorCodes.RecurringBillNotFound, string.Format(DomainErrorMessages.RecurringBillNotFound, RecurringBillId));
+
+public sealed record BillRecurringBillInactive(decimal RemainingAmount)
+    : BillError(DomainErrorCodes.RecurringBillInactive, string.Format(DomainErrorMessages.RecurringBillInactive, RemainingAmount));

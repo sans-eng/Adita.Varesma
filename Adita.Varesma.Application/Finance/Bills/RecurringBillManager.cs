@@ -1,11 +1,12 @@
 ﻿using Adita.Varesma.Application.Abstractions;
-using Adita.Varesma.Domain.Common;
+using Adita.Varesma.Application.Abstractions.Finance.Bills;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Finance.Bills;
-using Adita.Varesma.Domain.Resources;
+using MediatR;
 
 namespace Adita.Varesma.Application.Finance.Bills;
 
-public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBillRepository, IUnitOfWork unitOfWork)
+public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBillRepository, IUnitOfWork unitOfWork) : IRecurringBillManager
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBil
 
     #region Public Methods
 
-    public async Task<Guid> CreateAsync(
+    public async Task<Outcome<Guid, RecurringBillError>> CreateAsync(
         string title,
         decimal defaultAmount,
         int dueDayOfMonth,
@@ -30,24 +31,31 @@ public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBil
         return recurringBill.Id;
     }
 
-    public async Task UpdateAsync(
+    public async Task<Outcome<Unit, RecurringBillError>> UpdateAsync(
         Guid id,
         string title,
         decimal defaultAmount,
         int dueDayOfMonth,
         CancellationToken cancellationToken = default)
     {
-        var recurringBill = await _recurringBillRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
+        var recurringBill = await _recurringBillRepository.GetByIdAsync(id, cancellationToken);
+        if (recurringBill is null)
+        {
+            return new RecurringBillNotFoundError(id);
+        }
 
         recurringBill.Update(title, defaultAmount, dueDayOfMonth);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task SetActiveStatusAsync(Guid id, bool isActive, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, RecurringBillError>> SetActiveStatusAsync(Guid id, bool isActive, CancellationToken cancellationToken = default)
     {
-        var recurringBill = await _recurringBillRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.RecurringBillNotFound, DomainExceptionCodes.RecurringBillNotFound);
+        var recurringBill = await _recurringBillRepository.GetByIdAsync(id, cancellationToken);
+        if (recurringBill is null)
+        {
+            return new RecurringBillNotFoundError(id);
+        }
 
         if (isActive)
             recurringBill.Activate();
@@ -55,6 +63,8 @@ public sealed class RecurringBillManager(IRepository<RecurringBill> recurringBil
             recurringBill.Deactivate();
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
+
     }
 
     #endregion Public Methods

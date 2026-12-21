@@ -1,32 +1,35 @@
-﻿using Adita.Varesma.Application.Finance.Bills;
+﻿using Adita.Varesma.Application.Abstractions.Finance.Bills;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Extensions;
 using Adita.Varesma.Application.Finance.Bills.Responses;
+using Adita.Varesma.Domain.Finance.Bills;
 using MediatR;
 
 namespace Adita.Varesma.Application.Finance.Bills.Commands;
 
 public sealed class CreateRecurringBillCommandHandler(
-    RecurringBillManager recurringBillManager)
-    : IRequestHandler<CreateRecurringBillCommand, CreateRecurringBillResponse>
+    IRecurringBillManager recurringBillManager)
+    : IRequestHandler<CreateRecurringBillCommand, Outcome<CreateRecurringBillResponse, RecurringBillError>>
 {
     #region Private Fields
 
-    private readonly RecurringBillManager _recurringBillManager = recurringBillManager;
+    private readonly IRecurringBillManager _recurringBillManager = recurringBillManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task<CreateRecurringBillResponse> Handle(
+    public async Task<Outcome<CreateRecurringBillResponse, RecurringBillError>> Handle(
         CreateRecurringBillCommand request,
         CancellationToken cancellationToken)
     {
-        var id = await _recurringBillManager.CreateAsync(
+        var result = await _recurringBillManager.CreateAsync(
             request.Title,
             request.DefaultAmount,
             request.DueDayOfMonth,
             cancellationToken);
 
-        return new CreateRecurringBillResponse(id);
+        return result.Map(id => new CreateRecurringBillResponse(id));
     }
 
     #endregion Public Methods

@@ -1,25 +1,27 @@
-﻿using Adita.Varesma.Application.Finance.Bills;
+﻿using Adita.Varesma.Application.Abstractions.Finance.Bills;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Finance.Bills;
 using MediatR;
 
 namespace Adita.Varesma.Application.Finance.Bills.Commands;
 
 public sealed class CancelBillCommandHandler(
-    BillManager billManager)
-    : IRequestHandler<CancelBillCommand>
+    IBillManager billManager)
+    : IRequestHandler<CancelBillCommand, Outcome<Unit, BillError>>
 {
     #region Private Fields
 
-    private readonly BillManager _billManager = billManager;
+    private readonly IBillManager _billManager = billManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, BillError>> Handle(
         CancelBillCommand request,
         CancellationToken cancellationToken)
     {
-        await _billManager.CancelAsync(
+        return await _billManager.CancelAsync(
             request.BillId,
             cancellationToken);
     }

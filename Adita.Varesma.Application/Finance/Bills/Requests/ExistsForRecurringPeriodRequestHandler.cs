@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Finance.Bills;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Finance.Bills.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Finance.Bills.Requests;
 
 public sealed class ExistsForRecurringPeriodRequestHandler(
     IBillQueryService billQueryService)
-    : IRequestHandler<ExistsForRecurringPeriodRequest, ExistsForRecurringPeriodResponse>
+    : IRequestHandler<ExistsForRecurringPeriodRequest, Outcome<ExistsForRecurringPeriodResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class ExistsForRecurringPeriodRequestHandler(
 
     #region Public Methods
 
-    public async Task<ExistsForRecurringPeriodResponse> Handle(
+    public async Task<Outcome<ExistsForRecurringPeriodResponse>> Handle(
         ExistsForRecurringPeriodRequest request,
         CancellationToken cancellationToken)
     {

@@ -1,12 +1,14 @@
 ﻿using Adita.Varesma.Application.Abstractions.Finance.Bills;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Finance.Bills.Responses;
+using Adita.Varesma.Domain.Finance.Bills;
 using MediatR;
 
 namespace Adita.Varesma.Application.Finance.Bills.Requests;
 
 public sealed class CountBillsInMonthRequestHandler(
     IBillQueryService billQueryService)
-    : IRequestHandler<CountBillsInMonthRequest, CountBillsInMonthResponse>
+    : IRequestHandler<CountBillsInMonthRequest, Outcome<CountBillsInMonthResponse>>
 {
     #region Private Fields
 
@@ -16,7 +18,7 @@ public sealed class CountBillsInMonthRequestHandler(
 
     #region Public Methods
 
-    public async Task<CountBillsInMonthResponse> Handle(
+    public async Task<Outcome<CountBillsInMonthResponse>> Handle(
         CountBillsInMonthRequest request,
         CancellationToken cancellationToken)
     {
