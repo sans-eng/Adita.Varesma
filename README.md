@@ -2,8 +2,6 @@
 
 ### Villa Athaland Resident Management
 
-# Adita.Varesma
-
 Aplikasi web *self-hosted* untuk manajemen lingkungan RT/RW yang mencakup pengelolaan data warga, rumah, kartu keluarga, administrasi persuratan, tagihan/iuran, inventaris aset, siskamling, pengaduan, polling, dan aktivitas komunitas.
 
 ## ✨ Fitur Utama
