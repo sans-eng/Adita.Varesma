@@ -31,7 +31,7 @@ public sealed class PublishAnnouncementCommandHandler(
             request.AttachmentPath,
             cancellationToken);
 
-        return result.Map(id => new PublishAnnouncementResponse(id));
+        return result.Map(announcementId => new PublishAnnouncementResponse(announcementId));
     }
 
     #endregion Public Methods
