@@ -28,7 +28,7 @@ Aplikasi web *self-hosted* untuk manajemen lingkungan RT/RW yang mencakup pengel
 * **Web Capabilities:** PWA (Service Worker & Web Manifest) & Web Push API (VAPID)
 * **Deployment:** Self-hosted
 
-## 📁 Struktur Solusi (Clean Architecture)
+## 📁 Solution Structure
 
 ```text
 Adita.Varesma/
