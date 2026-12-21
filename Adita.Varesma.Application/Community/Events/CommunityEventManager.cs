@@ -1,6 +1,7 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Community.Events;
 using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Community.Events.Responses;
 using Adita.Varesma.Domain.Community.Events;
 using MediatR;
 

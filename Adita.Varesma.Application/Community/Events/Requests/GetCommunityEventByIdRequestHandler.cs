@@ -1,12 +1,14 @@
 ﻿using Adita.Varesma.Application.Abstractions.Community.Events;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Community.Events.Responses;
+using Adita.Varesma.Domain.Community.Events;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Events.Requests;
 
 public sealed class GetCommunityEventByIdRequestHandler(
     ICommunityEventQueryService communityEventQueryService)
-    : IRequestHandler<GetCommunityEventByIdRequest, GetCommunityEventByIdResponse>
+    : IRequestHandler<GetCommunityEventByIdRequest, Outcome<GetCommunityEventByIdResponse, CommunityEventEventError>>
 {
     #region Private Fields
 
@@ -16,7 +18,7 @@ public sealed class GetCommunityEventByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetCommunityEventByIdResponse> Handle(
+    public async Task<Outcome<GetCommunityEventByIdResponse, CommunityEventEventError>> Handle(
         GetCommunityEventByIdRequest request,
         CancellationToken cancellationToken)
     {

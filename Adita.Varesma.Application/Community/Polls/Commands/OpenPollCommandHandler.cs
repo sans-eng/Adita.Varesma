@@ -1,10 +1,12 @@
-﻿using MediatR;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Community.Polls;
+using MediatR;
 
 namespace Adita.Varesma.Application.Community.Polls.Commands;
 
 public sealed class OpenPollCommandHandler(
     PollManager pollManager)
-    : IRequestHandler<OpenPollCommand>
+    : IRequestHandler<OpenPollCommand, Outcome<Unit, PollError>>
 {
     #region Private Fields
 
@@ -14,11 +16,11 @@ public sealed class OpenPollCommandHandler(
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, PollError>> Handle(
         OpenPollCommand request,
         CancellationToken cancellationToken)
     {
-        await _pollManager.OpenAsync(
+        return await _pollManager.OpenAsync(
             request.PollId,
             cancellationToken);
     }

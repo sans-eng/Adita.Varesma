@@ -1,11 +1,14 @@
-﻿using Adita.Varesma.Application.Community.Polls.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Community.Polls.Responses;
+using Adita.Varesma.Application.Extensions;
+using Adita.Varesma.Domain.Community.Polls;
 using MediatR;
 
 namespace Adita.Varesma.Application.Community.Polls.Commands;
 
 public sealed class CreatePollCommandHandler(
     PollManager pollManager)
-    : IRequestHandler<CreatePollCommand, CreatePollResponse>
+    : IRequestHandler<CreatePollCommand, Outcome<CreatePollResponse, PollError>>
 {
     #region Private Fields
 
@@ -15,11 +18,11 @@ public sealed class CreatePollCommandHandler(
 
     #region Public Methods
 
-    public async Task<CreatePollResponse> Handle(
+    public async Task<Outcome<CreatePollResponse, PollError>> Handle(
         CreatePollCommand request,
         CancellationToken cancellationToken)
     {
-        var id = await _pollManager.CreateAsync(
+        var result = await _pollManager.CreateAsync(
             request.Question,
             request.ClosesAtUtc,
             request.OptionLabels,
@@ -28,7 +31,7 @@ public sealed class CreatePollCommandHandler(
             request.Description,
             cancellationToken);
 
-        return new CreatePollResponse(id);
+        return result.Map(poll => new CreatePollResponse(poll));
     }
 
     #endregion Public Methods
