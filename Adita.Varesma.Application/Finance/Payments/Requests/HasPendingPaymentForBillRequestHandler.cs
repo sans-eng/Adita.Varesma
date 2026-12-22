@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Finance.Payments;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Finance.Payments.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Finance.Payments.Requests;
 
 public sealed class HasPendingPaymentForBillRequestHandler(
     IPaymentQueryService paymentQueryService)
-    : IRequestHandler<HasPendingPaymentForBillRequest, HasPendingPaymentForBillResponse>
+    : IRequestHandler<HasPendingPaymentForBillRequest, Outcome<HasPendingPaymentForBillResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class HasPendingPaymentForBillRequestHandler(
 
     #region Public Methods
 
-    public async Task<HasPendingPaymentForBillResponse> Handle(
+    public async Task<Outcome<HasPendingPaymentForBillResponse>> Handle(
         HasPendingPaymentForBillRequest request,
         CancellationToken cancellationToken)
     {

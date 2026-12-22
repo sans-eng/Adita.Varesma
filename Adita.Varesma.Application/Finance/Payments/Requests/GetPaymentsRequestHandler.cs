@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Finance.Payments;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Finance.Payments.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Finance.Payments.Requests;
 
 public sealed class GetPaymentsRequestHandler(
     IPaymentQueryService paymentQueryService)
-    : IRequestHandler<GetPaymentsRequest, GetPaymentsResponse>
+    : IRequestHandler<GetPaymentsRequest, Outcome<GetPaymentsResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class GetPaymentsRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetPaymentsResponse> Handle(
+    public async Task<Outcome<GetPaymentsResponse>> Handle(
         GetPaymentsRequest request,
         CancellationToken cancellationToken)
     {

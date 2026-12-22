@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Inventory.Assets;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Inventory.Assets.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Inventory.Assets.Requests;
 
 public sealed class GetAssetByIdRequestHandler(
     IAssetQueryService assetQueryService)
-    : IRequestHandler<GetAssetByIdRequest, GetAssetByIdResponse>
+    : IRequestHandler<GetAssetByIdRequest, Outcome<GetAssetByIdResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class GetAssetByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetAssetByIdResponse> Handle(
+    public async Task<Outcome<GetAssetByIdResponse>> Handle(
         GetAssetByIdRequest request,
         CancellationToken cancellationToken)
     {

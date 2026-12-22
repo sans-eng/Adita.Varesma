@@ -1,38 +1,29 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Inventory.Assets;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Inventory.Assets;
 using Adita.Varesma.Domain.Resources;
+using MediatR;
 
 namespace Adita.Varesma.Application.Inventory.Assets;
 
-public sealed class AssetManager
+public sealed class AssetManager(
+    IRepository<Asset> assetRepository,
+    IAssetQueryService assetQueryService,
+    IUnitOfWork unitOfWork) : IAssetManager
 {
     #region Private Fields
 
-    private readonly IRepository<Asset> _assetRepository;
-    private readonly IAssetQueryService _assetQueryService;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IRepository<Asset> _assetRepository = assetRepository;
+    private readonly IAssetQueryService _assetQueryService = assetQueryService;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
     #endregion Private Fields
 
-    #region Constructors
-
-    public AssetManager(
-        IRepository<Asset> assetRepository,
-        IAssetQueryService assetQueryService,
-        IUnitOfWork unitOfWork)
-    {
-        _assetRepository = assetRepository;
-        _assetQueryService = assetQueryService;
-        _unitOfWork = unitOfWork;
-    }
-
-    #endregion Constructors
-
     #region Public Methods
 
-    public async Task<Guid> CreateAsync(
+    public async Task<Outcome<Guid, AssetError>> CreateAsync(
         string code,
         string name,
         AssetCategory category,
@@ -45,7 +36,10 @@ public sealed class AssetManager
         var normalizedCode = code.Trim().ToUpperInvariant();
 
         if (await _assetQueryService.ExistsByCodeAsync(normalizedCode, null, cancellationToken))
-            throw new DomainException(string.Format(DomainErrorMessages.AssetDuplicateCode, normalizedCode), DomainExceptionCodes.AssetDuplicateCode);
+        {
+            return new AssetDuplicateCodeError(normalizedCode);
+
+        }
 
         var asset = new Asset(
             normalizedCode,
@@ -62,7 +56,7 @@ public sealed class AssetManager
         return asset.Id;
     }
 
-    public async Task UpdateInfoAsync(
+    public async Task<Outcome<Unit, AssetError>> UpdateInfoAsync(
         Guid id,
         string name,
         AssetCategory category,
@@ -71,11 +65,16 @@ public sealed class AssetManager
         string? photoPath,
         CancellationToken cancellationToken = default)
     {
-        var asset = await _assetRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
+        var asset = await _assetRepository.GetByIdAsync(id, cancellationToken);
+
+        if(asset is null)
+        {
+            return new AssetNotFoundError(id);
+        }
 
         asset.UpdateInfo(name, category, storageLocation, isBorrowable, photoPath);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
     #endregion Public Methods

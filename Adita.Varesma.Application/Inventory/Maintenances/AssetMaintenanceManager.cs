@@ -1,9 +1,9 @@
 ﻿using Adita.Varesma.Application.Abstractions;
-using Adita.Varesma.Domain.Common;
+using Adita.Varesma.Application.Abstractions.Inventory.Maintenances;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Finance.Expenses;
 using Adita.Varesma.Domain.Inventory.Assets;
 using Adita.Varesma.Domain.Inventory.Maintenances;
-using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Application.Inventory.Maintenances;
 
@@ -12,7 +12,7 @@ public sealed class AssetMaintenanceManager(
     IRepository<Asset> assetRepository,
     IRepository<Expense> expenseRepository,
     ICurrentUser currentUser,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : IAssetMaintenanceManager
 {
     #region Private Fields
 
@@ -26,7 +26,7 @@ public sealed class AssetMaintenanceManager(
 
     #region Public Methods
 
-    public async Task<Guid> RecordAsync(
+    public async Task<Outcome<Guid, AssetMaintenanceError>> RecordAsync(
         Guid assetId,
         MaintenanceType type,
         int quantity,
@@ -36,8 +36,9 @@ public sealed class AssetMaintenanceManager(
         Guid? cashAccountIdForCost = null,
         CancellationToken cancellationToken = default)
     {
-        var asset = await _assetRepository.GetByIdAsync(assetId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
+        var asset = await _assetRepository.GetByIdAsync(assetId, cancellationToken);
+        if (asset is null)
+            return new AssetMaintenanceAssetNotFoundError();
 
         if (type == MaintenanceType.Repair)
             asset.MarkRepaired(quantity);

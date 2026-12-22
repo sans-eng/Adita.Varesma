@@ -32,3 +32,12 @@ public sealed record PaymentNotFoundError(Guid PaymentId)
 
 public sealed record PaymentPendingExistsError(Guid BillId)
     : PaymentError(DomainErrorCodes.PaymentPendingExists, string.Format(DomainErrorMessages.PaymentPendingExists, BillId));
+
+public sealed record PaymentBillNotFoundError()
+    : PaymentError(DomainErrorCodes.BillNotFound, DomainErrorMessages.BillNotFoundOnPayment);
+
+public sealed record PaymentCashAccountNotFoundError()
+    : PaymentError(DomainErrorCodes.CashNotFound, DomainErrorMessages.CashNotFound);
+
+public sealed record PaymentCashAccountInactiveError(Guid AccountId)
+    : PaymentError(DomainErrorCodes.CashInactiveAccount, string.Format(DomainErrorMessages.CashInactiveDestinationAccount, AccountId));

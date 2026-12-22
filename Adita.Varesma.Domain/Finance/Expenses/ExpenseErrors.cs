@@ -20,3 +20,12 @@ public sealed record ExpenseInvalidCashAccountError(Guid AccountId)
 
 public sealed record ExpenseInvalidRecorderError(Guid RecorderId)
     : ExpenseError(DomainErrorCodes.ExpenseInvalidRecorder, string.Format(DomainErrorMessages.ExpenseInvalidRecorder, RecorderId));
+
+public sealed record ExpenseCashSourceAccountNotFound(DateOnly ExpenseDate)
+    : ExpenseError(DomainErrorCodes.ExpenseCashSourceAccountNotFound, string.Format(DomainErrorMessages.ExpenseCashSourceAccountNotFound, ExpenseDate));
+
+public sealed record ExpenseCashInactiveAccountError(Guid AccountId)
+    : ExpenseError(DomainErrorCodes.CashInactiveAccount, string.Format(DomainErrorMessages.CashInactiveAccountForExpense, AccountId));
+
+public sealed record ExpenseCashInsufficientBalanceError(Guid AccountId, decimal CurrentBalance, decimal ExpenseAmount)
+    : ExpenseError(DomainErrorCodes.CashInsufficientBalance, string.Format(DomainErrorMessages.CashInsufficientBalanceForExpense, AccountId, CurrentBalance, ExpenseAmount));

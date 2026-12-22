@@ -1,10 +1,12 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Inventory.Loans;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Inventory.Assets;
 using Adita.Varesma.Domain.Inventory.Loans;
 using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
+using MediatR;
 
 namespace Adita.Varesma.Application.Inventory.Loans;
 
@@ -14,7 +16,7 @@ public sealed class AssetLoanManager(
     IRepository<Resident> residentRepository,
     IAssetLoanQueryService loanQueryService,
     ICurrentUser currentUser,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : IAssetLoanManager
 {
     #region Private Fields
 
@@ -29,7 +31,7 @@ public sealed class AssetLoanManager(
 
     #region Public Methods
 
-    public async Task<Guid> SubmitAsync(
+    public async Task<Outcome<Guid, AssetLoanError>> SubmitAsync(
         Guid borrowerResidentId,
         string purpose,
         DateOnly borrowDate,
@@ -38,10 +40,15 @@ public sealed class AssetLoanManager(
         CancellationToken cancellationToken = default)
     {
         if (items.Count == 0)
-            throw new DomainException(DomainErrorMessages.LoanEmptyItems, DomainExceptionCodes.LoanEmptyItems);
+        {
+            return new AssetLoanEmptyItemsError();
+        }
 
-        _ = await _residentRepository.GetByIdAsync(borrowerResidentId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+        var borrower = await _residentRepository.GetByIdAsync(borrowerResidentId, cancellationToken);
+        if(borrower is null)
+        {
+            return new AssetLoanInvalidBorrowerError(borrowerResidentId);
+        }
 
         var year = borrowDate.Year;
         var sequence = await _loanQueryService.CountLoansInYearAsync(year, cancellationToken) + 1;
@@ -51,14 +58,19 @@ public sealed class AssetLoanManager(
 
         foreach (var item in items)
         {
-            var asset = await _assetRepository.GetByIdAsync(item.AssetId, cancellationToken)
-                ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
+            var asset = await _assetRepository.GetByIdAsync(item.AssetId, cancellationToken);
+            if(asset is null)
+            {
+                return new AssetLoanAssetNotFoundError(item.AssetId);
+            }
 
             if (!asset.IsBorrowable)
-                throw new DomainException(string.Format(DomainErrorMessages.AssetNotBorrowable, asset.Name), DomainExceptionCodes.AssetNotBorrowable);
+            {
+                return new AssetLoanNotBorrowableError(item.AssetId);
+            }
 
             if (asset.AvailableQuantity < item.Quantity)
-                throw new DomainException(string.Format(DomainErrorMessages.AssetInsufficientStock, asset.Name, asset.AvailableQuantity), DomainExceptionCodes.AssetInsufficientStock);
+                return new AssetLoanInsufficientStockError(item.AssetId, asset.AvailableQuantity);
 
             loan.AddItem(item.AssetId, item.Quantity);
         }
@@ -69,70 +81,96 @@ public sealed class AssetLoanManager(
         return loan.Id;
     }
 
-    public async Task ApproveAsync(Guid loanId, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, AssetLoanError>> ApproveAsync(Guid loanId, CancellationToken cancellationToken = default)
     {
-        var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+        var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken);
+        if (loan is null)
+        {
+            return new AssetLoanNotFoundError(loanId);
+        }
 
         loan.Approve(_currentUser.UserId);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task MarkAsBorrowedAsync(Guid loanId, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, AssetLoanError>> MarkAsBorrowedAsync(Guid loanId, CancellationToken cancellationToken = default)
     {
-        var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+        var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken);
+        if (loan is null)
+        {
+            return new AssetLoanNotFoundError(loanId);
+        }
 
         foreach (var item in loan.Items)
         {
-            var asset = await _assetRepository.GetByIdAsync(item.AssetId, cancellationToken)
-                ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
+            var asset = await _assetRepository.GetByIdAsync(item.AssetId, cancellationToken);
+            if (asset is null)
+            {
+                return new AssetLoanAssetNotFoundError(item.AssetId);
+            }
 
             asset.ReserveForLoan(item.RequestedQuantity);
         }
 
         loan.MarkAsBorrowed();
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task CompleteReturnAsync(
+    public async Task<Outcome<Unit, AssetLoanError>> CompleteReturnAsync(
         Guid loanId,
         IReadOnlyList<AssetLoanReturnInput> returnedItems,
         CancellationToken cancellationToken = default)
     {
-        var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+        var loan = await _loanRepository.GetWithItemsByIdAsync(loanId, cancellationToken);
+        if (loan is null)
+        {
+            return new AssetLoanNotFoundError(loanId);
+        }
 
         foreach (var returned in returnedItems)
         {
             loan.ReturnItem(returned.AssetId, returned.GoodQuantity, returned.DamagedQuantity, returned.ConditionNote);
 
-            var asset = await _assetRepository.GetByIdAsync(returned.AssetId, cancellationToken)
-                ?? throw new DomainException(DomainErrorMessages.AssetNotFound, DomainExceptionCodes.AssetNotFound);
+            var asset = await _assetRepository.GetByIdAsync(returned.AssetId, cancellationToken);
+            if (asset is null)
+            {
+                return new AssetLoanAssetNotFoundError(returned.AssetId);
+            }
 
             asset.ReturnFromLoan(returned.GoodQuantity, returned.DamagedQuantity);
         }
 
         loan.CompleteReturn();
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task RejectAsync(Guid loanId, string reason, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, AssetLoanError>> RejectAsync(Guid loanId, string reason, CancellationToken cancellationToken = default)
     {
-        var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+        var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken);
+        if (loan is null)
+        {
+            return new AssetLoanNotFoundError(loanId);
+        }
 
         loan.Reject(reason);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task CancelAsync(Guid loanId, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, AssetLoanError>> CancelAsync(Guid loanId, CancellationToken cancellationToken = default)
     {
-        var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.LoanNotFound, DomainExceptionCodes.LoanNotFound);
+        var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken);
+        if (loan is null)
+        {
+            return new AssetLoanNotFoundError(loanId);
+        }
 
         loan.Cancel();
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
     #endregion Public Methods

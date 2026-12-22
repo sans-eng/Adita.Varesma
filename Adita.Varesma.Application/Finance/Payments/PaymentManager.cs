@@ -1,10 +1,12 @@
 ﻿using Adita.Varesma.Application.Abstractions;
 using Adita.Varesma.Application.Abstractions.Finance.Payments;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Finance.Bills;
 using Adita.Varesma.Domain.Finance.CashAccounts;
 using Adita.Varesma.Domain.Finance.Payments;
 using Adita.Varesma.Domain.Resources;
+using MediatR;
 
 namespace Adita.Varesma.Application.Finance.Payments;
 
@@ -14,7 +16,7 @@ public sealed class PaymentManager(
     IRepository<CashAccount> cashAccountRepository,
     IPaymentQueryService paymentQueryService,
     ICurrentUser currentUser,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : IPaymentManager
 {
     #region Private Fields
 
@@ -29,7 +31,7 @@ public sealed class PaymentManager(
 
     #region Public Methods
 
-    public async Task<Guid> SubmitAsync(
+    public async Task<Outcome<Guid, PaymentError>> SubmitAsync(
         Guid billId,
         Guid cashAccountId,
         decimal amount,
@@ -37,20 +39,28 @@ public sealed class PaymentManager(
         string? proofImagePath,
         CancellationToken cancellationToken = default)
     {
-        var bill = await _billRepository.GetByIdAsync(billId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.BillNotFoundOnPayment, DomainExceptionCodes.BillNotFound);
+        var bill = await _billRepository.GetByIdAsync(billId, cancellationToken);
+        if(bill is null)
+        {
+            return new PaymentBillNotFoundError();
+        }
 
         if (amount > bill.RemainingAmount)
-            throw new DomainException(DomainErrorMessages.PaymentExceedsRemaining, DomainExceptionCodes.PaymentExceedsRemaining);
+        {
+            return new PaymentExceedsRemainingError(bill.RemainingAmount);
+        }
 
-        var cashAccount = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+        var cashAccount = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken);
+        if(cashAccount is null)
+        {
+            return new PaymentCashAccountNotFoundError();
+        }
 
         if (!cashAccount.IsActive)
-            throw new DomainException(DomainErrorMessages.CashInactiveDestinationAccount, DomainExceptionCodes.CashInactiveAccount);
+            return new PaymentCashAccountInactiveError(cashAccountId);
 
         if (await _paymentQueryService.HasPendingPaymentForBillAsync(billId, cancellationToken))
-            throw new DomainException(DomainErrorMessages.PaymentPendingExists, DomainExceptionCodes.PaymentPendingExists);
+            return new PaymentPendingExistsError(billId);
 
         var payment = new Payment(billId, cashAccountId, amount, method, proofImagePath);
 
@@ -60,22 +70,30 @@ public sealed class PaymentManager(
         return payment.Id;
     }
 
-    public async Task VerifyAsync(Guid paymentId, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, PaymentError>> VerifyAsync(Guid paymentId, CancellationToken cancellationToken = default)
     {
-        var payment = await _paymentRepository.GetByIdAsync(paymentId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.PaymentNotFound, DomainExceptionCodes.PaymentNotFound);
+        var payment = await _paymentRepository.GetByIdAsync(paymentId, cancellationToken);
+        if (payment is null)
+        {
+            return new PaymentNotFoundError(paymentId);
+        }
 
         payment.Verify(_currentUser.UserId);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task RejectAsync(Guid paymentId, string reason, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, PaymentError>> RejectAsync(Guid paymentId, string reason, CancellationToken cancellationToken = default)
     {
-        var payment = await _paymentRepository.GetByIdAsync(paymentId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.PaymentNotFound, DomainExceptionCodes.PaymentNotFound);
+        var payment = await _paymentRepository.GetByIdAsync(paymentId, cancellationToken);
+        if (payment is null)
+        {
+            return new PaymentNotFoundError(paymentId);
+        }
 
         payment.Reject(reason);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
     #endregion Public Methods

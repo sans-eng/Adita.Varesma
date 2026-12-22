@@ -1,26 +1,30 @@
-﻿using Adita.Varesma.Application.Inventory.Loans;
+﻿using Adita.Varesma.Application.Abstractions.Inventory.Loans;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Extensions;
+using Adita.Varesma.Application.Inventory.Loans;
 using Adita.Varesma.Application.Inventory.Loans.Responses;
+using Adita.Varesma.Domain.Inventory.Loans;
 using MediatR;
 
 namespace Adita.Varesma.Application.Inventory.Loans.Commands;
 
 public sealed class SubmitAssetLoanCommandHandler(
-    AssetLoanManager assetLoanManager)
-    : IRequestHandler<SubmitAssetLoanCommand, SubmitAssetLoanResponse>
+    IAssetLoanManager assetLoanManager)
+    : IRequestHandler<SubmitAssetLoanCommand, Outcome<SubmitAssetLoanResponse, AssetLoanError>>
 {
     #region Private Fields
 
-    private readonly AssetLoanManager _assetLoanManager = assetLoanManager;
+    private readonly IAssetLoanManager _assetLoanManager = assetLoanManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task<SubmitAssetLoanResponse> Handle(
+    public async Task<Outcome<SubmitAssetLoanResponse, AssetLoanError>> Handle(
         SubmitAssetLoanCommand request,
         CancellationToken cancellationToken)
     {
-        var id = await _assetLoanManager.SubmitAsync(
+        var result = await _assetLoanManager.SubmitAsync(
             request.BorrowerResidentId,
             request.Purpose,
             request.BorrowDate,
@@ -28,7 +32,7 @@ public sealed class SubmitAssetLoanCommandHandler(
             request.Items,
             cancellationToken);
 
-        return new SubmitAssetLoanResponse(id);
+        return result.Map(loanId => new SubmitAssetLoanResponse(loanId));
     }
 
     #endregion Public Methods

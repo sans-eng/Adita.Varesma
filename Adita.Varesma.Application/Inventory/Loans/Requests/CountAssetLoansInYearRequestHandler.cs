@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Inventory.Loans;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Inventory.Loans.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Inventory.Loans.Requests;
 
 public sealed class CountAssetLoansInYearRequestHandler(
     IAssetLoanQueryService assetLoanQueryService)
-    : IRequestHandler<CountAssetLoansInYearRequest, CountAssetLoansInYearResponse>
+    : IRequestHandler<CountAssetLoansInYearRequest, Outcome<CountAssetLoansInYearResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class CountAssetLoansInYearRequestHandler(
 
     #region Public Methods
 
-    public async Task<CountAssetLoansInYearResponse> Handle(
+    public async Task<Outcome<CountAssetLoansInYearResponse>> Handle(
         CountAssetLoansInYearRequest request,
         CancellationToken cancellationToken)
     {

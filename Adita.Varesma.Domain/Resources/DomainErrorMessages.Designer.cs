@@ -583,6 +583,15 @@ namespace Adita.Varesma.Domain.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string ExpenseCashSourceAccountNotFound {
+            get {
+                return ResourceManager.GetString("ExpenseCashSourceAccountNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Expense category cannot be empty..
         /// </summary>
         public static string ExpenseEmptyCategory {

@@ -1,25 +1,28 @@
-﻿using Adita.Varesma.Application.Inventory.Loans;
+﻿using Adita.Varesma.Application.Abstractions.Inventory.Loans;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Inventory.Loans;
+using Adita.Varesma.Domain.Inventory.Loans;
 using MediatR;
 
 namespace Adita.Varesma.Application.Inventory.Loans.Commands;
 
 public sealed class CompleteAssetLoanReturnCommandHandler(
-    AssetLoanManager assetLoanManager)
-    : IRequestHandler<CompleteAssetLoanReturnCommand>
+    IAssetLoanManager assetLoanManager)
+    : IRequestHandler<CompleteAssetLoanReturnCommand, Outcome<Unit, AssetLoanError>>
 {
     #region Private Fields
 
-    private readonly AssetLoanManager _assetLoanManager = assetLoanManager;
+    private readonly IAssetLoanManager _assetLoanManager = assetLoanManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, AssetLoanError>> Handle(
         CompleteAssetLoanReturnCommand request,
         CancellationToken cancellationToken)
     {
-        await _assetLoanManager.CompleteReturnAsync(
+        return await _assetLoanManager.CompleteReturnAsync(
             request.LoanId,
             request.ReturnedItems,
             cancellationToken);

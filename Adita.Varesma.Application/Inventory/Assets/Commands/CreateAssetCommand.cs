@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Application.Inventory.Assets.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Inventory.Assets.Responses;
 using Adita.Varesma.Domain.Inventory.Assets;
 using MediatR;
 
@@ -11,4 +12,4 @@ public sealed record CreateAssetCommand(
     int TotalQuantity,
     string? StorageLocation = null,
     bool IsBorrowable = true,
-    string? PhotoPath = null) : IRequest<CreateAssetResponse>;
+    string? PhotoPath = null) : IRequest<Outcome<CreateAssetResponse, AssetError>>;

@@ -1,4 +1,7 @@
-﻿namespace Adita.Varesma.Application.Abstractions;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Inventory.Maintenances.Responses;
+
+namespace Adita.Varesma.Application.Abstractions;
 
 public sealed record PagedResult<T>(
     IReadOnlyList<T> Items,

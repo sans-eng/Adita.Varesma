@@ -1,4 +1,6 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Abstractions.Finance.Expenses;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Finance.CashAccounts;
 using Adita.Varesma.Domain.Finance.Expenses;
@@ -10,7 +12,7 @@ public sealed class ExpenseManager(
     IRepository<Expense> expenseRepository,
     IRepository<CashAccount> cashAccountRepository,
     ICurrentUser currentUser,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : IExpenseManager
 {
     #region Private Fields
 
@@ -23,7 +25,7 @@ public sealed class ExpenseManager(
 
     #region Public Methods
 
-    public async Task<Guid> RecordAsync(
+    public async Task<Outcome<Guid, ExpenseError>> RecordAsync(
         Guid cashAccountId,
         string category,
         string title,
@@ -32,14 +34,23 @@ public sealed class ExpenseManager(
         string? receiptImagePath = null,
         CancellationToken cancellationToken = default)
     {
-        var cashAccount = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.CashSourceAccountNotFound, DomainExceptionCodes.CashNotFound);
+        var cashAccount = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken);
+        if(cashAccount is null)
+        {
+            return new ExpenseCashSourceAccountNotFound(expenseDate);
+        }
 
         if (!cashAccount.IsActive)
-            throw new DomainException(DomainErrorMessages.CashInactiveAccountForExpense, DomainExceptionCodes.CashInactiveAccount);
+        {
+
+            return new ExpenseCashInactiveAccountError(cashAccountId);
+        }
 
         if (cashAccount.CurrentBalance < amount)
-            throw new DomainException(DomainErrorMessages.CashInsufficientBalanceForExpense, DomainExceptionCodes.CashInsufficientBalance);
+        {
+
+            return new ExpenseCashInsufficientBalanceError(cashAccountId, cashAccount.CurrentBalance, amount);
+        }
 
         var expense = new Expense(
             cashAccountId,

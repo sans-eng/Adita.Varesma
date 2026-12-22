@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Application.Inventory.Maintenances.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Inventory.Maintenances.Responses;
 using Adita.Varesma.Domain.Inventory.Maintenances;
 using MediatR;
 
@@ -11,4 +12,4 @@ public sealed record RecordAssetMaintenanceCommand(
     decimal Cost,
     string Description,
     DateOnly MaintenanceDate,
-    Guid? CashAccountIdForCost = null) : IRequest<RecordAssetMaintenanceResponse>;
+    Guid? CashAccountIdForCost = null) : IRequest<Outcome<RecordAssetMaintenanceResponse, AssetMaintenanceError>>;

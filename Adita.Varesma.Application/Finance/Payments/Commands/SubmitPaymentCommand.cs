@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Application.Finance.Payments.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Finance.Payments.Responses;
 using Adita.Varesma.Domain.Finance.Payments;
 using MediatR;
 
@@ -9,4 +10,4 @@ public sealed record SubmitPaymentCommand(
     Guid CashAccountId,
     decimal Amount,
     PaymentMethod Method,
-    string? ProofImagePath = null) : IRequest<SubmitPaymentResponse>;
+    string? ProofImagePath = null) : IRequest<Outcome<SubmitPaymentResponse, PaymentError>>;

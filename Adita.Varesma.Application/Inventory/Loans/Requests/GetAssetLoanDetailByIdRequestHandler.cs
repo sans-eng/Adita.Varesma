@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Inventory.Loans;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Inventory.Loans.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Inventory.Loans.Requests;
 
 public sealed class GetAssetLoanDetailByIdRequestHandler(
     IAssetLoanQueryService assetLoanQueryService)
-    : IRequestHandler<GetAssetLoanDetailByIdRequest, GetAssetLoanDetailByIdResponse>
+    : IRequestHandler<GetAssetLoanDetailByIdRequest, Outcome<GetAssetLoanDetailByIdResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class GetAssetLoanDetailByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetAssetLoanDetailByIdResponse> Handle(
+    public async Task<Outcome<GetAssetLoanDetailByIdResponse>> Handle(
         GetAssetLoanDetailByIdRequest request,
         CancellationToken cancellationToken)
     {

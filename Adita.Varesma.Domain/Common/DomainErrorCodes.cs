@@ -62,7 +62,8 @@ public static class DomainErrorCodes
     public const string ExpenseInvalidAmount = "EXPENSE.INVALID_AMOUNT";
     public const string ExpenseInvalidCashAccount = "EXPENSE.INVALID_CASH_ACCOUNT";
     public const string ExpenseInvalidRecorder = "EXPENSE.INVALID_RECORDER";
-
+    public const string ExpenseCashSourceAccountNotFound = "EXPENSE.CASH_SOURCE_ACCOUNT_NOT_FOUND";
+    
     public const string HouseholdDuplicateHouseNumber = "HOUSEHOLD.DUPLICATE_HOUSE_NUMBER";
     public const string HouseholdDuplicateKk = "HOUSEHOLD.DUPLICATE_KK";
     public const string HouseholdEmptyHouseNumber = "HOUSEHOLD.EMPTY_HOUSE_NUMBER";
