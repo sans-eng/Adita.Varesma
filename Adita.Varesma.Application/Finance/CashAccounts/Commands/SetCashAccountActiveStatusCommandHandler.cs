@@ -1,27 +1,30 @@
-﻿using MediatR;
+﻿using Adita.Varesma.Application.Abstractions.Finance.CashAccounts;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Finance.CashAccounts;
+using MediatR;
 
 namespace Adita.Varesma.Application.Finance.CashAccounts.Commands;
 
 public sealed class SetCashAccountActiveStatusCommandHandler(
-    CashAccountManager cashAccountManager)
-    : IRequestHandler<SetCashAccountActiveStatusCommand>
+    ICashAccountManager cashAccountManager)
+    : IRequestHandler<SetCashAccountActiveStatusCommand, Outcome<Unit, CashError>>
 {
     #region Private Fields
 
-    private readonly CashAccountManager _cashAccountManager = cashAccountManager;
+    private readonly ICashAccountManager _cashAccountManager = cashAccountManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, CashError>> Handle(
         SetCashAccountActiveStatusCommand request,
         CancellationToken cancellationToken)
     {
-        await _cashAccountManager.SetActiveStatusAsync(
-            request.Id,
-            request.IsActive,
-            cancellationToken);
+        return await _cashAccountManager.SetActiveStatusAsync(
+             request.Id,
+             request.IsActive,
+             cancellationToken);
     }
 
     #endregion Public Methods

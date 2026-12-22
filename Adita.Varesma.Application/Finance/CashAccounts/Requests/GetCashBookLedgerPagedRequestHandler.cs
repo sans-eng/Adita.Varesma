@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Finance.CashAccounts;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Finance.CashAccounts.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Finance.CashAccounts.Requests;
 
 public sealed class GetCashBookLedgerPagedRequestHandler(
     ICashAccountQueryService cashAccountQueryService)
-    : IRequestHandler<GetCashBookLedgerPagedRequest, GetCashBookLedgerPagedResponse>
+    : IRequestHandler<GetCashBookLedgerPagedRequest, Outcome<GetCashBookLedgerPagedResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class GetCashBookLedgerPagedRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetCashBookLedgerPagedResponse> Handle(
+    public async Task<Outcome<GetCashBookLedgerPagedResponse>> Handle(
         GetCashBookLedgerPagedRequest request,
         CancellationToken cancellationToken)
     {

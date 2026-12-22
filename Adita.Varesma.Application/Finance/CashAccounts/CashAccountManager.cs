@@ -1,14 +1,15 @@
 ﻿using Adita.Varesma.Application.Abstractions;
-using Adita.Varesma.Domain.Common;
+using Adita.Varesma.Application.Abstractions.Finance.CashAccounts;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Finance.CashAccounts;
-using Adita.Varesma.Domain.Resources;
+using MediatR;
 
 namespace Adita.Varesma.Application.Finance.CashAccounts;
 
 public sealed class CashAccountManager(
     IRepository<CashAccount> cashAccountRepository,
     IRepository<CashBookEntry> cashBookRepository,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : ICashAccountManager
 {
     #region Private Fields
 
@@ -20,7 +21,7 @@ public sealed class CashAccountManager(
 
     #region Public Methods
 
-    public async Task<Guid> CreateAsync(
+    public async Task<Outcome<Guid, CashError>> CreateAsync(
         string name,
         decimal initialBalance = 0,
         string? accountNumber = null,
@@ -44,20 +45,24 @@ public sealed class CashAccountManager(
         return account.Id;
     }
 
-    public async Task UpdateInfoAsync(
+    public async Task<Outcome<Unit, CashError>> UpdateInfoAsync(
         Guid id,
         string name,
         string? accountNumber,
         CancellationToken cancellationToken = default)
     {
-        var account = await _cashAccountRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+        var account = await _cashAccountRepository.GetByIdAsync(id, cancellationToken);
+        if (account is null)
+        {
+            return new CashNotFoundError(id);
+        }
 
         account.UpdateInfo(name, accountNumber);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task RecordManualAdjustmentAsync(
+    public async Task<Outcome<Unit, CashError>> RecordManualAdjustmentAsync(
         Guid cashAccountId,
         TransactionType type,
         decimal amount,
@@ -65,8 +70,11 @@ public sealed class CashAccountManager(
         string? referenceCode = null,
         CancellationToken cancellationToken = default)
     {
-        var account = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+        var account = await _cashAccountRepository.GetByIdAsync(cashAccountId, cancellationToken);
+        if (account is null)
+        {
+            return new CashNotFoundError(cashAccountId);
+        }
 
         if (type == TransactionType.Income)
             account.Deposit(amount);
@@ -82,12 +90,16 @@ public sealed class CashAccountManager(
             referenceCode));
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task SetActiveStatusAsync(Guid id, bool isActive, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, CashError>> SetActiveStatusAsync(Guid id, bool isActive, CancellationToken cancellationToken = default)
     {
-        var account = await _cashAccountRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.CashNotFound, DomainExceptionCodes.CashNotFound);
+        var account = await _cashAccountRepository.GetByIdAsync(id, cancellationToken);
+        if (account is null)
+        {
+            return new CashNotFoundError(id);
+        }
 
         if (isActive)
             account.Activate();
@@ -95,6 +107,7 @@ public sealed class CashAccountManager(
             account.Deactivate();
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
     #endregion Public Methods

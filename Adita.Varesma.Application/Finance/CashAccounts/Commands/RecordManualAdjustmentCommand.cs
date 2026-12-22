@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Domain.Finance.CashAccounts;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Finance.CashAccounts;
 using MediatR;
 
 namespace Adita.Varesma.Application.Finance.CashAccounts.Commands;
@@ -8,4 +9,4 @@ public sealed record RecordManualAdjustmentCommand(
     TransactionType Type,
     decimal Amount,
     string Description,
-    string? ReferenceCode = null) : IRequest;
+    string? ReferenceCode = null) : IRequest<Outcome<Unit, CashError>>;
