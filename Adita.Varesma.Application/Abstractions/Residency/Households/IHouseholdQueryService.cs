@@ -1,6 +1,6 @@
 ﻿using Adita.Varesma.Application.Residency.Households;
 
-namespace Adita.Varesma.Application.Abstractions.Residency;
+namespace Adita.Varesma.Application.Abstractions.Residency.Households;
 
 public interface IHouseholdQueryService
 {

@@ -1,7 +1,8 @@
-﻿using Adita.Varesma.Application.Operations.Complaints.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Operations.Complaints.Responses;
 using MediatR;
 
 namespace Adita.Varesma.Application.Operations.Complaints.Requests;
 
 public sealed record GetComplaintDetailByIdRequest(
-    Guid Id) : IRequest<GetComplaintDetailByIdResponse>;
+    Guid Id) : IRequest<Outcome<GetComplaintDetailByIdResponse>>;

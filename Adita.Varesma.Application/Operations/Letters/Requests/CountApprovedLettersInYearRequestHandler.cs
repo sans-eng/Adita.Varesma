@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Operations.Letters;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Operations.Letters.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Operations.Letters.Requests;
 
 public sealed class CountApprovedLettersInYearRequestHandler(
     ILetterQueryService letterQueryService)
-    : IRequestHandler<CountApprovedLettersInYearRequest, CountApprovedLettersInYearResponse>
+    : IRequestHandler<CountApprovedLettersInYearRequest, Outcome<CountApprovedLettersInYearResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class CountApprovedLettersInYearRequestHandler(
 
     #region Public Methods
 
-    public async Task<CountApprovedLettersInYearResponse> Handle(
+    public async Task<Outcome<CountApprovedLettersInYearResponse>> Handle(
         CountApprovedLettersInYearRequest request,
         CancellationToken cancellationToken)
     {

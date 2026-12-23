@@ -462,13 +462,13 @@
   <data name="HouseholdDuplicateHouseNumber" xml:space="preserve">
     <value>House number '{0}' is already registered.</value>
   </data>
-  <data name="HouseholdDuplicateKk" xml:space="preserve">
+  <data name="HouseholdDuplicateFamilyCardNumber" xml:space="preserve">
     <value>Family card (KK) number '{0}' is already registered.</value>
   </data>
   <data name="HouseholdEmptyHouseNumber" xml:space="preserve">
     <value>House number cannot be empty.</value>
   </data>
-  <data name="HouseholdEmptyKk" xml:space="preserve">
+  <data name="HouseholdEmptyFamilyCardNumber" xml:space="preserve">
     <value>Family card (KK) number cannot be empty.</value>
   </data>
   <data name="HouseholdNotFound" xml:space="preserve">
@@ -565,6 +565,21 @@
     <value />
   </data>
   <data name="ExpenseCashSourceAccountNotFound" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CommitteeInvalidResident" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CommitteeResidentInactive" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ResidentNationalIdTooLong" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ResidentNationalIdTooShort" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ResidentHouseholdNotFound" xml:space="preserve">
     <value />
   </data>
 </root>

@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Application.Abstractions.Residency;
+﻿using Adita.Varesma.Application.Abstractions.Residency.Residents;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Residency.Residents.Responses;
 using Adita.Varesma.Domain.Residency;
 using MediatR;
@@ -7,7 +8,7 @@ namespace Adita.Varesma.Application.Residency.Residents.Requests;
 
 public sealed class ExistsResidentByNationalIdRequestHandler(
     IResidentQueryService residentQueryService)
-    : IRequestHandler<ExistsResidentByNationalIdRequest, ExistsResidentByNationalIdResponse>
+    : IRequestHandler<ExistsResidentByNationalIdRequest, Outcome<ExistsResidentByNationalIdResponse>>
 {
     #region Private Fields
 
@@ -17,7 +18,7 @@ public sealed class ExistsResidentByNationalIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<ExistsResidentByNationalIdResponse> Handle(
+    public async Task<Outcome<ExistsResidentByNationalIdResponse>> Handle(
         ExistsResidentByNationalIdRequest request,
         CancellationToken cancellationToken)
     {

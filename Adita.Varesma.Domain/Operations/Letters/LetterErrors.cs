@@ -44,3 +44,6 @@ public sealed record LetterNumberTooLongError(int MaxLength)
 
 public sealed record LetterPurposeTooLongError(int MaxLength)
     : LetterError(DomainErrorCodes.LetterPurposeTooLong, string.Format(DomainErrorMessages.LetterPurposeTooLong, MaxLength));
+
+public sealed record LetterResidentNotInHouseholdError(Guid ResidentId)
+    : LetterError(DomainErrorCodes.ResidentNoHousehold, string.Format(DomainErrorMessages.ResidentNoHousehold, ResidentId));

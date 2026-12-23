@@ -462,13 +462,13 @@
   <data name="HouseholdDuplicateHouseNumber" xml:space="preserve">
     <value>Nomor rumah '{0}' sudah terdaftar.</value>
   </data>
-  <data name="HouseholdDuplicateKk" xml:space="preserve">
+  <data name="HouseholdDuplicateFamilyCardNumber" xml:space="preserve">
     <value>Nomor KK '{0}' sudah terdaftar.</value>
   </data>
   <data name="HouseholdEmptyHouseNumber" xml:space="preserve">
     <value>Nomor rumah tidak boleh kosong.</value>
   </data>
-  <data name="HouseholdEmptyKk" xml:space="preserve">
+  <data name="HouseholdEmptyFamilyCardNumber" xml:space="preserve">
     <value>Nomor KK tidak boleh kosong.</value>
   </data>
   <data name="HouseholdNotFound" xml:space="preserve">

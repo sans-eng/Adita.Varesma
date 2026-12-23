@@ -1,26 +1,30 @@
-﻿using Adita.Varesma.Application.Operations.Complaints;
+﻿using Adita.Varesma.Application.Abstractions.Operations.Complaints;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Extensions;
+using Adita.Varesma.Application.Operations.Complaints;
 using Adita.Varesma.Application.Operations.Complaints.Responses;
+using Adita.Varesma.Domain.Operations.Complaints;
 using MediatR;
 
 namespace Adita.Varesma.Application.Operations.Complaints.Commands;
 
 public sealed class SubmitComplaintCommandHandler(
-    ComplaintManager complaintManager)
-    : IRequestHandler<SubmitComplaintCommand, SubmitComplaintResponse>
+    IComplaintManager complaintManager)
+    : IRequestHandler<SubmitComplaintCommand, Outcome<SubmitComplaintResponse, ComplaintError>>
 {
     #region Private Fields
 
-    private readonly ComplaintManager _complaintManager = complaintManager;
+    private readonly IComplaintManager _complaintManager = complaintManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task<SubmitComplaintResponse> Handle(
+    public async Task<Outcome<SubmitComplaintResponse, ComplaintError>> Handle(
         SubmitComplaintCommand request,
         CancellationToken cancellationToken)
     {
-        var id = await _complaintManager.SubmitAsync(
+        var result = await _complaintManager.SubmitAsync(
             request.Category,
             request.Title,
             request.Description,
@@ -28,7 +32,7 @@ public sealed class SubmitComplaintCommandHandler(
             request.PhotoPath,
             cancellationToken);
 
-        return new SubmitComplaintResponse(id);
+        return result.Map(complaint => new SubmitComplaintResponse(complaint));
     }
 
     #endregion Public Methods

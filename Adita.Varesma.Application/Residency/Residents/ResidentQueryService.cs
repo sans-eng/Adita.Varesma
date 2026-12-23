@@ -1,5 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions;
-using Adita.Varesma.Application.Abstractions.Residency;
+using Adita.Varesma.Application.Abstractions.Residency.Residents;
 using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Residency;
 

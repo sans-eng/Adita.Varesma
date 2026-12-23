@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Residency;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Residency.ComiteeMembers.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Residency.ComiteeMembers.Requests;
 
 public sealed class ExistsCommitteeMemberInPeriodRequestHandler(
     ICommitteeMemberQueryService committeeMemberQueryService)
-    : IRequestHandler<ExistsCommitteeMemberInPeriodRequest, ExistsCommitteeMemberInPeriodResponse>
+    : IRequestHandler<ExistsCommitteeMemberInPeriodRequest, Outcome<ExistsCommitteeMemberInPeriodResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class ExistsCommitteeMemberInPeriodRequestHandler(
 
     #region Public Methods
 
-    public async Task<ExistsCommitteeMemberInPeriodResponse> Handle(
+    public async Task<Outcome<ExistsCommitteeMemberInPeriodResponse>> Handle(
         ExistsCommitteeMemberInPeriodRequest request,
         CancellationToken cancellationToken)
     {

@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Application.Abstractions.Residency;
+﻿using Adita.Varesma.Application.Abstractions.Residency.Residents;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Residency.Residents.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Residency.Residents.Requests;
 
 public sealed class GetResidentDetailByIdRequestHandler(
     IResidentQueryService residentQueryService)
-    : IRequestHandler<GetResidentDetailByIdRequest, GetResidentDetailByIdResponse>
+    : IRequestHandler<GetResidentDetailByIdRequest, Outcome<GetResidentDetailByIdResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class GetResidentDetailByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetResidentDetailByIdResponse> Handle(
+    public async Task<Outcome<GetResidentDetailByIdResponse>> Handle(
         GetResidentDetailByIdRequest request,
         CancellationToken cancellationToken)
     {

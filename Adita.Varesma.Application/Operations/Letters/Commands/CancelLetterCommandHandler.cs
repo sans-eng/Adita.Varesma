@@ -1,25 +1,27 @@
-﻿using Adita.Varesma.Application.Operations.Letters;
+﻿using Adita.Varesma.Application.Abstractions.Operations.Letters;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Operations.Letters;
 using MediatR;
 
 namespace Adita.Varesma.Application.Operations.Letters.Commands;
 
 public sealed class CancelLetterCommandHandler(
-    AdministrativeLetterManager letterManager)
-    : IRequestHandler<CancelLetterCommand>
+    IAdministrativeLetterManager letterManager)
+    : IRequestHandler<CancelLetterCommand, Outcome<Unit, LetterError>>
 {
     #region Private Fields
 
-    private readonly AdministrativeLetterManager _letterManager = letterManager;
+    private readonly IAdministrativeLetterManager _letterManager = letterManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, LetterError>> Handle(
         CancelLetterCommand request,
         CancellationToken cancellationToken)
     {
-        await _letterManager.CancelAsync(
+        return await _letterManager.CancelAsync(
             request.LetterId,
             cancellationToken);
     }

@@ -13,7 +13,7 @@ namespace Adita.Varesma.Domain.Residency
                 throw new DomainException(DomainErrorMessages.HouseholdEmptyHouseNumber, DomainErrorCodes.HouseholdEmptyHouseNumber);
 
             if (string.IsNullOrWhiteSpace(familyCardNumber))
-                throw new DomainException(DomainErrorMessages.HouseholdEmptyKk, DomainErrorCodes.HouseholdEmptyKk);
+                throw new DomainException(DomainErrorMessages.HouseholdEmptyFamilyCardNumber, DomainErrorCodes.HouseholdEmptyFamilyCardNumber);
 
             HouseNumber = houseNumber.Trim();
             FamilyCardNumber = familyCardNumber.Trim();
@@ -27,7 +27,7 @@ namespace Adita.Varesma.Domain.Residency
                 throw new DomainException(DomainErrorMessages.HouseholdEmptyHouseNumber, DomainErrorCodes.HouseholdEmptyHouseNumber);
 
             if (string.IsNullOrWhiteSpace(familyCardNumber))
-                throw new DomainException(DomainErrorMessages.HouseholdEmptyKk, DomainErrorCodes.HouseholdEmptyKk);
+                throw new DomainException(DomainErrorMessages.HouseholdEmptyFamilyCardNumber, DomainErrorCodes.HouseholdEmptyFamilyCardNumber);
 
             HouseNumber = houseNumber.Trim();
             FamilyCardNumber = familyCardNumber.Trim();

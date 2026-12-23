@@ -1,25 +1,27 @@
-﻿using Adita.Varesma.Application.Residency.ComiteeMembers;
+﻿using Adita.Varesma.Application.Abstractions.Residency.CommitteMembers;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Residency;
 using MediatR;
 
 namespace Adita.Varesma.Application.Residency.ComiteeMembers.Commands;
 
 public sealed class SetCommitteeMemberActiveStatusCommandHandler(
-    CommitteeMemberManager committeeMemberManager)
-    : IRequestHandler<SetCommitteeMemberActiveStatusCommand>
+    ICommitteeMemberManager committeeMemberManager)
+    : IRequestHandler<SetCommitteeMemberActiveStatusCommand, Outcome<Unit, CommitteeError>>
 {
     #region Private Fields
 
-    private readonly CommitteeMemberManager _committeeMemberManager = committeeMemberManager;
+    private readonly ICommitteeMemberManager _committeeMemberManager = committeeMemberManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, CommitteeError>> Handle(
         SetCommitteeMemberActiveStatusCommand request,
         CancellationToken cancellationToken)
     {
-        await _committeeMemberManager.SetActiveStatusAsync(
+        return await _committeeMemberManager.SetActiveStatusAsync(
             request.Id,
             request.IsActive,
             cancellationToken);

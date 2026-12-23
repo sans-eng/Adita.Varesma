@@ -430,6 +430,15 @@ namespace Adita.Varesma.Domain.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CommitteeInvalidResident {
+            get {
+                return ResourceManager.GetString("CommitteeInvalidResident", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Resident with ID {0} is already assigned as a committee member..
         /// </summary>
         public static string CommitteeMemberAlreadyAssigned {
@@ -462,6 +471,15 @@ namespace Adita.Varesma.Domain.Resources {
         public static string CommitteePositionRequired {
             get {
                 return ResourceManager.GetString("CommitteePositionRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string CommitteeResidentInactive {
+            get {
+                return ResourceManager.GetString("CommitteeResidentInactive", resourceCulture);
             }
         }
         
@@ -637,6 +655,15 @@ namespace Adita.Varesma.Domain.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Family card (KK) number &apos;{0}&apos; is already registered..
+        /// </summary>
+        public static string HouseholdDuplicateFamilyCardNumber {
+            get {
+                return ResourceManager.GetString("HouseholdDuplicateFamilyCardNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to House number &apos;{0}&apos; is already registered..
         /// </summary>
         public static string HouseholdDuplicateHouseNumber {
@@ -646,11 +673,11 @@ namespace Adita.Varesma.Domain.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Family card (KK) number &apos;{0}&apos; is already registered..
+        ///   Looks up a localized string similar to Family card (KK) number cannot be empty..
         /// </summary>
-        public static string HouseholdDuplicateKk {
+        public static string HouseholdEmptyFamilyCardNumber {
             get {
-                return ResourceManager.GetString("HouseholdDuplicateKk", resourceCulture);
+                return ResourceManager.GetString("HouseholdEmptyFamilyCardNumber", resourceCulture);
             }
         }
         
@@ -660,15 +687,6 @@ namespace Adita.Varesma.Domain.Resources {
         public static string HouseholdEmptyHouseNumber {
             get {
                 return ResourceManager.GetString("HouseholdEmptyHouseNumber", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Family card (KK) number cannot be empty..
-        /// </summary>
-        public static string HouseholdEmptyKk {
-            get {
-                return ResourceManager.GetString("HouseholdEmptyKk", resourceCulture);
             }
         }
         
@@ -1339,6 +1357,15 @@ namespace Adita.Varesma.Domain.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string ResidentHouseholdNotFound {
+            get {
+                return ResourceManager.GetString("ResidentHouseholdNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Resident with ID {0} is inactive..
         /// </summary>
         public static string ResidentInactive {
@@ -1371,6 +1398,24 @@ namespace Adita.Varesma.Domain.Resources {
         public static string ResidentNameTooLong {
             get {
                 return ResourceManager.GetString("ResidentNameTooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string ResidentNationalIdTooLong {
+            get {
+                return ResourceManager.GetString("ResidentNationalIdTooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string ResidentNationalIdTooShort {
+            get {
+                return ResourceManager.GetString("ResidentNationalIdTooShort", resourceCulture);
             }
         }
         

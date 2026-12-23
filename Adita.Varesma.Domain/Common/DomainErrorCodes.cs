@@ -65,9 +65,9 @@ public static class DomainErrorCodes
     public const string ExpenseCashSourceAccountNotFound = "EXPENSE.CASH_SOURCE_ACCOUNT_NOT_FOUND";
     
     public const string HouseholdDuplicateHouseNumber = "HOUSEHOLD.DUPLICATE_HOUSE_NUMBER";
-    public const string HouseholdDuplicateKk = "HOUSEHOLD.DUPLICATE_KK";
+    public const string HouseholdDuplicateFamilyCardNumber = "HOUSEHOLD.DUPLICATE_FAMILY_CARD_NUMBER";
     public const string HouseholdEmptyHouseNumber = "HOUSEHOLD.EMPTY_HOUSE_NUMBER";
-    public const string HouseholdEmptyKk = "HOUSEHOLD.EMPTY_KK";
+    public const string HouseholdEmptyFamilyCardNumber = "HOUSEHOLD.EMPTY_FAMILY_CARD_NUMBER";
     public const string HouseholdNotFound = "HOUSEHOLD.NOT_FOUND";
 
     public const string LetterCannotCancel = "LETTER.CANNOT_CANCEL";
@@ -149,8 +149,13 @@ public static class DomainErrorCodes
     public const string ResidentNoHousehold = "RESIDENT.NO_HOUSEHOLD";
     public const string ResidentNotFound = "RESIDENT.NOT_FOUND";
     public const string ResidentInactive = "RESIDENT.INACTIVE";
+    public const string ResidentNationalIdTooLong = "RESIDENT.NIK_TOO_LONG";
+    public const string ResidentNationalIdTooShort = "RESIDENT.NIK_TOO_SHORT";
+    public const string ResidentHouseholdNotFound = "RESIDENT.HOUSEHOLD_NOT_FOUND";
     public const string CommitteePositionRequired = "COMMITTEE.POSITION_REQUIRED";
     public const string CommitteePeriodRequired = "COMMITTEE.PERIOD_REQUIRED";
     public const string CommitteeMemberAlreadyAssigned = "COMMITTEE.MEMBER_ALREADY_ASSIGNED";
     public const string CommitteeMemberNotFound = "COMMITTEE.MEMBER_NOT_FOUND";
+    public const string CommitteeInvalidResident = "COMMITTEE.INVALID_RESIDENT";
+    public const string CommitteeResidentInactive = "COMMITTEE.RESIDENT_INACTIVE";
 }

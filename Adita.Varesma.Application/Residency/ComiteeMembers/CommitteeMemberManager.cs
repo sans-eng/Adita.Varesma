@@ -1,14 +1,17 @@
 ﻿using Adita.Varesma.Application.Abstractions;
+using Adita.Varesma.Application.Abstractions.Residency.CommitteMembers;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Residency;
 using Adita.Varesma.Domain.Resources;
+using MediatR;
 
 namespace Adita.Varesma.Application.Residency.ComiteeMembers;
 
 public sealed class CommitteeMemberManager(
     IRepository<CommitteeMember> committeeMemberRepository,
     IRepository<Resident> residentRepository,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : ICommitteeMemberManager
 {
     #region Private Fields
 
@@ -20,23 +23,32 @@ public sealed class CommitteeMemberManager(
 
     #region Public Methods
 
-    public async Task<Guid> CreateAsync(
+    public async Task<Outcome<Guid, CommitteeError>> CreateAsync(
         Guid residentId,
         string position,
         string period,
         CancellationToken cancellationToken = default)
     {
-        var resident = await _residentRepository.GetByIdAsync(residentId, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.ResidentNotFound, DomainExceptionCodes.ResidentNotFound);
+        var resident = await _residentRepository.GetByIdAsync(residentId, cancellationToken);
+        if (resident is null)
+        {
+            return new CommiteeInvalidResidentError(residentId);
+        }
 
         if (resident.Status != ResidentStatus.Active)
-            throw new DomainException(DomainErrorMessages.ResidentInactive, DomainExceptionCodes.ResidentInactive);
+        {
+            return new CommitteeResidentInactiveError(residentId);
+        }
 
         if (string.IsNullOrWhiteSpace(position))
-            throw new DomainException(DomainErrorMessages.CommitteePositionRequired, DomainExceptionCodes.CommitteePositionRequired);
+        {
+            return new CommitteePositionRequiredError();
+        }
 
         if (string.IsNullOrWhiteSpace(period))
-            throw new DomainException(DomainErrorMessages.CommitteePeriodRequired, DomainExceptionCodes.CommitteePeriodRequired);
+        {
+            return new CommitteePeriodRequiredError();
+        }
 
         var normalizedPosition = position.Trim();
         var normalizedPeriod = period.Trim();
@@ -48,7 +60,9 @@ public sealed class CommitteeMemberManager(
             cancellationToken);
 
         if (alreadyAssigned)
-            throw new DomainException(DomainErrorMessages.CommitteeMemberAlreadyAssigned, DomainExceptionCodes.CommitteeMemberAlreadyAssigned);
+        {
+            return new CommitteeMemberAlreadyAssignedError(residentId);
+        }
 
         var member = new CommitteeMember
         {
@@ -64,38 +78,50 @@ public sealed class CommitteeMemberManager(
         return member.Id;
     }
 
-    public async Task UpdateAsync(
+    public async Task<Outcome<Unit, CommitteeError>> UpdateAsync(
         Guid id,
         string position,
         string period,
         CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(position))
-            throw new DomainException(DomainErrorMessages.CommitteePositionRequired, DomainExceptionCodes.CommitteePositionRequired);
+        {
+            return new CommitteePositionRequiredError();
+        }
 
         if (string.IsNullOrWhiteSpace(period))
-            throw new DomainException(DomainErrorMessages.CommitteePeriodRequired, DomainExceptionCodes.CommitteePeriodRequired);
+        {
+            return new CommitteePeriodRequiredError();
+        }
 
-        var member = await _committeeMemberRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.CommitteeMemberNotFound, DomainExceptionCodes.CommitteeMemberNotFound);
+        var member = await _committeeMemberRepository.GetByIdAsync(id, cancellationToken);
+        if (member is null)
+        {
+            return new CommitteeMemberNotFoundError(id);
+        }
 
         member.Position = position.Trim();
         member.Period = period.Trim();
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
-    public async Task SetActiveStatusAsync(
+    public async Task<Outcome<Unit, CommitteeError>> SetActiveStatusAsync(
         Guid id,
         bool isActive,
         CancellationToken cancellationToken = default)
     {
-        var member = await _committeeMemberRepository.GetByIdAsync(id, cancellationToken)
-            ?? throw new DomainException(DomainErrorMessages.CommitteeMemberNotFound, DomainExceptionCodes.CommitteeMemberNotFound);
+        var member = await _committeeMemberRepository.GetByIdAsync(id, cancellationToken);
+        if (member is null)
+        {
+            return new CommitteeMemberNotFoundError(id);
+        }
 
         member.IsActive = isActive;
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+        return Unit.Value;
     }
 
     #endregion Public Methods

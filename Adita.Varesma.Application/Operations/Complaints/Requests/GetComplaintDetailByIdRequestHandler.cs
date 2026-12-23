@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Operations.Complaints;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Operations.Complaints.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Operations.Complaints.Requests;
 
 public sealed class GetComplaintDetailByIdRequestHandler(
     IComplaintQueryService complaintQueryService)
-    : IRequestHandler<GetComplaintDetailByIdRequest, GetComplaintDetailByIdResponse>
+    : IRequestHandler<GetComplaintDetailByIdRequest, Outcome<GetComplaintDetailByIdResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class GetComplaintDetailByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetComplaintDetailByIdResponse> Handle(
+    public async Task<Outcome<GetComplaintDetailByIdResponse>> Handle(
         GetComplaintDetailByIdRequest request,
         CancellationToken cancellationToken)
     {

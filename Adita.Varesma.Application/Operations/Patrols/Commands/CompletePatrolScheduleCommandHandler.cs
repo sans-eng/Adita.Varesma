@@ -1,25 +1,27 @@
-﻿using Adita.Varesma.Application.Operations.Patrols;
+﻿using Adita.Varesma.Application.Abstractions.Operations.Patrols;
+using Adita.Varesma.Application.Common;
+using Adita.Varesma.Domain.Operations.Patrols;
 using MediatR;
 
 namespace Adita.Varesma.Application.Operations.Patrols.Commands;
 
 public sealed class CompletePatrolScheduleCommandHandler(
-    PatrolManager patrolManager)
-    : IRequestHandler<CompletePatrolScheduleCommand>
+    IPatrolManager patrolManager)
+    : IRequestHandler<CompletePatrolScheduleCommand, Outcome<Unit, PatrolError>>
 {
     #region Private Fields
 
-    private readonly PatrolManager _patrolManager = patrolManager;
+    private readonly IPatrolManager _patrolManager = patrolManager;
 
     #endregion Private Fields
 
     #region Public Methods
 
-    public async Task Handle(
+    public async Task<Outcome<Unit, PatrolError>> Handle(
         CompletePatrolScheduleCommand request,
         CancellationToken cancellationToken)
     {
-        await _patrolManager.CompleteScheduleAsync(
+        return await _patrolManager.CompleteScheduleAsync(
             request.ScheduleId,
             request.ReportNotes,
             cancellationToken);

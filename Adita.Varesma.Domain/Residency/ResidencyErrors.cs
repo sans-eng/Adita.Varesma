@@ -10,14 +10,14 @@ public abstract record HouseholdError(string Code, string Message) : DomainError
 public sealed record HouseholdDuplicateHouseNumberError(string HouseNumber)
     : HouseholdError(DomainErrorCodes.HouseholdDuplicateHouseNumber, string.Format(DomainErrorMessages.HouseholdDuplicateHouseNumber, HouseNumber));
 
-public sealed record HouseholdDuplicateKkError(string KkNumber)
-    : HouseholdError(DomainErrorCodes.HouseholdDuplicateKk, string.Format(DomainErrorMessages.HouseholdDuplicateKk, KkNumber));
+public sealed record HouseholdDuplicateFamilyCardNumberError(string FamilyCardNumber)
+    : HouseholdError(DomainErrorCodes.HouseholdDuplicateFamilyCardNumber, string.Format(DomainErrorMessages.HouseholdDuplicateFamilyCardNumber, FamilyCardNumber));
 
 public sealed record HouseholdEmptyHouseNumberError()
     : HouseholdError(DomainErrorCodes.HouseholdEmptyHouseNumber, DomainErrorMessages.HouseholdEmptyHouseNumber);
 
-public sealed record HouseholdEmptyKkError()
-    : HouseholdError(DomainErrorCodes.HouseholdEmptyKk, DomainErrorMessages.HouseholdEmptyKk);
+public sealed record HouseholdEmptyFamilyCardNumberError()
+    : HouseholdError(DomainErrorCodes.HouseholdEmptyFamilyCardNumber, DomainErrorMessages.HouseholdEmptyFamilyCardNumber);
 
 public sealed record HouseholdNotFoundError(Guid HouseholdId)
     : HouseholdError(DomainErrorCodes.HouseholdNotFound, string.Format(DomainErrorMessages.HouseholdNotFound, HouseholdId));
@@ -55,6 +55,15 @@ public sealed record ResidentNotFoundError(Guid ResidentId)
 public sealed record ResidentInactiveError(Guid ResidentId)
     : ResidentError(DomainErrorCodes.ResidentInactive, string.Format(DomainErrorMessages.ResidentInactive, ResidentId));
 
+public sealed record ResidentNationalIdTooLongError(int MaxLength)
+    : ResidentError(DomainErrorCodes.ResidentNationalIdTooLong, string.Format(DomainErrorMessages.ResidentNationalIdTooLong, MaxLength));
+
+public sealed record ResidentNationalIdTooShortError(int MinLength)
+    : ResidentError(DomainErrorCodes.ResidentNationalIdTooShort, string.Format(DomainErrorMessages.ResidentNationalIdTooShort, MinLength));
+
+public sealed record ResidentHouseholdNotFound(Guid HouseholdId)
+    : ResidentError(DomainErrorCodes.ResidentHouseholdNotFound, string.Format(DomainErrorMessages.ResidentHouseholdNotFound, HouseholdId));
+
 // Committee
 public abstract record CommitteeError(string Code, string Message) : DomainError(Code, Message);
 
@@ -69,3 +78,9 @@ public sealed record CommitteeMemberAlreadyAssignedError(Guid ResidentId)
 
 public sealed record CommitteeMemberNotFoundError(Guid MemberId)
     : CommitteeError(DomainErrorCodes.CommitteeMemberNotFound, string.Format(DomainErrorMessages.CommitteeMemberNotFound, MemberId));
+
+public sealed record CommiteeInvalidResidentError(Guid ResidentId)
+    : CommitteeError(DomainErrorCodes.CommitteeInvalidResident, string.Format(DomainErrorMessages.CommitteeInvalidResident, ResidentId));
+
+public sealed record CommitteeResidentInactiveError(Guid MemberId)
+    : CommitteeError(DomainErrorCodes.CommitteeResidentInactive, string.Format(DomainErrorMessages.CommitteeResidentInactive, MemberId));

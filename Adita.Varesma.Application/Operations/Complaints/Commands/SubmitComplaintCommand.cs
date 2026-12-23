@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Application.Operations.Complaints.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Operations.Complaints.Responses;
 using Adita.Varesma.Domain.Operations.Complaints;
 using MediatR;
 
@@ -9,4 +10,4 @@ public sealed record SubmitComplaintCommand(
     string Title,
     string Description,
     string? LocationNote = null,
-    string? PhotoPath = null) : IRequest<SubmitComplaintResponse>;
+    string? PhotoPath = null) : IRequest<Outcome<SubmitComplaintResponse, ComplaintError>>;

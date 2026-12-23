@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Operations.Patrols;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Operations.Patrols.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Operations.Patrols.Requests;
 
 public sealed class ExistsPatrolScheduleOnDateRequestHandler(
     IPatrolQueryService patrolQueryService)
-    : IRequestHandler<ExistsPatrolScheduleOnDateRequest, ExistsPatrolScheduleOnDateResponse>
+    : IRequestHandler<ExistsPatrolScheduleOnDateRequest, Outcome<ExistsPatrolScheduleOnDateResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class ExistsPatrolScheduleOnDateRequestHandler(
 
     #region Public Methods
 
-    public async Task<ExistsPatrolScheduleOnDateResponse> Handle(
+    public async Task<Outcome<ExistsPatrolScheduleOnDateResponse>> Handle(
         ExistsPatrolScheduleOnDateRequest request,
         CancellationToken cancellationToken)
     {

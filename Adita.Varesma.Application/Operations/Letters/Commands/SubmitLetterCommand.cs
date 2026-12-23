@@ -1,4 +1,5 @@
-﻿using Adita.Varesma.Application.Operations.Letters.Responses;
+﻿using Adita.Varesma.Application.Common;
+using Adita.Varesma.Application.Operations.Letters.Responses;
 using Adita.Varesma.Domain.Operations.Letters;
 using MediatR;
 
@@ -9,4 +10,4 @@ public sealed record SubmitLetterCommand(
     LetterType Type,
     string? Purpose = null,
     string? Destination = null,
-    string? AdditionalNotes = null) : IRequest<SubmitLetterResponse>;
+    string? AdditionalNotes = null) : IRequest<Outcome<SubmitLetterResponse, LetterError>>;

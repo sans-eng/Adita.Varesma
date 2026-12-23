@@ -1,4 +1,5 @@
 ﻿using Adita.Varesma.Application.Abstractions.Operations.Letters;
+using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Operations.Letters.Responses;
 using MediatR;
 
@@ -6,7 +7,7 @@ namespace Adita.Varesma.Application.Operations.Letters.Requests;
 
 public sealed class GetLetterDetailByIdRequestHandler(
     ILetterQueryService letterQueryService)
-    : IRequestHandler<GetLetterDetailByIdRequest, GetLetterDetailByIdResponse>
+    : IRequestHandler<GetLetterDetailByIdRequest, Outcome<GetLetterDetailByIdResponse>>
 {
     #region Private Fields
 
@@ -16,7 +17,7 @@ public sealed class GetLetterDetailByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<GetLetterDetailByIdResponse> Handle(
+    public async Task<Outcome<GetLetterDetailByIdResponse>> Handle(
         GetLetterDetailByIdRequest request,
         CancellationToken cancellationToken)
     {

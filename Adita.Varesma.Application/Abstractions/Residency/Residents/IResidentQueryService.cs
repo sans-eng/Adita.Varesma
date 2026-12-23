@@ -1,7 +1,7 @@
 ﻿using Adita.Varesma.Application.Residency.Residents;
 using Adita.Varesma.Domain.Residency;
 
-namespace Adita.Varesma.Application.Abstractions.Residency;
+namespace Adita.Varesma.Application.Abstractions.Residency.Residents;
 
 public interface IResidentQueryService
 {
