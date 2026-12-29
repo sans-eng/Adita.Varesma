@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DateTimeWithZone" xml:space="preserve">
+    <value>{0} WIB</value>
+  </data>
+  <data name="CurrencyWithSymbol" xml:space="preserve">
+    <value>Rp{0}</value>
+  </data>
+  <data name="AnnouncementPublishedTitle" xml:space="preserve">
+    <value>Pengumuman baru</value>
+  </data>
+  <data name="CommunityEventCanceledTitle" xml:space="preserve">
+    <value>Kegiatan dibatalkan: {0}</value>
+  </data>
+  <data name="CommunityEventCanceledBody" xml:space="preserve">
+    <value>Kegiatan yang dijadwalkan pada {0} dibatalkan</value>
+  </data>
+  <data name="CommunityEventCreatedTitle" xml:space="preserve">
+    <value>Kegiatan baru: {0}</value>
+  </data>
+  <data name="CommunityEventCreatedBody" xml:space="preserve">
+    <value>{0} di {1}</value>
+  </data>
+  <data name="CommunityEventRescheduledTitle" xml:space="preserve">
+    <value>Kegiatan dijadwalkan ulang: {0}</value>
+  </data>
+  <data name="CommunityEventRescheduledBody" xml:space="preserve">
+    <value>Jadwal baru {0} di {1}</value>
+  </data>
+  <data name="PollClosedTitle" xml:space="preserve">
+    <value>Polling ditutup</value>
+  </data>
+  <data name="PollClosedBody" xml:space="preserve">
+    <value>Polling "{0}" telah ditutup, hasil sudah dapat dilihat</value>
+  </data>
+  <data name="PollOpenedTitle" xml:space="preserve">
+    <value>Polling baru dibuka</value>
+  </data>
+  <data name="PollOpenedBody" xml:space="preserve">
+    <value>{0} (ditutup {1})</value>
+  </data>
+  <data name="BillCreatedTitle" xml:space="preserve">
+    <value>Tagihan baru</value>
+  </data>
+  <data name="BillCreatedBody" xml:space="preserve">
+    <value>{0} sebesar {1}, jatuh tempo {2}</value>
+  </data>
+  <data name="BillOverdueTitle" xml:space="preserve">
+    <value>Tagihan melewati jatuh tempo</value>
+  </data>
+  <data name="BillOverdueBody" xml:space="preserve">
+    <value>{0} ({1}) sisa {2} jatuh tempo {3}</value>
+  </data>
+  <data name="PaymentRejectedTitle" xml:space="preserve">
+    <value>Pembayaran ditolak</value>
+  </data>
+  <data name="PaymentRejectedBody" xml:space="preserve">
+    <value>Pembayaran sebesar {0} ditolak: {1}</value>
+  </data>
+  <data name="PaymentSubmittedTitle" xml:space="preserve">
+    <value>Pembayaran menunggu verifikasi</value>
+  </data>
+  <data name="PaymentSubmittedBody" xml:space="preserve">
+    <value>Pembayaran sebesar {0} perlu diverifikasi</value>
+  </data>
+  <data name="PaymentVerifiedTitle" xml:space="preserve">
+    <value>Pembayaran terverifikasi</value>
+  </data>
+  <data name="PaymentVerifiedBody" xml:space="preserve">
+    <value>Pembayaran sebesar {0} telah diverifikasi</value>
+  </data>
+  <data name="AssetAddedTitle" xml:space="preserve">
+    <value>Aset baru ditambahkan</value>
+  </data>
+  <data name="AssetAddedBody" xml:space="preserve">
+    <value>{0} ({1}) sebanyak {2} unit</value>
+  </data>
+  <data name="AssetMaintenanceRequiredTitle" xml:space="preserve">
+    <value>Aset perlu perawatan</value>
+  </data>
+  <data name="AssetMaintenanceRequiredBody" xml:space="preserve">
+    <value>{0} ({1}) memiliki {2} unit rusak</value>
+  </data>
+  <data name="AssetLoanApprovedTitle" xml:space="preserve">
+    <value>Peminjaman disetujui</value>
+  </data>
+  <data name="AssetLoanApprovedBody" xml:space="preserve">
+    <value>Peminjaman {0} telah disetujui, barang dapat diambil</value>
+  </data>
+  <data name="AssetLoanBorrowedTitle" xml:space="preserve">
+    <value>Barang telah dipinjam</value>
+  </data>
+  <data name="AssetLoanBorrowedBody" xml:space="preserve">
+    <value>Peminjaman {0} aktif, harap kembalikan sebelum {1}</value>
+  </data>
+  <data name="AssetLoanCanceledTitle" xml:space="preserve">
+    <value>Pengajuan peminjaman dibatalkan</value>
+  </data>
+  <data name="AssetLoanCanceledBody" xml:space="preserve">
+    <value>Peminjaman {0} dibatalkan oleh peminjam</value>
+  </data>
+  <data name="AssetLoanOverdueTitle" xml:space="preserve">
+    <value>Peminjaman melewati batas waktu</value>
+  </data>
+  <data name="AssetLoanOverdueBody" xml:space="preserve">
+    <value>Peminjaman {0} seharusnya dikembalikan pada {1}</value>
+  </data>
+  <data name="AssetLoanRejectedTitle" xml:space="preserve">
+    <value>Peminjaman ditolak</value>
+  </data>
+  <data name="AssetLoanRejectedBody" xml:space="preserve">
+    <value>Peminjaman {0} ditolak: {1}</value>
+  </data>
+  <data name="AssetLoanReturnedTitle" xml:space="preserve">
+    <value>Barang telah dikembalikan</value>
+  </data>
+  <data name="AssetLoanReturnedBody" xml:space="preserve">
+    <value>Peminjaman {0} selesai, terima kasih</value>
+  </data>
+  <data name="AssetLoanReturnedDamagedBody" xml:space="preserve">
+    <value>Peminjaman {0} selesai, {1} unit dikembalikan dalam kondisi rusak</value>
+  </data>
+  <data name="AssetLoanSubmittedTitle" xml:space="preserve">
+    <value>Pengajuan peminjaman baru</value>
+  </data>
+  <data name="AssetLoanSubmittedBody" xml:space="preserve">
+    <value>Peminjaman {0} menunggu persetujuan</value>
+  </data>
+  <data name="ComplaintInProgressTitle" xml:space="preserve">
+    <value>Pengaduan sedang diproses</value>
+  </data>
+  <data name="ComplaintInProgressBody" xml:space="preserve">
+    <value>Pengaduan "{0}" sedang ditangani pengurus</value>
+  </data>
+  <data name="ComplaintInProgressResponseBody" xml:space="preserve">
+    <value>Pengaduan "{0}": {1}</value>
+  </data>
+  <data name="ComplaintRejectedTitle" xml:space="preserve">
+    <value>Pengaduan ditolak</value>
+  </data>
+  <data name="ComplaintRejectedBody" xml:space="preserve">
+    <value>Pengaduan "{0}" ditolak: {1}</value>
+  </data>
+  <data name="ComplaintResolvedTitle" xml:space="preserve">
+    <value>Pengaduan selesai ditangani</value>
+  </data>
+  <data name="ComplaintResolvedBody" xml:space="preserve">
+    <value>Pengaduan "{0}": {1}</value>
+  </data>
+  <data name="ComplaintSubmittedTitle" xml:space="preserve">
+    <value>Pengaduan baru</value>
+  </data>
+  <data name="LetterApprovedTitle" xml:space="preserve">
+    <value>Surat disetujui</value>
+  </data>
+  <data name="LetterApprovedBody" xml:space="preserve">
+    <value>{0} nomor {1} telah disetujui, berlaku sampai {2}</value>
+  </data>
+  <data name="LetterCanceledTitle" xml:space="preserve">
+    <value>Permohonan surat dibatalkan</value>
+  </data>
+  <data name="LetterCanceledBody" xml:space="preserve">
+    <value>Permohonan {0} dibatalkan oleh pemohon</value>
+  </data>
+  <data name="LetterRejectedTitle" xml:space="preserve">
+    <value>Permohonan surat ditolak</value>
+  </data>
+  <data name="LetterRejectedBody" xml:space="preserve">
+    <value>{0} ditolak: {1}</value>
+  </data>
+  <data name="LetterSubmittedTitle" xml:space="preserve">
+    <value>Permohonan surat baru</value>
+  </data>
+  <data name="LetterSubmittedBody" xml:space="preserve">
+    <value>Permohonan {0} menunggu persetujuan</value>
+  </data>
+  <data name="PatrolMemberAssignedTitle" xml:space="preserve">
+    <value>Anda ditugaskan ronda</value>
+  </data>
+  <data name="PatrolMemberAssignedBody" xml:space="preserve">
+    <value>Regu {0} pada {1}</value>
+  </data>
+  <data name="PatrolMemberRemovedTitle" xml:space="preserve">
+    <value>Penugasan ronda dibatalkan</value>
+  </data>
+  <data name="PatrolMemberRemovedBody" xml:space="preserve">
+    <value>Anda tidak lagi bertugas pada regu {0} tanggal {1}</value>
+  </data>
+  <data name="PatrolScheduleReminderTitle" xml:space="preserve">
+    <value>Pengingat jadwal ronda</value>
+  </data>
+  <data name="PatrolScheduleReminderBody" xml:space="preserve">
+    <value>Regu {0} bertugas pada {1}</value>
+  </data>
+  <data name="PatrolScheduledTitle" xml:space="preserve">
+    <value>Jadwal ronda dibuat</value>
+  </data>
+  <data name="PatrolScheduledBody" xml:space="preserve">
+    <value>Regu {0} pada {1}</value>
+  </data>
+</root>

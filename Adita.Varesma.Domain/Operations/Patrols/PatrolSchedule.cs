@@ -31,6 +31,8 @@ public class PatrolSchedule : AggregateRoot<Guid>
         GroupName = groupName.Trim();
         Notes = string.IsNullOrWhiteSpace(notes) ? null : notes.Trim();
         IsCompleted = false;
+
+        AddDomainEvent(new PatrolScheduledEvent(Id, PatrolDate, GroupName));
     }
 
     private PatrolSchedule() { }
@@ -43,6 +45,7 @@ public class PatrolSchedule : AggregateRoot<Guid>
     public string GroupName { get; private set; } = null!;
     public string? Notes { get; private set; }
     public bool IsCompleted { get; private set; }
+    public DateTime? ReminderSentAtUtc { get; private set; }
     public IReadOnlyCollection<PatrolMember> Members => _members.AsReadOnly();
 
     #endregion Public Properties
@@ -58,6 +61,8 @@ public class PatrolSchedule : AggregateRoot<Guid>
             throw new DomainException(DomainErrorMessages.PatrolDuplicateMember, DomainErrorCodes.PatrolDuplicateMember);
 
         _members.Add(new PatrolMember(Id, residentId));
+
+        AddDomainEvent(new PatrolMemberAssignedEvent(Id, residentId, PatrolDate, GroupName));
     }
 
     public void RemoveMember(Guid residentId)
@@ -69,6 +74,8 @@ public class PatrolSchedule : AggregateRoot<Guid>
             ?? throw new DomainException(DomainErrorMessages.PatrolMemberNotFound, DomainErrorCodes.PatrolMemberNotFound);
 
         _members.Remove(member);
+
+        AddDomainEvent(new PatrolMemberRemovedEvent(Id, residentId, PatrolDate, GroupName));
     }
 
     public void RecordAttendance(Guid residentId, PatrolAttendanceStatus status, string? note = null)
@@ -84,6 +91,21 @@ public class PatrolSchedule : AggregateRoot<Guid>
         IsCompleted = true;
         if (!string.IsNullOrWhiteSpace(reportNotes))
             Notes = reportNotes.Trim();
+    }
+
+    public bool SendReminder(DateOnly today)
+    {
+        if (IsCompleted || ReminderSentAtUtc.HasValue || PatrolDate < today || _members.Count == 0)
+            return false;
+
+        ReminderSentAtUtc = DateTime.UtcNow;
+
+        AddDomainEvent(new PatrolScheduleReminderEvent(
+            Id,
+            PatrolDate,
+            GroupName,
+            _members.Select(m => m.ResidentId).ToList()));
+        return true;
     }
 
     #endregion Public Methods

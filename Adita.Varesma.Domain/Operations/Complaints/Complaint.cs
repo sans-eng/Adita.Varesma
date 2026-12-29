@@ -3,7 +3,7 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Operations.Complaints
 {
-    public class Complaint : Entity<Guid>
+    public class Complaint : AggregateRoot<Guid>
     {
         #region Constructors
         private Complaint() { }
@@ -30,6 +30,8 @@ namespace Adita.Varesma.Domain.Operations.Complaints
             PhotoPath = string.IsNullOrWhiteSpace(photoPath) ? null : photoPath.Trim();
             Status = ComplaintStatus.Submitted;
             CreatedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new ComplaintSubmittedEvent(Id, ResidentId, Category, Title));
         }
         #endregion Constructors
 
@@ -55,6 +57,8 @@ namespace Adita.Varesma.Domain.Operations.Complaints
             Status = ComplaintStatus.InProgress;
             if (!string.IsNullOrWhiteSpace(response))
                 AdminResponse = response.Trim();
+
+            AddDomainEvent(new ComplaintInProgressEvent(Id, ResidentId, Title, AdminResponse));
         }
 
         public void Resolve(string resolutionNote)
@@ -65,6 +69,8 @@ namespace Adita.Varesma.Domain.Operations.Complaints
             Status = ComplaintStatus.Resolved;
             AdminResponse = resolutionNote.Trim();
             ResolvedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new ComplaintResolvedEvent(Id, ResidentId, Title, AdminResponse));
         }
 
         public void Reject(string reason)
@@ -75,6 +81,8 @@ namespace Adita.Varesma.Domain.Operations.Complaints
             Status = ComplaintStatus.Rejected;
             AdminResponse = reason.Trim();
             ResolvedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new ComplaintRejectedEvent(Id, ResidentId, Title, AdminResponse));
         }
         #endregion Public methods
     }

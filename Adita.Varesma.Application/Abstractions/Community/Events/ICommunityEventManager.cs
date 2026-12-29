@@ -7,7 +7,7 @@ namespace Adita.Varesma.Application.Abstractions.Community.Events
     public interface ICommunityEventManager
     {
         #region Methods
-        Task<Outcome<Guid, CommunityEventEventError>> CreateAsync(
+        Task<Outcome<Guid, CommunityEventError>> CreateAsync(
         string title,
         string description,
         string location,
@@ -15,14 +15,14 @@ namespace Adita.Varesma.Application.Abstractions.Community.Events
         DateTime? endAtUtc,
         CancellationToken cancellationToken = default);
 
-        Task<Outcome<Unit, CommunityEventEventError>> RescheduleAsync(
+        Task<Outcome<Unit, CommunityEventError>> RescheduleAsync(
             Guid id,
             string location,
             DateTime startAtUtc,
             DateTime? endAtUtc,
             CancellationToken cancellationToken = default);
 
-        Task<Outcome<Unit, CommunityEventEventError>> CancelAsync(Guid id, CancellationToken cancellationToken = default);
+        Task<Outcome<Unit, CommunityEventError>> CancelAsync(Guid id, CancellationToken cancellationToken = default);
         #endregion Methods
     }
 }

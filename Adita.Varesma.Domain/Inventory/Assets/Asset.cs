@@ -3,7 +3,7 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Inventory.Assets
 {
-    public class Asset : Entity<Guid>
+    public class Asset : AggregateRoot<Guid>
     {
         #region Constants
 
@@ -35,6 +35,8 @@ namespace Adita.Varesma.Domain.Inventory.Assets
             StorageLocation = string.IsNullOrWhiteSpace(storageLocation) ? null : storageLocation.Trim();
             IsBorrowable = isBorrowable;
             PhotoPath = string.IsNullOrWhiteSpace(photoPath) ? null : photoPath.Trim();
+
+            AddDomainEvent(new AssetAddedEvent(Id, Code, Name, TotalQuantity));
         }
 
         private Asset() { }
@@ -98,6 +100,9 @@ namespace Adita.Varesma.Domain.Inventory.Assets
 
             AvailableQuantity += goodQuantity;
             DamagedQuantity += damagedQuantity;
+
+            if (damagedQuantity > 0)
+                AddDomainEvent(new AssetMaintenanceRequiredEvent(Id, Code, Name, DamagedQuantity));
         }
 
         public void MarkRepaired(int repairedQuantity)

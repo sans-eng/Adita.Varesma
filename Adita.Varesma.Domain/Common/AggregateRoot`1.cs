@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 
 namespace Adita.Varesma.Domain.Common
 {
-    public abstract class AggregateRoot<TKey> : Entity<TKey> where TKey : notnull
+    public abstract class AggregateRoot<TKey> : Entity<TKey>, IHasDomainEvents where TKey : notnull
     {
         #region Private Fields
         private readonly List<IDomainEvent> _domainEvents = [];

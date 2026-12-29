@@ -46,6 +46,8 @@ namespace Adita.Varesma.Domain.Inventory.Loans
             BorrowDate = borrowDate;
             ExpectedReturnDate = expectedReturnDate;
             Status = LoanStatus.Requested;
+
+            AddDomainEvent(new AssetLoanSubmittedEvent(Id, LoanNumber, BorrowerResidentId, BorrowDate, ExpectedReturnDate));
         }
 
         private AssetLoan() { }
@@ -63,6 +65,7 @@ namespace Adita.Varesma.Domain.Inventory.Loans
         public LoanStatus Status { get; private set; }
         public string? RejectionReason { get; private set; }
         public Guid? ApprovedByUserId { get; private set; }
+        public DateTime? OverdueMarkedAtUtc { get; private set; }
         public IReadOnlyCollection<AssetLoanItem> Items => _items.AsReadOnly();
 
         #endregion Public Properties
@@ -101,12 +104,16 @@ namespace Adita.Varesma.Domain.Inventory.Loans
 
             Status = LoanStatus.Approved;
             ApprovedByUserId = approverUserId;
+
+            AddDomainEvent(new AssetLoanApprovedEvent(Id, LoanNumber, BorrowerResidentId, approverUserId));
         }
 
         public void MarkAsBorrowed()
         {
             EnsureStatus(LoanStatus.Approved, string.Format(DomainErrorMessages.LoanNotApproved, Id));
             Status = LoanStatus.Borrowed;
+
+            AddDomainEvent(new AssetLoanBorrowedEvent(Id, LoanNumber, BorrowerResidentId, ExpectedReturnDate));
         }
 
         public void ReturnItem(Guid assetId, int goodQuantity, int damagedQuantity, string? conditionNote = null)
@@ -128,6 +135,19 @@ namespace Adita.Varesma.Domain.Inventory.Loans
 
             Status = LoanStatus.Returned;
             ActualReturnedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new AssetLoanReturnedEvent(Id, LoanNumber, BorrowerResidentId, _items.Sum(i => i.ReturnedDamagedQuantity)));
+        }
+
+        public bool MarkOverdue(DateOnly today)
+        {
+            if (Status != LoanStatus.Borrowed || OverdueMarkedAtUtc.HasValue || ExpectedReturnDate >= today)
+                return false;
+
+            OverdueMarkedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new AssetLoanOverdueEvent(Id, LoanNumber, BorrowerResidentId, ExpectedReturnDate));
+            return true;
         }
 
         public void Reject(string reason)
@@ -139,12 +159,16 @@ namespace Adita.Varesma.Domain.Inventory.Loans
 
             Status = LoanStatus.Rejected;
             RejectionReason = reason.Trim();
+
+            AddDomainEvent(new AssetLoanRejectedEvent(Id, LoanNumber, BorrowerResidentId, RejectionReason));
         }
 
         public void Cancel()
         {
             EnsureStatus(LoanStatus.Requested, string.Format(DomainErrorMessages.LoanCannotCancel, Id));
             Status = LoanStatus.Cancelled;
+
+            AddDomainEvent(new AssetLoanCanceledEvent(Id, LoanNumber, BorrowerResidentId));
         }
 
         #endregion Public Methods

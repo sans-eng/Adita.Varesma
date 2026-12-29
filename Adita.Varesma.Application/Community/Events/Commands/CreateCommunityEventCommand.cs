@@ -10,4 +10,4 @@ public sealed record CreateCommunityEventCommand(
     string Description,
     string Location,
     DateTime StartAtUtc,
-    DateTime? EndAtUtc = null) : IRequest<Outcome<CreateCommunityEventResponse, CommunityEventEventError>>;
+    DateTime? EndAtUtc = null) : IRequest<Outcome<CreateCommunityEventResponse, CommunityEventError>>;

@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Adita.Varesma.Domain.Community.Events
 {
-    public class CommunityEvent : Entity<Guid>
+    public class CommunityEvent : AggregateRoot<Guid>
     {
         #region Constructors
         private CommunityEvent() { }
@@ -35,6 +35,8 @@ namespace Adita.Varesma.Domain.Community.Events
             EndAtUtc = endAtUtc;
             CreatedByUserId = createdByUserId;
             IsCancelled = false;
+
+            AddDomainEvent(new CommunityEventCreatedEvent(Id, Title, Location, StartAtUtc, EndAtUtc, CreatedByUserId));
         }
         #endregion Constructors
 
@@ -57,12 +59,25 @@ namespace Adita.Varesma.Domain.Community.Events
             if (endAtUtc.HasValue && endAtUtc.Value < startAtUtc)
                 throw new DomainException(DomainErrorMessages.EventInvalidDateRange, DomainErrorCodes.EventInvalidDateRange);
 
+            var previousLocation = Location;
+            var previousStartAtUtc = StartAtUtc;
+
             Location = location.Trim();
             StartAtUtc = startAtUtc;
             EndAtUtc = endAtUtc;
+
+            AddDomainEvent(new CommunityEventRescheduledEvent(Id, Title, previousLocation, previousStartAtUtc, Location, StartAtUtc, EndAtUtc));
         }
 
-        public void Cancel() => IsCancelled = true;
+        public void Cancel()
+        {
+            if (IsCancelled)
+                return;
+
+            IsCancelled = true;
+
+            AddDomainEvent(new CommunityEventCanceledEvent(Id, Title, StartAtUtc));
+        }
         #endregion Public methods
     }
 }

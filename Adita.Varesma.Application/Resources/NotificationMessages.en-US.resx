@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DateTimeWithZone" xml:space="preserve">
+    <value>{0} WIB</value>
+  </data>
+  <data name="CurrencyWithSymbol" xml:space="preserve">
+    <value>Rp{0}</value>
+  </data>
+  <data name="AnnouncementPublishedTitle" xml:space="preserve">
+    <value>New announcement</value>
+  </data>
+  <data name="CommunityEventCanceledTitle" xml:space="preserve">
+    <value>Event canceled: {0}</value>
+  </data>
+  <data name="CommunityEventCanceledBody" xml:space="preserve">
+    <value>The event scheduled for {0} has been canceled</value>
+  </data>
+  <data name="CommunityEventCreatedTitle" xml:space="preserve">
+    <value>New event: {0}</value>
+  </data>
+  <data name="CommunityEventCreatedBody" xml:space="preserve">
+    <value>{0} at {1}</value>
+  </data>
+  <data name="CommunityEventRescheduledTitle" xml:space="preserve">
+    <value>Event rescheduled: {0}</value>
+  </data>
+  <data name="CommunityEventRescheduledBody" xml:space="preserve">
+    <value>New schedule: {0} at {1}</value>
+  </data>
+  <data name="PollClosedTitle" xml:space="preserve">
+    <value>Poll closed</value>
+  </data>
+  <data name="PollClosedBody" xml:space="preserve">
+    <value>The poll "{0}" has been closed, results are now available</value>
+  </data>
+  <data name="PollOpenedTitle" xml:space="preserve">
+    <value>New poll opened</value>
+  </data>
+  <data name="PollOpenedBody" xml:space="preserve">
+    <value>{0} (closes {1})</value>
+  </data>
+  <data name="BillCreatedTitle" xml:space="preserve">
+    <value>New bill</value>
+  </data>
+  <data name="BillCreatedBody" xml:space="preserve">
+    <value>{0} for {1}, due {2}</value>
+  </data>
+  <data name="BillOverdueTitle" xml:space="preserve">
+    <value>Bill overdue</value>
+  </data>
+  <data name="BillOverdueBody" xml:space="preserve">
+    <value>{0} ({1}) with {2} remaining was due {3}</value>
+  </data>
+  <data name="PaymentRejectedTitle" xml:space="preserve">
+    <value>Payment rejected</value>
+  </data>
+  <data name="PaymentRejectedBody" xml:space="preserve">
+    <value>The payment of {0} was rejected: {1}</value>
+  </data>
+  <data name="PaymentSubmittedTitle" xml:space="preserve">
+    <value>Payment awaiting verification</value>
+  </data>
+  <data name="PaymentSubmittedBody" xml:space="preserve">
+    <value>A payment of {0} needs to be verified</value>
+  </data>
+  <data name="PaymentVerifiedTitle" xml:space="preserve">
+    <value>Payment verified</value>
+  </data>
+  <data name="PaymentVerifiedBody" xml:space="preserve">
+    <value>The payment of {0} has been verified</value>
+  </data>
+  <data name="AssetAddedTitle" xml:space="preserve">
+    <value>New asset added</value>
+  </data>
+  <data name="AssetAddedBody" xml:space="preserve">
+    <value>{0} ({1}), {2} units</value>
+  </data>
+  <data name="AssetMaintenanceRequiredTitle" xml:space="preserve">
+    <value>Asset needs maintenance</value>
+  </data>
+  <data name="AssetMaintenanceRequiredBody" xml:space="preserve">
+    <value>{0} ({1}) has {2} damaged units</value>
+  </data>
+  <data name="AssetLoanApprovedTitle" xml:space="preserve">
+    <value>Loan approved</value>
+  </data>
+  <data name="AssetLoanApprovedBody" xml:space="preserve">
+    <value>Loan {0} has been approved, the items can be picked up</value>
+  </data>
+  <data name="AssetLoanBorrowedTitle" xml:space="preserve">
+    <value>Items borrowed</value>
+  </data>
+  <data name="AssetLoanBorrowedBody" xml:space="preserve">
+    <value>Loan {0} is active, please return the items before {1}</value>
+  </data>
+  <data name="AssetLoanCanceledTitle" xml:space="preserve">
+    <value>Loan request canceled</value>
+  </data>
+  <data name="AssetLoanCanceledBody" xml:space="preserve">
+    <value>Loan {0} was canceled by the borrower</value>
+  </data>
+  <data name="AssetLoanOverdueTitle" xml:space="preserve">
+    <value>Loan overdue</value>
+  </data>
+  <data name="AssetLoanOverdueBody" xml:space="preserve">
+    <value>Loan {0} was due to be returned on {1}</value>
+  </data>
+  <data name="AssetLoanRejectedTitle" xml:space="preserve">
+    <value>Loan rejected</value>
+  </data>
+  <data name="AssetLoanRejectedBody" xml:space="preserve">
+    <value>Loan {0} was rejected: {1}</value>
+  </data>
+  <data name="AssetLoanReturnedTitle" xml:space="preserve">
+    <value>Items returned</value>
+  </data>
+  <data name="AssetLoanReturnedBody" xml:space="preserve">
+    <value>Loan {0} is complete, thank you</value>
+  </data>
+  <data name="AssetLoanReturnedDamagedBody" xml:space="preserve">
+    <value>Loan {0} is complete, {1} units were returned damaged</value>
+  </data>
+  <data name="AssetLoanSubmittedTitle" xml:space="preserve">
+    <value>New loan request</value>
+  </data>
+  <data name="AssetLoanSubmittedBody" xml:space="preserve">
+    <value>Loan {0} is awaiting approval</value>
+  </data>
+  <data name="ComplaintInProgressTitle" xml:space="preserve">
+    <value>Complaint in progress</value>
+  </data>
+  <data name="ComplaintInProgressBody" xml:space="preserve">
+    <value>The complaint "{0}" is being handled by the committee</value>
+  </data>
+  <data name="ComplaintInProgressResponseBody" xml:space="preserve">
+    <value>Complaint "{0}": {1}</value>
+  </data>
+  <data name="ComplaintRejectedTitle" xml:space="preserve">
+    <value>Complaint rejected</value>
+  </data>
+  <data name="ComplaintRejectedBody" xml:space="preserve">
+    <value>The complaint "{0}" was rejected: {1}</value>
+  </data>
+  <data name="ComplaintResolvedTitle" xml:space="preserve">
+    <value>Complaint resolved</value>
+  </data>
+  <data name="ComplaintResolvedBody" xml:space="preserve">
+    <value>Complaint "{0}": {1}</value>
+  </data>
+  <data name="ComplaintSubmittedTitle" xml:space="preserve">
+    <value>New complaint</value>
+  </data>
+  <data name="LetterApprovedTitle" xml:space="preserve">
+    <value>Letter approved</value>
+  </data>
+  <data name="LetterApprovedBody" xml:space="preserve">
+    <value>{0} number {1} has been approved, valid until {2}</value>
+  </data>
+  <data name="LetterCanceledTitle" xml:space="preserve">
+    <value>Letter request canceled</value>
+  </data>
+  <data name="LetterCanceledBody" xml:space="preserve">
+    <value>The {0} request was canceled by the applicant</value>
+  </data>
+  <data name="LetterRejectedTitle" xml:space="preserve">
+    <value>Letter request rejected</value>
+  </data>
+  <data name="LetterRejectedBody" xml:space="preserve">
+    <value>{0} was rejected: {1}</value>
+  </data>
+  <data name="LetterSubmittedTitle" xml:space="preserve">
+    <value>New letter request</value>
+  </data>
+  <data name="LetterSubmittedBody" xml:space="preserve">
+    <value>The {0} request is awaiting approval</value>
+  </data>
+  <data name="PatrolMemberAssignedTitle" xml:space="preserve">
+    <value>You have been assigned to patrol</value>
+  </data>
+  <data name="PatrolMemberAssignedBody" xml:space="preserve">
+    <value>Group {0} on {1}</value>
+  </data>
+  <data name="PatrolMemberRemovedTitle" xml:space="preserve">
+    <value>Patrol assignment canceled</value>
+  </data>
+  <data name="PatrolMemberRemovedBody" xml:space="preserve">
+    <value>You are no longer assigned to group {0} on {1}</value>
+  </data>
+  <data name="PatrolScheduleReminderTitle" xml:space="preserve">
+    <value>Patrol schedule reminder</value>
+  </data>
+  <data name="PatrolScheduleReminderBody" xml:space="preserve">
+    <value>Group {0} is on duty on {1}</value>
+  </data>
+  <data name="PatrolScheduledTitle" xml:space="preserve">
+    <value>Patrol schedule created</value>
+  </data>
+  <data name="PatrolScheduledBody" xml:space="preserve">
+    <value>Group {0} on {1}</value>
+  </data>
+</root>

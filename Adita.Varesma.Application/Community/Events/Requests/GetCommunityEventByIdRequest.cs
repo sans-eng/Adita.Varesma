@@ -6,4 +6,4 @@ using MediatR;
 namespace Adita.Varesma.Application.Community.Events.Requests;
 
 public sealed record GetCommunityEventByIdRequest(
-    Guid Id) : IRequest<Outcome<GetCommunityEventByIdResponse, CommunityEventEventError>>;
+    Guid Id) : IRequest<Outcome<GetCommunityEventByIdResponse, CommunityEventError>>;

@@ -4,19 +4,19 @@ using Adita.Varesma.Domain.Abstractions;
 using Adita.Varesma.Domain.Common;
 using Adita.Varesma.Domain.Resources;
 
-public abstract record CommunityEventEventError(string Code, string Message) : DomainError(Code, Message);
+public abstract record CommunityEventError(string Code, string Message) : DomainError(Code, Message);
 
-public sealed record CommunityEventEventAlreadyCancelledError(Guid EventId)
-    : CommunityEventEventError(DomainErrorCodes.EventAlreadyCancelled, string.Format(DomainErrorMessages.EventAlreadyCancelled, EventId));
+public sealed record CommunityEventAlreadyCancelledError(Guid EventId)
+    : CommunityEventError(DomainErrorCodes.EventAlreadyCancelled, string.Format(DomainErrorMessages.EventAlreadyCancelled, EventId));
 
-public sealed record CommunityEventEventEmptyLocationError()
-    : CommunityEventEventError(DomainErrorCodes.EventEmptyLocation, DomainErrorMessages.EventEmptyLocation);
+public sealed record CommunityEventEmptyLocationError()
+    : CommunityEventError(DomainErrorCodes.EventEmptyLocation, DomainErrorMessages.EventEmptyLocation);
 
-public sealed record CommunityEventEventEmptyTitleError()
-    : CommunityEventEventError(DomainErrorCodes.EventEmptyTitle, DomainErrorMessages.EventEmptyTitle);
+public sealed record CommunityEventEmptyTitleError()
+    : CommunityEventError(DomainErrorCodes.EventEmptyTitle, DomainErrorMessages.EventEmptyTitle);
 
-public sealed record CommunityEventEventInvalidDateRangeError()
-    : CommunityEventEventError(DomainErrorCodes.EventInvalidDateRange, DomainErrorMessages.EventInvalidDateRange);
+public sealed record CommunityEventInvalidDateRangeError()
+    : CommunityEventError(DomainErrorCodes.EventInvalidDateRange, DomainErrorMessages.EventInvalidDateRange);
 
-public sealed record CommunityEventEventNotFoundError(Guid EventId)
-    : CommunityEventEventError(DomainErrorCodes.EventNotFound, string.Format(DomainErrorMessages.EventNotFound, EventId));
+public sealed record CommunityEventNotFoundError(Guid EventId)
+    : CommunityEventError(DomainErrorCodes.EventNotFound, string.Format(DomainErrorMessages.EventNotFound, EventId));

@@ -7,7 +7,7 @@ namespace Adita.Varesma.Application.Community.Events.Commands;
 
 public sealed class RescheduleCommunityEventCommandHandler(
     ICommunityEventManager communityEventManager)
-    : IRequestHandler<RescheduleCommunityEventCommand, Outcome<Unit, CommunityEventEventError>>
+    : IRequestHandler<RescheduleCommunityEventCommand, Outcome<Unit, CommunityEventError>>
 {
     #region Private Fields
 
@@ -17,7 +17,7 @@ public sealed class RescheduleCommunityEventCommandHandler(
 
     #region Public Methods
 
-    public async Task<Outcome<Unit, CommunityEventEventError>> Handle(
+    public async Task<Outcome<Unit, CommunityEventError>> Handle(
         RescheduleCommunityEventCommand request,
         CancellationToken cancellationToken)
     {

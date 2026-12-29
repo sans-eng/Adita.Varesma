@@ -8,7 +8,7 @@ namespace Adita.Varesma.Application.Community.Events.Requests;
 
 public sealed class GetCommunityEventByIdRequestHandler(
     ICommunityEventQueryService communityEventQueryService)
-    : IRequestHandler<GetCommunityEventByIdRequest, Outcome<GetCommunityEventByIdResponse, CommunityEventEventError>>
+    : IRequestHandler<GetCommunityEventByIdRequest, Outcome<GetCommunityEventByIdResponse, CommunityEventError>>
 {
     #region Private Fields
 
@@ -18,7 +18,7 @@ public sealed class GetCommunityEventByIdRequestHandler(
 
     #region Public Methods
 
-    public async Task<Outcome<GetCommunityEventByIdResponse, CommunityEventEventError>> Handle(
+    public async Task<Outcome<GetCommunityEventByIdResponse, CommunityEventError>> Handle(
         GetCommunityEventByIdRequest request,
         CancellationToken cancellationToken)
     {

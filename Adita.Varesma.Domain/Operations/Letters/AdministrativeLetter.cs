@@ -3,7 +3,7 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Operations.Letters
 {
-    public class AdministrativeLetter : Entity<Guid>
+    public class AdministrativeLetter : AggregateRoot<Guid>
     {
         #region Constants
 
@@ -52,6 +52,8 @@ namespace Adita.Varesma.Domain.Operations.Letters
             AdditionalNotes = string.IsNullOrWhiteSpace(additionalNotes) ? null : additionalNotes.Trim();
             Status = LetterStatus.Requested;
             RequestedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new LetterSubmittedEvent(Id, ResidentId, Type));
         }
 
         private AdministrativeLetter() { }
@@ -111,6 +113,8 @@ namespace Adita.Varesma.Domain.Operations.Letters
             Status = LetterStatus.Approved;
             ApprovedByUserId = approverUserId;
             ApprovedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new LetterApprovedEvent(Id, ResidentId, Type, LetterNumber, resolvedValidUntil));
         }
 
         public void Reject(string reason)
@@ -123,6 +127,8 @@ namespace Adita.Varesma.Domain.Operations.Letters
 
             Status = LetterStatus.Rejected;
             RejectionReason = reason.Trim();
+
+            AddDomainEvent(new LetterRejectedEvent(Id, ResidentId, Type, RejectionReason));
         }
 
         public void Cancel()
@@ -131,6 +137,8 @@ namespace Adita.Varesma.Domain.Operations.Letters
                 throw new DomainException(DomainErrorMessages.LetterCannotCancel, DomainErrorCodes.LetterCannotCancel);
 
             Status = LetterStatus.Cancelled;
+
+            AddDomainEvent(new LetterCanceledEvent(Id, ResidentId, Type));
         }
 
         #endregion Public Methods

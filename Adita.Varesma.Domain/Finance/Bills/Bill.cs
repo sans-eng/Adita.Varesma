@@ -3,7 +3,7 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Finance.Bills
 {
-    public class Bill : Entity<Guid>
+    public class Bill : AggregateRoot<Guid>
     {
         #region Constructors
         private Bill() { }
@@ -16,7 +16,7 @@ namespace Adita.Varesma.Domain.Finance.Bills
             int periodYear,
             decimal amount,
             DateOnly dueDate,
-            Guid? recurringBillId = null)
+            Guid? recurringBillId = null) : base(Guid.CreateVersion7())
         {
             if (householdId == Guid.Empty)
                 throw new DomainException(DomainErrorMessages.BillInvalidHousehold, DomainErrorCodes.BillInvalidHousehold);
@@ -43,6 +43,8 @@ namespace Adita.Varesma.Domain.Finance.Bills
             PaidAmount = 0;
             DueDate = dueDate;
             Status = BillStatus.Unpaid;
+
+            AddDomainEvent(new BillCreatedEvent(Id, HouseholdId, BillNumber, Title, Amount, DueDate));
         }
         #endregion Constructors
 
@@ -57,6 +59,7 @@ namespace Adita.Varesma.Domain.Finance.Bills
         public decimal PaidAmount { get; private set; }
         public DateOnly DueDate { get; private set; }
         public BillStatus Status { get; private set; }
+        public DateTime? OverdueMarkedAtUtc { get; private set; }
 
         public decimal RemainingAmount => Amount - PaidAmount;
         #endregion Public properties
@@ -86,6 +89,17 @@ namespace Adita.Varesma.Domain.Finance.Bills
                 throw new DomainException(DomainErrorMessages.BillHasPayments, DomainErrorCodes.BillHasPayments);
 
             Status = BillStatus.Cancelled;
+        }
+
+        public bool MarkOverdue(DateOnly today)
+        {
+            if (OverdueMarkedAtUtc.HasValue || Status is BillStatus.Paid or BillStatus.Cancelled || DueDate >= today)
+                return false;
+
+            OverdueMarkedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new BillOverdueEvent(Id, HouseholdId, BillNumber, Title, RemainingAmount, DueDate));
+            return true;
         }
         #endregion Public methods
     }

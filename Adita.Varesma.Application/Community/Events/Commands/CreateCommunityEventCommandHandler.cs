@@ -9,7 +9,7 @@ namespace Adita.Varesma.Application.Community.Events.Commands;
 
 public sealed class CreateCommunityEventCommandHandler(
     ICommunityEventManager communityEventManager)
-    : IRequestHandler<CreateCommunityEventCommand, Outcome<CreateCommunityEventResponse, CommunityEventEventError>>
+    : IRequestHandler<CreateCommunityEventCommand, Outcome<CreateCommunityEventResponse, CommunityEventError>>
 {
     #region Private Fields
 
@@ -19,7 +19,7 @@ public sealed class CreateCommunityEventCommandHandler(
 
     #region Public Methods
 
-    public async Task<Outcome<CreateCommunityEventResponse, CommunityEventEventError>> Handle(
+    public async Task<Outcome<CreateCommunityEventResponse, CommunityEventError>> Handle(
         CreateCommunityEventCommand request,
         CancellationToken cancellationToken)
     {

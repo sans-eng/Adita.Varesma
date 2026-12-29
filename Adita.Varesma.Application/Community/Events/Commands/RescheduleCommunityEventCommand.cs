@@ -8,4 +8,4 @@ public sealed record RescheduleCommunityEventCommand(
     Guid Id,
     string Location,
     DateTime StartAtUtc,
-    DateTime? EndAtUtc = null) : IRequest<Outcome<Unit, CommunityEventEventError>>;
+    DateTime? EndAtUtc = null) : IRequest<Outcome<Unit, CommunityEventError>>;

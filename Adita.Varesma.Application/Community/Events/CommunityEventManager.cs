@@ -22,7 +22,7 @@ public sealed class CommunityEventManager(
 
     #region Public Methods
 
-    public async Task<Outcome<Guid, CommunityEventEventError>> CreateAsync(
+    public async Task<Outcome<Guid, CommunityEventError>> CreateAsync(
         string title,
         string description,
         string location,
@@ -44,7 +44,7 @@ public sealed class CommunityEventManager(
         return communityEvent.Id;
     }
 
-    public async Task<Outcome<Unit, CommunityEventEventError>> RescheduleAsync(
+    public async Task<Outcome<Unit, CommunityEventError>> RescheduleAsync(
         Guid id,
         string location,
         DateTime startAtUtc,
@@ -54,7 +54,7 @@ public sealed class CommunityEventManager(
         var communityEvent = await _eventRepository.GetByIdAsync(id, cancellationToken);
         if (communityEvent == null)
         {
-            return new CommunityEventEventNotFoundError(id);
+            return new CommunityEventNotFoundError(id);
         }
 
         communityEvent.Reschedule(location, startAtUtc, endAtUtc);
@@ -62,12 +62,12 @@ public sealed class CommunityEventManager(
         return Unit.Value;
     }
 
-    public async Task<Outcome<Unit, CommunityEventEventError>> CancelAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Outcome<Unit, CommunityEventError>> CancelAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var communityEvent = await _eventRepository.GetByIdAsync(id, cancellationToken);
         if (communityEvent == null)
         {
-            return new CommunityEventEventNotFoundError(id);
+            return new CommunityEventNotFoundError(id);
         }
 
         communityEvent.Cancel();

@@ -13,7 +13,7 @@ namespace Adita.Varesma.Domain.Finance.Payments
             Guid cashAccountId,
             decimal amount,
             PaymentMethod method,
-            string? proofImagePath = null)
+            string? proofImagePath = null) : base(Guid.CreateVersion7())
         {
             if (billId == Guid.Empty)
                 throw new DomainException(DomainErrorMessages.PaymentInvalidBill, DomainErrorCodes.PaymentInvalidBill);
@@ -31,6 +31,8 @@ namespace Adita.Varesma.Domain.Finance.Payments
             ProofImagePath = string.IsNullOrWhiteSpace(proofImagePath) ? null : proofImagePath.Trim();
             PaidAtUtc = DateTime.UtcNow;
             Status = PaymentStatus.PendingVerification;
+
+            AddDomainEvent(new PaymentSubmittedEvent(Id, BillId, Amount));
         }
         #endregion Constructors
 
@@ -71,6 +73,8 @@ namespace Adita.Varesma.Domain.Finance.Payments
 
             Status = PaymentStatus.Rejected;
             RejectionReason = reason.Trim();
+
+            AddDomainEvent(new PaymentRejectedEvent(Id, BillId, Amount, RejectionReason));
         }
     }
         #endregion Public methods

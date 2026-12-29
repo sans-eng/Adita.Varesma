@@ -55,9 +55,22 @@ namespace Adita.Varesma.Domain.Community.Polls
             if (_options.Count < 2)
                 throw new DomainException(DomainErrorMessages.PollInsufficientOptions, DomainErrorCodes.PollInsufficientOptions);
 
+            if (Status == PollStatus.Open)
+                return;
+
             Status = PollStatus.Open;
+
+            AddDomainEvent(new PollOpenedEvent(Id, Question, ClosesAtUtc));
         }
 
-        public void Close() => Status = PollStatus.Closed;
+        public void Close()
+        {
+            if (Status == PollStatus.Closed)
+                return;
+
+            Status = PollStatus.Closed;
+
+            AddDomainEvent(new PollClosedEvent(Id, Question, CreatedByUserId));
+        }
     }
 }

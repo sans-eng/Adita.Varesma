@@ -3,7 +3,7 @@ using Adita.Varesma.Domain.Resources;
 
 namespace Adita.Varesma.Domain.Community.Announcements
 {
-    public class Announcement : Entity<Guid>
+    public class Announcement : AggregateRoot<Guid>
     {
         #region Constructors
         private Announcement() { }
@@ -29,6 +29,8 @@ namespace Adita.Varesma.Domain.Community.Announcements
             IsPinned = isPinned;
             AttachmentPath = string.IsNullOrWhiteSpace(attachmentPath) ? null : attachmentPath.Trim();
             PublishedAtUtc = DateTime.UtcNow;
+
+            AddDomainEvent(new AnnouncementPublishedEvent(Id, Title, Category, IsPinned, PublishedByUserId));
         }
 
         #endregion Constructors
