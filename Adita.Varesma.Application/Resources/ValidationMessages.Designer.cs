@@ -61,11 +61,407 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Nomor rekening maksimal 50 karakter..
+        /// </summary>
+        internal static string AccountNumberExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AccountNumberExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan tambahan maksimal 1000 karakter..
+        /// </summary>
+        internal static string AdditionalNotesExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AdditionalNotesExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nominal penyesuaian harus lebih dari 0..
+        /// </summary>
+        internal static string AdjustmentAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("AdjustmentAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keterangan penyesuaian maksimal 500 karakter..
+        /// </summary>
+        internal static string AdjustmentDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AdjustmentDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keterangan penyesuaian wajib diisi..
+        /// </summary>
+        internal static string AdjustmentDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("AdjustmentDescriptionIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter nominal harus lebih besar atau sama dengan 0..
+        /// </summary>
+        internal static string AmountFilterMustBeGreaterThanOrEqualToZero {
+            get {
+                return ResourceManager.GetString("AmountFilterMustBeGreaterThanOrEqualToZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Isi pengumuman maksimal 5000 karakter..
+        /// </summary>
+        internal static string AnnouncementContentExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AnnouncementContentExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Isi pengumuman wajib diisi..
+        /// </summary>
+        internal static string AnnouncementContentIsRequired {
+            get {
+                return ResourceManager.GetString("AnnouncementContentIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID pengumuman wajib diisi..
+        /// </summary>
+        internal static string AnnouncementIdIsRequired {
+            get {
+                return ResourceManager.GetString("AnnouncementIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul pengumuman maksimal 150 karakter..
+        /// </summary>
+        internal static string AnnouncementTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AnnouncementTitleExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul pengumuman wajib diisi..
+        /// </summary>
+        internal static string AnnouncementTitleIsRequired {
+            get {
+                return ResourceManager.GetString("AnnouncementTitleIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kode aset maksimal 50 karakter..
+        /// </summary>
+        internal static string AssetCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AssetCodeExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kode aset wajib diisi..
+        /// </summary>
+        internal static string AssetCodeIsRequired {
+            get {
+                return ResourceManager.GetString("AssetCodeIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID aset wajib diisi..
+        /// </summary>
+        internal static string AssetIdIsRequired {
+            get {
+                return ResourceManager.GetString("AssetIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama aset maksimal 150 karakter..
+        /// </summary>
+        internal static string AssetNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AssetNameExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama aset wajib diisi..
+        /// </summary>
+        internal static string AssetNameIsRequired {
+            get {
+                return ResourceManager.GetString("AssetNameIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Path lampiran maksimal 500 karakter..
+        /// </summary>
+        internal static string AttachmentPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AttachmentPathExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan kehadiran maksimal 300 karakter..
+        /// </summary>
+        internal static string AttendanceNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("AttendanceNoteExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nominal tagihan harus lebih dari 0..
+        /// </summary>
+        internal static string BillAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("BillAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID tagihan wajib diisi..
+        /// </summary>
+        internal static string BillIdIsRequired {
+            get {
+                return ResourceManager.GetString("BillIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bill number filter exceed max length..
         /// </summary>
         internal static string BillNumberFilterExceedMaxLength {
             get {
                 return ResourceManager.GetString("BillNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul tagihan maksimal 150 karakter..
+        /// </summary>
+        internal static string BillTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("BillTitleExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul tagihan wajib diisi..
+        /// </summary>
+        internal static string BillTitleIsRequired {
+            get {
+                return ResourceManager.GetString("BillTitleIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID peminjam wajib diisi..
+        /// </summary>
+        internal static string BorrowerResidentIdIsRequired {
+            get {
+                return ResourceManager.GetString("BorrowerResidentIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID akun kas wajib diisi..
+        /// </summary>
+        internal static string CashAccountIdIsRequired {
+            get {
+                return ResourceManager.GetString("CashAccountIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama akun kas maksimal 100 karakter..
+        /// </summary>
+        internal static string CashAccountNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CashAccountNameExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama akun kas wajib diisi..
+        /// </summary>
+        internal static string CashAccountNameIsRequired {
+            get {
+                return ResourceManager.GetString("CashAccountNameIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Akun kas wajib dipilih jika biaya pemeliharaan lebih dari 0..
+        /// </summary>
+        internal static string CashAccountRequiredWhenMaintenanceCostIsPositive {
+            get {
+                return ResourceManager.GetString("CashAccountRequiredWhenMaintenanceCostIsPositive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter kategori maksimal 100 karakter..
+        /// </summary>
+        internal static string CategoryFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CategoryFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter kode maksimal 50 karakter..
+        /// </summary>
+        internal static string CodeFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CodeFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID pengurus wajib diisi..
+        /// </summary>
+        internal static string CommitteeMemberIdIsRequired {
+            get {
+                return ResourceManager.GetString("CommitteeMemberIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deskripsi aduan maksimal 2000 karakter..
+        /// </summary>
+        internal static string ComplaintDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ComplaintDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Isi/deskripsi aduan wajib diisi..
+        /// </summary>
+        internal static string ComplaintDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("ComplaintDescriptionIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID aduan wajib diisi..
+        /// </summary>
+        internal static string ComplaintIdIsRequired {
+            get {
+                return ResourceManager.GetString("ComplaintIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul aduan maksimal 150 karakter..
+        /// </summary>
+        internal static string ComplaintTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ComplaintTitleExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul aduan wajib diisi..
+        /// </summary>
+        internal static string ComplaintTitleIsRequired {
+            get {
+                return ResourceManager.GetString("ComplaintTitleIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan kondisi maksimal 500 karakter..
+        /// </summary>
+        internal static string ConditionNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ConditionNoteExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter biaya harus lebih besar atau sama dengan 0..
+        /// </summary>
+        internal static string CostFilterMustBeGreaterThanOrEqualToZero {
+            get {
+                return ResourceManager.GetString("CostFilterMustBeGreaterThanOrEqualToZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nomor surat kustom maksimal 100 karakter..
+        /// </summary>
+        internal static string CustomLetterNumberExceedMaxLength {
+            get {
+                return ResourceManager.GetString("CustomLetterNumberExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jumlah kondisi rusak tidak boleh negatif..
+        /// </summary>
+        internal static string DamagedQuantityMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("DamagedQuantityMustNotBeNegative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter deskripsi maksimal 500 karakter..
+        /// </summary>
+        internal static string DescriptionFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("DescriptionFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggal jatuh tempo wajib diisi..
+        /// </summary>
+        internal static string DueDateIsRequired {
+            get {
+                return ResourceManager.GetString("DueDateIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deskripsi kegiatan maksimal 3000 karakter..
+        /// </summary>
+        internal static string EventDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("EventDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deskripsi kegiatan wajib diisi..
+        /// </summary>
+        internal static string EventDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("EventDescriptionIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waktu selesai kegiatan harus setelah waktu mulai..
+        /// </summary>
+        internal static string EventEndAtMustBeAfterStartAt {
+            get {
+                return ResourceManager.GetString("EventEndAtMustBeAfterStartAt", resourceCulture);
             }
         }
         
@@ -79,6 +475,150 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ID kegiatan wajib diisi..
+        /// </summary>
+        internal static string EventIdIsRequired {
+            get {
+                return ResourceManager.GetString("EventIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lokasi kegiatan maksimal 200 karakter..
+        /// </summary>
+        internal static string EventLocationExceedMaxLength {
+            get {
+                return ResourceManager.GetString("EventLocationExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lokasi kegiatan wajib diisi..
+        /// </summary>
+        internal static string EventLocationIsRequired {
+            get {
+                return ResourceManager.GetString("EventLocationIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waktu mulai kegiatan wajib diisi..
+        /// </summary>
+        internal static string EventStartAtIsRequired {
+            get {
+                return ResourceManager.GetString("EventStartAtIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul kegiatan maksimal 150 karakter..
+        /// </summary>
+        internal static string EventTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("EventTitleExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul kegiatan wajib diisi..
+        /// </summary>
+        internal static string EventTitleIsRequired {
+            get {
+                return ResourceManager.GetString("EventTitleIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nominal pengeluaran harus lebih dari 0..
+        /// </summary>
+        internal static string ExpenseAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("ExpenseAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kategori pengeluaran maksimal 100 karakter..
+        /// </summary>
+        internal static string ExpenseCategoryExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ExpenseCategoryExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kategori pengeluaran wajib diisi..
+        /// </summary>
+        internal static string ExpenseCategoryIsRequired {
+            get {
+                return ResourceManager.GetString("ExpenseCategoryIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggal pengeluaran wajib diisi..
+        /// </summary>
+        internal static string ExpenseDateIsRequired {
+            get {
+                return ResourceManager.GetString("ExpenseDateIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul pengeluaran maksimal 150 karakter..
+        /// </summary>
+        internal static string ExpenseTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ExpenseTitleExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Judul/keterangan pengeluaran wajib diisi..
+        /// </summary>
+        internal static string ExpenseTitleIsRequired {
+            get {
+                return ResourceManager.GetString("ExpenseTitleIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter nomor Kartu Keluarga maksimal 16 karakter..
+        /// </summary>
+        internal static string FamilyCardNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nomor Kartu Keluarga wajib diisi..
+        /// </summary>
+        internal static string FamilyCardNumberIsRequired {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nomor Kartu Keluarga harus terdiri dari 16 digit..
+        /// </summary>
+        internal static string FamilyCardNumberMustBe16Digits {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberMustBe16Digits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nomor Kartu Keluarga hanya boleh berisi angka..
+        /// </summary>
+        internal static string FamilyCardNumberMustBeNumeric {
+            get {
+                return ResourceManager.GetString("FamilyCardNumberMustBeNumeric", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Filter pencarian wajib diisi..
         /// </summary>
         internal static string FilterIsRequired {
@@ -88,11 +628,119 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Nama lengkap maksimal 150 karakter..
+        /// </summary>
+        internal static string FullNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("FullNameExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter nama lengkap maksimal 150 karakter..
+        /// </summary>
+        internal static string FullNameFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("FullNameFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama lengkap wajib diisi..
+        /// </summary>
+        internal static string FullNameIsRequired {
+            get {
+                return ResourceManager.GetString("FullNameIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jumlah kondisi baik tidak boleh negatif..
+        /// </summary>
+        internal static string GoodQuantityMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("GoodQuantityMustNotBeNegative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama regu maksimal 100 karakter..
+        /// </summary>
+        internal static string GroupNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("GroupNameExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter nama regu maksimal 100 karakter..
+        /// </summary>
+        internal static string GroupNameFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("GroupNameFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama regu/kelompok ronda wajib diisi..
+        /// </summary>
+        internal static string GroupNameIsRequired {
+            get {
+                return ResourceManager.GetString("GroupNameIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID rumah/KK wajib diisi..
+        /// </summary>
+        internal static string HouseholdIdIsRequired {
+            get {
+                return ResourceManager.GetString("HouseholdIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nomor rumah maksimal 20 karakter..
+        /// </summary>
+        internal static string HouseNumberExceedMaxLength {
+            get {
+                return ResourceManager.GetString("HouseNumberExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter nomor rumah maksimal 20 karakter..
+        /// </summary>
+        internal static string HouseNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("HouseNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nomor rumah wajib diisi..
+        /// </summary>
+        internal static string HouseNumberIsRequired {
+            get {
+                return ResourceManager.GetString("HouseNumberIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Id pencarian wajib diisi..
         /// </summary>
         internal static string IdIsRequired {
             get {
                 return ResourceManager.GetString("IdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saldo awal tidak boleh negatif..
+        /// </summary>
+        internal static string InitialBalanceMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("InitialBalanceMustNotBeNegative", resourceCulture);
             }
         }
         
@@ -115,6 +763,15 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Kategori aset tidak valid..
+        /// </summary>
+        internal static string InvalidAssetCategory {
+            get {
+                return ResourceManager.GetString("InvalidAssetCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Period month filter must be between 1 and 12..
         /// </summary>
         internal static string InvalidBillPeriodMonth {
@@ -124,11 +781,164 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Status tagihan tidak valid..
+        /// </summary>
+        internal static string InvalidBillStatus {
+            get {
+                return ResourceManager.GetString("InvalidBillStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kategori aduan tidak valid..
+        /// </summary>
+        internal static string InvalidComplaintCategory {
+            get {
+                return ResourceManager.GetString("InvalidComplaintCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status aduan tidak valid..
+        /// </summary>
+        internal static string InvalidComplaintStatus {
+            get {
+                return ResourceManager.GetString("InvalidComplaintStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter biaya minimum tidak boleh lebih besar dari biaya maksimum..
+        /// </summary>
+        internal static string InvalidCostRange {
+            get {
+                return ResourceManager.GetString("InvalidCostRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Due date from filter must be less than or equal to due date to filter..
         /// </summary>
         internal static string InvalidDueDateRange {
             get {
                 return ResourceManager.GetString("InvalidDueDateRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggal jatuh tempo harus antara tanggal 1 sampai 31..
+        /// </summary>
+        internal static string InvalidDueDayOfMonth {
+            get {
+                return ResourceManager.GetString("InvalidDueDayOfMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nomor Kartu Keluarga harus terdiri dari 16 digit angka..
+        /// </summary>
+        internal static string InvalidFamilyCardNumber {
+            get {
+                return ResourceManager.GetString("InvalidFamilyCardNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Peran keluarga tidak valid..
+        /// </summary>
+        internal static string InvalidFamilyRole {
+            get {
+                return ResourceManager.GetString("InvalidFamilyRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggal awal filter tidak boleh setelah tanggal akhir..
+        /// </summary>
+        internal static string InvalidFilterDateRange {
+            get {
+                return ResourceManager.GetString("InvalidFilterDateRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jenis kelamin tidak valid..
+        /// </summary>
+        internal static string InvalidGender {
+            get {
+                return ResourceManager.GetString("InvalidGender", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID tidak valid..
+        /// </summary>
+        internal static string InvalidId {
+            get {
+                return ResourceManager.GetString("InvalidId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Klasifikasi surat tidak valid..
+        /// </summary>
+        internal static string InvalidLetterClassification {
+            get {
+                return ResourceManager.GetString("InvalidLetterClassification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status surat tidak valid..
+        /// </summary>
+        internal static string InvalidLetterStatus {
+            get {
+                return ResourceManager.GetString("InvalidLetterStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jenis surat tidak valid..
+        /// </summary>
+        internal static string InvalidLetterType {
+            get {
+                return ResourceManager.GetString("InvalidLetterType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status peminjaman tidak valid..
+        /// </summary>
+        internal static string InvalidLoanStatus {
+            get {
+                return ResourceManager.GetString("InvalidLoanStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jenis pemeliharaan tidak valid..
+        /// </summary>
+        internal static string InvalidMaintenanceType {
+            get {
+                return ResourceManager.GetString("InvalidMaintenanceType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIK harus terdiri dari 16 digit angka..
+        /// </summary>
+        internal static string InvalidNationalId {
+            get {
+                return ResourceManager.GetString("InvalidNationalId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status hunian tidak valid..
+        /// </summary>
+        internal static string InvalidOccupancyStatus {
+            get {
+                return ResourceManager.GetString("InvalidOccupancyStatus", resourceCulture);
             }
         }
         
@@ -151,11 +961,290 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Status kehadiran ronda tidak valid..
+        /// </summary>
+        internal static string InvalidPatrolAttendanceStatus {
+            get {
+                return ResourceManager.GetString("InvalidPatrolAttendanceStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID warga petugas ronda tidak valid..
+        /// </summary>
+        internal static string InvalidPatrolResidentId {
+            get {
+                return ResourceManager.GetString("InvalidPatrolResidentId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Metode pembayaran tidak valid..
+        /// </summary>
+        internal static string InvalidPaymentMethod {
+            get {
+                return ResourceManager.GetString("InvalidPaymentMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status pembayaran tidak valid..
+        /// </summary>
+        internal static string InvalidPaymentStatus {
+            get {
+                return ResourceManager.GetString("InvalidPaymentStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bulan periode harus antara 1 sampai 12..
+        /// </summary>
+        internal static string InvalidPeriodMonth {
+            get {
+                return ResourceManager.GetString("InvalidPeriodMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tahun periode tidak valid..
+        /// </summary>
+        internal static string InvalidPeriodYear {
+            get {
+                return ResourceManager.GetString("InvalidPeriodYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID opsi polling tidak valid..
+        /// </summary>
+        internal static string InvalidPollOptionId {
+            get {
+                return ResourceManager.GetString("InvalidPollOptionId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status voting tidak valid..
+        /// </summary>
+        internal static string InvalidPollStatus {
+            get {
+                return ResourceManager.GetString("InvalidPollStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status warga tidak valid..
+        /// </summary>
+        internal static string InvalidResidentStatus {
+            get {
+                return ResourceManager.GetString("InvalidResidentStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jenis transaksi tidak valid..
+        /// </summary>
+        internal static string InvalidTransactionType {
+            get {
+                return ResourceManager.GetString("InvalidTransactionType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tahun tidak valid..
+        /// </summary>
+        internal static string InvalidYear {
+            get {
+                return ResourceManager.GetString("InvalidYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tujuan instansi/surat maksimal 300 karakter..
+        /// </summary>
+        internal static string LetterDestinationExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LetterDestinationExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID surat wajib diisi..
+        /// </summary>
+        internal static string LetterIdIsRequired {
+            get {
+                return ResourceManager.GetString("LetterIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter nomor surat maksimal 100 karakter..
+        /// </summary>
+        internal static string LetterNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LetterNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keperluan surat maksimal 500 karakter..
+        /// </summary>
+        internal static string LetterPurposeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LetterPurposeExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggal masa berlaku surat tidak boleh di masa lalu..
+        /// </summary>
+        internal static string LetterValidUntilMustNotBeInThePast {
+            get {
+                return ResourceManager.GetString("LetterValidUntilMustNotBeInThePast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID peminjaman wajib diisi..
+        /// </summary>
+        internal static string LoanIdIsRequired {
+            get {
+                return ResourceManager.GetString("LoanIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimal harus ada 1 aset yang dipinjam..
+        /// </summary>
+        internal static string LoanItemsAreRequired {
+            get {
+                return ResourceManager.GetString("LoanItemsAreRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter nomor peminjaman maksimal 50 karakter..
+        /// </summary>
+        internal static string LoanNumberFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LoanNumberFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tujuan peminjaman maksimal 500 karakter..
+        /// </summary>
+        internal static string LoanPurposeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LoanPurposeExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tujuan peminjaman wajib diisi..
+        /// </summary>
+        internal static string LoanPurposeIsRequired {
+            get {
+                return ResourceManager.GetString("LoanPurposeIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jumlah pinjam harus lebih dari 0..
+        /// </summary>
+        internal static string LoanQuantityMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("LoanQuantityMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Filter lokasi maksimal 150 karakter..
         /// </summary>
         internal static string LocationFilterExceedMaxLength {
             get {
                 return ResourceManager.GetString("LocationFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan lokasi maksimal 300 karakter..
+        /// </summary>
+        internal static string LocationNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LocationNoteExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter catatan lokasi maksimal 300 karakter..
+        /// </summary>
+        internal static string LocationNoteFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LocationNoteFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string LogoPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("LogoPathExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string LogoPathHasInvalidCharacter {
+            get {
+                return ResourceManager.GetString("LogoPathHasInvalidCharacter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Biaya pemeliharaan tidak boleh negatif..
+        /// </summary>
+        internal static string MaintenanceCostMustNotBeNegative {
+            get {
+                return ResourceManager.GetString("MaintenanceCostMustNotBeNegative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deskripsi pemeliharaan maksimal 500 karakter..
+        /// </summary>
+        internal static string MaintenanceDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("MaintenanceDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deskripsi pemeliharaan wajib diisi..
+        /// </summary>
+        internal static string MaintenanceDescriptionIsRequired {
+            get {
+                return ResourceManager.GetString("MaintenanceDescriptionIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jumlah unit aset harus lebih dari 0..
+        /// </summary>
+        internal static string MaintenanceQuantityMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("MaintenanceQuantityMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter maksimum total voting harus lebih besar atau sama dengan 0..
+        /// </summary>
+        internal static string MaxTotalVotesMustBeGreaterThanOrEqualToZero {
+            get {
+                return ResourceManager.GetString("MaxTotalVotesMustBeGreaterThanOrEqualToZero", resourceCulture);
             }
         }
         
@@ -178,11 +1267,317 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Filter nama maksimal 150 karakter..
+        /// </summary>
+        internal static string NameFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("NameFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter NIK maksimal 16 karakter..
+        /// </summary>
+        internal static string NationalIdFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("NationalIdFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIK wajib diisi..
+        /// </summary>
+        internal static string NationalIdIsRequired {
+            get {
+                return ResourceManager.GetString("NationalIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIK harus terdiri dari 16 digit..
+        /// </summary>
+        internal static string NationalIdMustBe16Digits {
+            get {
+                return ResourceManager.GetString("NationalIdMustBe16Digits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NIK hanya boleh berisi angka..
+        /// </summary>
+        internal static string NationalIdMustBeNumeric {
+            get {
+                return ResourceManager.GetString("NationalIdMustBeNumeric", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama RT/RW maksimal 10 karakter.
+        /// </summary>
+        internal static string NeighborhoodNameExceedMaxLength {
+            get {
+                return ResourceManager.GetString("NeighborhoodNameExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama RT/RW wajib diisi..
+        /// </summary>
+        internal static string NeighborhoodNameIsRequired {
+            get {
+                return ResourceManager.GetString("NeighborhoodNameIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan maksimal 500 karakter..
+        /// </summary>
+        internal static string NotesExceedMaxLength {
+            get {
+                return ResourceManager.GetString("NotesExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggal ronda wajib diisi..
+        /// </summary>
+        internal static string PatrolDateIsRequired {
+            get {
+                return ResourceManager.GetString("PatrolDateIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimal harus ada 1 petugas ronda..
+        /// </summary>
+        internal static string PatrolMembersAreRequired {
+            get {
+                return ResourceManager.GetString("PatrolMembersAreRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan laporan ronda maksimal 1000 karakter..
+        /// </summary>
+        internal static string PatrolReportNotesExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PatrolReportNotesExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID jadwal ronda wajib diisi..
+        /// </summary>
+        internal static string PatrolScheduleIdIsRequired {
+            get {
+                return ResourceManager.GetString("PatrolScheduleIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nominal pembayaran harus lebih dari 0..
+        /// </summary>
+        internal static string PaymentAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("PaymentAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID pembayaran wajib diisi..
+        /// </summary>
+        internal static string PaymentIdIsRequired {
+            get {
+                return ResourceManager.GetString("PaymentIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Path bukti pembayaran maksimal 500 karakter..
+        /// </summary>
+        internal static string PaymentProofPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PaymentProofPathExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Periode kepengurusan maksimal 50 karakter..
+        /// </summary>
+        internal static string PeriodExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PeriodExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter periode maksimal 50 karakter..
+        /// </summary>
+        internal static string PeriodFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PeriodFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Periode kepengurusan wajib diisi..
+        /// </summary>
+        internal static string PeriodIsRequired {
+            get {
+                return ResourceManager.GetString("PeriodIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Path foto maksimal 500 karakter..
+        /// </summary>
+        internal static string PhotoPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PhotoPathExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waktu penutupan polling harus di masa mendatang..
+        /// </summary>
+        internal static string PollClosesAtMustBeInTheFuture {
+            get {
+                return ResourceManager.GetString("PollClosesAtMustBeInTheFuture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deskripsi polling maksimal 2000 karakter..
+        /// </summary>
+        internal static string PollDescriptionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PollDescriptionExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID polling wajib diisi..
+        /// </summary>
+        internal static string PollIdIsRequired {
+            get {
+                return ResourceManager.GetString("PollIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Polling minimal harus memiliki 2 pilihan..
+        /// </summary>
+        internal static string PollMinimumOptions {
+            get {
+                return ResourceManager.GetString("PollMinimumOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pilihan polling wajib diisi..
+        /// </summary>
+        internal static string PollOptionsAreRequired {
+            get {
+                return ResourceManager.GetString("PollOptionsAreRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimal harus memilih 1 opsi..
+        /// </summary>
+        internal static string PollOptionSelectionIsRequired {
+            get {
+                return ResourceManager.GetString("PollOptionSelectionIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teks pilihan polling maksimal 150 karakter..
+        /// </summary>
+        internal static string PollOptionTextExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PollOptionTextExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teks pilihan polling wajib diisi..
+        /// </summary>
+        internal static string PollOptionTextIsRequired {
+            get {
+                return ResourceManager.GetString("PollOptionTextIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teks pilihan polling tidak boleh kosong..
+        /// </summary>
+        internal static string PollOptionTextMustNotBeEmpty {
+            get {
+                return ResourceManager.GetString("PollOptionTextMustNotBeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pertanyaan polling maksimal 300 karakter..
+        /// </summary>
+        internal static string PollQuestionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PollQuestionExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pertanyaan polling wajib diisi..
+        /// </summary>
+        internal static string PollQuestionIsRequired {
+            get {
+                return ResourceManager.GetString("PollQuestionIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jabatan pengurus maksimal 100 karakter..
+        /// </summary>
+        internal static string PositionExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PositionExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter jabatan maksimal 100 karakter..
+        /// </summary>
+        internal static string PositionFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PositionFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jabatan pengurus wajib diisi..
+        /// </summary>
+        internal static string PositionIsRequired {
+            get {
+                return ResourceManager.GetString("PositionIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tanggal akhir publikasi tidak boleh sebelum tanggal mulai..
         /// </summary>
         internal static string PublishEndDateBeforePublishStartDateIsNotAllowed {
             get {
                 return ResourceManager.GetString("PublishEndDateBeforePublishStartDateIsNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter tujuan maksimal 500 karakter..
+        /// </summary>
+        internal static string PurposeFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("PurposeFilterExceedMaxLength", resourceCulture);
             }
         }
         
@@ -196,11 +1591,227 @@ namespace Adita.Varesma.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Path bukti pengeluaran maksimal 500 karakter..
+        /// </summary>
+        internal static string ReceiptImagePathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ReceiptImagePathExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nominal tagihan rutin harus lebih dari 0..
+        /// </summary>
+        internal static string RecurringBillAmountMustBeGreaterThanZero {
+            get {
+                return ResourceManager.GetString("RecurringBillAmountMustBeGreaterThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID tagihan rutin wajib diisi..
+        /// </summary>
+        internal static string RecurringBillIdIsRequired {
+            get {
+                return ResourceManager.GetString("RecurringBillIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama tagihan rutin maksimal 150 karakter..
+        /// </summary>
+        internal static string RecurringBillTitleExceedMaxLength {
+            get {
+                return ResourceManager.GetString("RecurringBillTitleExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nama tagihan rutin wajib diisi..
+        /// </summary>
+        internal static string RecurringBillTitleIsRequired {
+            get {
+                return ResourceManager.GetString("RecurringBillTitleIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kode referensi maksimal 50 karakter..
+        /// </summary>
+        internal static string ReferenceCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ReferenceCodeExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter kode referensi maksimal 50 karakter..
+        /// </summary>
+        internal static string ReferenceCodeFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ReferenceCodeFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alasan penolakan maksimal 500 karakter..
+        /// </summary>
+        internal static string RejectionReasonExceedMaxLength {
+            get {
+                return ResourceManager.GetString("RejectionReasonExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alasan penolakan wajib diisi..
+        /// </summary>
+        internal static string RejectionReasonIsRequired {
+            get {
+                return ResourceManager.GetString("RejectionReasonIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID pemohon wajib diisi..
+        /// </summary>
+        internal static string RequesterResidentIdIsRequired {
+            get {
+                return ResourceManager.GetString("RequesterResidentIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID warga wajib diisi..
+        /// </summary>
+        internal static string ResidentIdIsRequired {
+            get {
+                return ResourceManager.GetString("ResidentIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan penyelesaian maksimal 1000 karakter..
+        /// </summary>
+        internal static string ResolutionNoteExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ResolutionNoteExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catatan penyelesaian wajib diisi..
+        /// </summary>
+        internal static string ResolutionNoteIsRequired {
+            get {
+                return ResourceManager.GetString("ResolutionNoteIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggapan maksimal 1000 karakter..
+        /// </summary>
+        internal static string ResponseExceedMaxLength {
+            get {
+                return ResourceManager.GetString("ResponseExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tanggal pengembalian tidak boleh sebelum tanggal pinjam..
+        /// </summary>
+        internal static string ReturnDateBeforeBorrowDateIsNotAllowed {
+            get {
+                return ResourceManager.GetString("ReturnDateBeforeBorrowDateIsNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data pengembalian aset wajib diisi..
+        /// </summary>
+        internal static string ReturnedItemsAreRequired {
+            get {
+                return ResourceManager.GetString("ReturnedItemsAreRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kode RT/RW maksimal 20 karakter..
+        /// </summary>
+        internal static string RtRwCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("RtRwCodeExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kode RT/RW wajib diisi..
+        /// </summary>
+        internal static string RtRwCodeIsRequired {
+            get {
+                return ResourceManager.GetString("RtRwCodeIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Kata kunci pencarian maksimal 150 karakter..
         /// </summary>
         internal static string SearchKeywordExceedMaxLength {
             get {
                 return ResourceManager.GetString("SearchKeywordExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string StampPathExceedMaxLength {
+            get {
+                return ResourceManager.GetString("StampPathExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string StampPathHasInvalidCharacter {
+            get {
+                return ResourceManager.GetString("StampPathHasInvalidCharacter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lokasi penyimpanan maksimal 200 karakter..
+        /// </summary>
+        internal static string StorageLocationExceedMaxLength {
+            get {
+                return ResourceManager.GetString("StorageLocationExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter lokasi penyimpanan maksimal 200 karakter..
+        /// </summary>
+        internal static string StorageLocationFilterExceedMaxLength {
+            get {
+                return ResourceManager.GetString("StorageLocationFilterExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kode template surat maksimal 50 karakter..
+        /// </summary>
+        internal static string TemplateCodeExceedMaxLength {
+            get {
+                return ResourceManager.GetString("TemplateCodeExceedMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kode template surat wajib diisi..
+        /// </summary>
+        internal static string TemplateCodeIsRequired {
+            get {
+                return ResourceManager.GetString("TemplateCodeIsRequired", resourceCulture);
             }
         }
         
@@ -212,1054 +1823,22 @@ namespace Adita.Varesma.Application.Resources {
                 return ResourceManager.GetString("TitleFilterExceedMaxLength", resourceCulture);
             }
         }
-
-        internal static string InvalidPollStatus {
-            get {
-                return ResourceManager.GetString("InvalidPollStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidBillStatus {
-            get {
-                return ResourceManager.GetString("InvalidBillStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidTransactionType {
-            get {
-                return ResourceManager.GetString("InvalidTransactionType", resourceCulture);
-            }
-        }
-
-        internal static string InvalidPaymentMethod {
-            get {
-                return ResourceManager.GetString("InvalidPaymentMethod", resourceCulture);
-            }
-        }
-
-        internal static string InvalidPaymentStatus {
-            get {
-                return ResourceManager.GetString("InvalidPaymentStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidAssetCategory {
-            get {
-                return ResourceManager.GetString("InvalidAssetCategory", resourceCulture);
-            }
-        }
-
-        internal static string InvalidLoanStatus {
-            get {
-                return ResourceManager.GetString("InvalidLoanStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidMaintenanceType {
-            get {
-                return ResourceManager.GetString("InvalidMaintenanceType", resourceCulture);
-            }
-        }
-
-        internal static string InvalidComplaintCategory {
-            get {
-                return ResourceManager.GetString("InvalidComplaintCategory", resourceCulture);
-            }
-        }
-
-        internal static string InvalidComplaintStatus {
-            get {
-                return ResourceManager.GetString("InvalidComplaintStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidLetterStatus {
-            get {
-                return ResourceManager.GetString("InvalidLetterStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidLetterType {
-            get {
-                return ResourceManager.GetString("InvalidLetterType", resourceCulture);
-            }
-        }
-
-        internal static string InvalidLetterClassification {
-            get {
-                return ResourceManager.GetString("InvalidLetterClassification", resourceCulture);
-            }
-        }
-
-        internal static string InvalidOccupancyStatus {
-            get {
-                return ResourceManager.GetString("InvalidOccupancyStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidFamilyRole {
-            get {
-                return ResourceManager.GetString("InvalidFamilyRole", resourceCulture);
-            }
-        }
-
-        internal static string InvalidGender {
-            get {
-                return ResourceManager.GetString("InvalidGender", resourceCulture);
-            }
-        }
-
-        internal static string InvalidResidentStatus {
-            get {
-                return ResourceManager.GetString("InvalidResidentStatus", resourceCulture);
-            }
-        }
-
-        internal static string ReferenceCodeFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ReferenceCodeFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string DescriptionFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("DescriptionFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string CategoryFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("CategoryFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string CodeFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("CodeFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string NameFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("NameFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string StorageLocationFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("StorageLocationFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string LoanNumberFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("LoanNumberFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PurposeFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PurposeFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string LocationNoteFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("LocationNoteFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string LetterNumberFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("LetterNumberFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string GroupNameFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("GroupNameFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PositionFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PositionFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PeriodFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PeriodFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string HouseNumberFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("HouseNumberFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string FamilyCardNumberFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("FamilyCardNumberFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string FullNameFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("FullNameFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string NationalIdFilterExceedMaxLength {
-            get {
-                return ResourceManager.GetString("NationalIdFilterExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string InvalidFilterDateRange {
-            get {
-                return ResourceManager.GetString("InvalidFilterDateRange", resourceCulture);
-            }
-        }
-
-        internal static string AmountFilterMustBeGreaterThanOrEqualToZero {
-            get {
-                return ResourceManager.GetString("AmountFilterMustBeGreaterThanOrEqualToZero", resourceCulture);
-            }
-        }
-
-        internal static string CostFilterMustBeGreaterThanOrEqualToZero {
-            get {
-                return ResourceManager.GetString("CostFilterMustBeGreaterThanOrEqualToZero", resourceCulture);
-            }
-        }
-
-        internal static string InvalidCostRange {
-            get {
-                return ResourceManager.GetString("InvalidCostRange", resourceCulture);
-            }
-        }
-
-        internal static string MaxTotalVotesMustBeGreaterThanOrEqualToZero {
-            get {
-                return ResourceManager.GetString("MaxTotalVotesMustBeGreaterThanOrEqualToZero", resourceCulture);
-            }
-        }
-
-        internal static string InvalidPeriodMonth {
-            get {
-                return ResourceManager.GetString("InvalidPeriodMonth", resourceCulture);
-            }
-        }
-
-        internal static string InvalidPeriodYear {
-            get {
-                return ResourceManager.GetString("InvalidPeriodYear", resourceCulture);
-            }
-        }
-
-        internal static string InvalidYear {
-            get {
-                return ResourceManager.GetString("InvalidYear", resourceCulture);
-            }
-        }
-
-        internal static string InvalidId {
-            get {
-                return ResourceManager.GetString("InvalidId", resourceCulture);
-            }
-        }
-
-        internal static string PollIdIsRequired {
-            get {
-                return ResourceManager.GetString("PollIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string ResidentIdIsRequired {
-            get {
-                return ResourceManager.GetString("ResidentIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string HouseholdIdIsRequired {
-            get {
-                return ResourceManager.GetString("HouseholdIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string RecurringBillIdIsRequired {
-            get {
-                return ResourceManager.GetString("RecurringBillIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string BillIdIsRequired {
-            get {
-                return ResourceManager.GetString("BillIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string AssetCodeIsRequired {
-            get {
-                return ResourceManager.GetString("AssetCodeIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string AssetCodeExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AssetCodeExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string TemplateCodeIsRequired {
-            get {
-                return ResourceManager.GetString("TemplateCodeIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string TemplateCodeExceedMaxLength {
-            get {
-                return ResourceManager.GetString("TemplateCodeExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PatrolDateIsRequired {
-            get {
-                return ResourceManager.GetString("PatrolDateIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string PeriodIsRequired {
-            get {
-                return ResourceManager.GetString("PeriodIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string PeriodExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PeriodExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string HouseNumberIsRequired {
-            get {
-                return ResourceManager.GetString("HouseNumberIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string HouseNumberExceedMaxLength {
-            get {
-                return ResourceManager.GetString("HouseNumberExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string FamilyCardNumberIsRequired {
-            get {
-                return ResourceManager.GetString("FamilyCardNumberIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string InvalidFamilyCardNumber {
-            get {
-                return ResourceManager.GetString("InvalidFamilyCardNumber", resourceCulture);
-            }
-        }
-
-        internal static string NationalIdIsRequired {
-            get {
-                return ResourceManager.GetString("NationalIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string InvalidNationalId {
-            get {
-                return ResourceManager.GetString("InvalidNationalId", resourceCulture);
-            }
-        }
-
-        internal static string CashAccountRequiredWhenMaintenanceCostIsPositive {
-            get {
-                return ResourceManager.GetString("CashAccountRequiredWhenMaintenanceCostIsPositive", resourceCulture);
-            }
-        }
-
-        internal static string RejectionReasonExceedMaxLength {
-            get {
-                return ResourceManager.GetString("RejectionReasonExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string RejectionReasonIsRequired {
-            get {
-                return ResourceManager.GetString("RejectionReasonIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string MaintenanceCostMustNotBeNegative {
-            get {
-                return ResourceManager.GetString("MaintenanceCostMustNotBeNegative", resourceCulture);
-            }
-        }
-
-        internal static string AttendanceNoteExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AttendanceNoteExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ConditionNoteExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ConditionNoteExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PatrolReportNotesExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PatrolReportNotesExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string LocationNoteExceedMaxLength {
-            get {
-                return ResourceManager.GetString("LocationNoteExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string NotesExceedMaxLength {
-            get {
-                return ResourceManager.GetString("NotesExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ResolutionNoteExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ResolutionNoteExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ResolutionNoteIsRequired {
-            get {
-                return ResourceManager.GetString("ResolutionNoteIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string AdditionalNotesExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AdditionalNotesExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ReturnedItemsAreRequired {
-            get {
-                return ResourceManager.GetString("ReturnedItemsAreRequired", resourceCulture);
-            }
-        }
-
-        internal static string ComplaintDescriptionExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ComplaintDescriptionExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string EventDescriptionExceedMaxLength {
-            get {
-                return ResourceManager.GetString("EventDescriptionExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string EventDescriptionIsRequired {
-            get {
-                return ResourceManager.GetString("EventDescriptionIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string MaintenanceDescriptionExceedMaxLength {
-            get {
-                return ResourceManager.GetString("MaintenanceDescriptionExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string MaintenanceDescriptionIsRequired {
-            get {
-                return ResourceManager.GetString("MaintenanceDescriptionIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string PollDescriptionExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PollDescriptionExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ComplaintIdIsRequired {
-            get {
-                return ResourceManager.GetString("ComplaintIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string CashAccountIdIsRequired {
-            get {
-                return ResourceManager.GetString("CashAccountIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string AssetIdIsRequired {
-            get {
-                return ResourceManager.GetString("AssetIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string PatrolScheduleIdIsRequired {
-            get {
-                return ResourceManager.GetString("PatrolScheduleIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string EventIdIsRequired {
-            get {
-                return ResourceManager.GetString("EventIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string InvalidPollOptionId {
-            get {
-                return ResourceManager.GetString("InvalidPollOptionId", resourceCulture);
-            }
-        }
-
-        internal static string PaymentIdIsRequired {
-            get {
-                return ResourceManager.GetString("PaymentIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string BorrowerResidentIdIsRequired {
-            get {
-                return ResourceManager.GetString("BorrowerResidentIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string LoanIdIsRequired {
-            get {
-                return ResourceManager.GetString("LoanIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string RequesterResidentIdIsRequired {
-            get {
-                return ResourceManager.GetString("RequesterResidentIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string AnnouncementIdIsRequired {
-            get {
-                return ResourceManager.GetString("AnnouncementIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string CommitteeMemberIdIsRequired {
-            get {
-                return ResourceManager.GetString("CommitteeMemberIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string LetterIdIsRequired {
-            get {
-                return ResourceManager.GetString("LetterIdIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string InvalidPatrolResidentId {
-            get {
-                return ResourceManager.GetString("InvalidPatrolResidentId", resourceCulture);
-            }
-        }
-
-        internal static string AnnouncementContentExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AnnouncementContentExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string AnnouncementContentIsRequired {
-            get {
-                return ResourceManager.GetString("AnnouncementContentIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string ComplaintDescriptionIsRequired {
-            get {
-                return ResourceManager.GetString("ComplaintDescriptionIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string PositionExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PositionExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PositionIsRequired {
-            get {
-                return ResourceManager.GetString("PositionIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string ComplaintTitleExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ComplaintTitleExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ComplaintTitleIsRequired {
-            get {
-                return ResourceManager.GetString("ComplaintTitleIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string EventTitleExceedMaxLength {
-            get {
-                return ResourceManager.GetString("EventTitleExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string EventTitleIsRequired {
-            get {
-                return ResourceManager.GetString("EventTitleIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string ExpenseTitleExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ExpenseTitleExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string AnnouncementTitleExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AnnouncementTitleExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string AnnouncementTitleIsRequired {
-            get {
-                return ResourceManager.GetString("AnnouncementTitleIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string BillTitleExceedMaxLength {
-            get {
-                return ResourceManager.GetString("BillTitleExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string BillTitleIsRequired {
-            get {
-                return ResourceManager.GetString("BillTitleIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string ExpenseTitleIsRequired {
-            get {
-                return ResourceManager.GetString("ExpenseTitleIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string GoodQuantityMustNotBeNegative {
-            get {
-                return ResourceManager.GetString("GoodQuantityMustNotBeNegative", resourceCulture);
-            }
-        }
-
-        internal static string DamagedQuantityMustNotBeNegative {
-            get {
-                return ResourceManager.GetString("DamagedQuantityMustNotBeNegative", resourceCulture);
-            }
-        }
-
-        internal static string LoanQuantityMustBeGreaterThanZero {
-            get {
-                return ResourceManager.GetString("LoanQuantityMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jumlah total aset harus lebih dari 0..
+        /// </summary>
         internal static string TotalQuantityMustBeGreaterThanZero {
             get {
                 return ResourceManager.GetString("TotalQuantityMustBeGreaterThanZero", resourceCulture);
             }
         }
-
-        internal static string MaintenanceQuantityMustBeGreaterThanZero {
-            get {
-                return ResourceManager.GetString("MaintenanceQuantityMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
-        internal static string ExpenseCategoryExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ExpenseCategoryExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ExpenseCategoryIsRequired {
-            get {
-                return ResourceManager.GetString("ExpenseCategoryIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string LetterPurposeExceedMaxLength {
-            get {
-                return ResourceManager.GetString("LetterPurposeExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string AdjustmentDescriptionExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AdjustmentDescriptionExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string AdjustmentDescriptionIsRequired {
-            get {
-                return ResourceManager.GetString("AdjustmentDescriptionIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string ReferenceCodeExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ReferenceCodeExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string RtRwCodeExceedMaxLength {
-            get {
-                return ResourceManager.GetString("RtRwCodeExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string RtRwCodeIsRequired {
-            get {
-                return ResourceManager.GetString("RtRwCodeIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string EventLocationExceedMaxLength {
-            get {
-                return ResourceManager.GetString("EventLocationExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string EventLocationIsRequired {
-            get {
-                return ResourceManager.GetString("EventLocationIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string StorageLocationExceedMaxLength {
-            get {
-                return ResourceManager.GetString("StorageLocationExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string LoanItemsAreRequired {
-            get {
-                return ResourceManager.GetString("LoanItemsAreRequired", resourceCulture);
-            }
-        }
-
-        internal static string PatrolMembersAreRequired {
-            get {
-                return ResourceManager.GetString("PatrolMembersAreRequired", resourceCulture);
-            }
-        }
-
-        internal static string PollOptionSelectionIsRequired {
-            get {
-                return ResourceManager.GetString("PollOptionSelectionIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string CashAccountNameExceedMaxLength {
-            get {
-                return ResourceManager.GetString("CashAccountNameExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string CashAccountNameIsRequired {
-            get {
-                return ResourceManager.GetString("CashAccountNameIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string AssetNameExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AssetNameExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string AssetNameIsRequired {
-            get {
-                return ResourceManager.GetString("AssetNameIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string FullNameExceedMaxLength {
-            get {
-                return ResourceManager.GetString("FullNameExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string FullNameIsRequired {
-            get {
-                return ResourceManager.GetString("FullNameIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string GroupNameExceedMaxLength {
-            get {
-                return ResourceManager.GetString("GroupNameExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string GroupNameIsRequired {
-            get {
-                return ResourceManager.GetString("GroupNameIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string RecurringBillTitleExceedMaxLength {
-            get {
-                return ResourceManager.GetString("RecurringBillTitleExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string RecurringBillTitleIsRequired {
-            get {
-                return ResourceManager.GetString("RecurringBillTitleIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string NationalIdMustBeNumeric {
-            get {
-                return ResourceManager.GetString("NationalIdMustBeNumeric", resourceCulture);
-            }
-        }
-
-        internal static string NationalIdMustBe16Digits {
-            get {
-                return ResourceManager.GetString("NationalIdMustBe16Digits", resourceCulture);
-            }
-        }
-
-        internal static string PaymentAmountMustBeGreaterThanZero {
-            get {
-                return ResourceManager.GetString("PaymentAmountMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
-        internal static string ExpenseAmountMustBeGreaterThanZero {
-            get {
-                return ResourceManager.GetString("ExpenseAmountMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
-        internal static string AdjustmentAmountMustBeGreaterThanZero {
-            get {
-                return ResourceManager.GetString("AdjustmentAmountMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
-        internal static string BillAmountMustBeGreaterThanZero {
-            get {
-                return ResourceManager.GetString("BillAmountMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
-        internal static string RecurringBillAmountMustBeGreaterThanZero {
-            get {
-                return ResourceManager.GetString("RecurringBillAmountMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
-        internal static string FamilyCardNumberMustBeNumeric {
-            get {
-                return ResourceManager.GetString("FamilyCardNumberMustBeNumeric", resourceCulture);
-            }
-        }
-
-        internal static string FamilyCardNumberMustBe16Digits {
-            get {
-                return ResourceManager.GetString("FamilyCardNumberMustBe16Digits", resourceCulture);
-            }
-        }
-
-        internal static string AccountNumberExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AccountNumberExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string CustomLetterNumberExceedMaxLength {
-            get {
-                return ResourceManager.GetString("CustomLetterNumberExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PaymentProofPathExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PaymentProofPathExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string ReceiptImagePathExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ReceiptImagePathExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PhotoPathExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PhotoPathExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string AttachmentPathExceedMaxLength {
-            get {
-                return ResourceManager.GetString("AttachmentPathExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PollQuestionExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PollQuestionExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PollQuestionIsRequired {
-            get {
-                return ResourceManager.GetString("PollQuestionIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string PollOptionsAreRequired {
-            get {
-                return ResourceManager.GetString("PollOptionsAreRequired", resourceCulture);
-            }
-        }
-
-        internal static string PollMinimumOptions {
-            get {
-                return ResourceManager.GetString("PollMinimumOptions", resourceCulture);
-            }
-        }
-
-        internal static string InitialBalanceMustNotBeNegative {
-            get {
-                return ResourceManager.GetString("InitialBalanceMustNotBeNegative", resourceCulture);
-            }
-        }
-
-        internal static string InvalidPatrolAttendanceStatus {
-            get {
-                return ResourceManager.GetString("InvalidPatrolAttendanceStatus", resourceCulture);
-            }
-        }
-
-        internal static string InvalidDueDayOfMonth {
-            get {
-                return ResourceManager.GetString("InvalidDueDayOfMonth", resourceCulture);
-            }
-        }
-
-        internal static string DueDateIsRequired {
-            get {
-                return ResourceManager.GetString("DueDateIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string LetterValidUntilMustNotBeInThePast {
-            get {
-                return ResourceManager.GetString("LetterValidUntilMustNotBeInThePast", resourceCulture);
-            }
-        }
-
-        internal static string ExpenseDateIsRequired {
-            get {
-                return ResourceManager.GetString("ExpenseDateIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string ReturnDateBeforeBorrowDateIsNotAllowed {
-            get {
-                return ResourceManager.GetString("ReturnDateBeforeBorrowDateIsNotAllowed", resourceCulture);
-            }
-        }
-
-        internal static string ResponseExceedMaxLength {
-            get {
-                return ResourceManager.GetString("ResponseExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PollOptionTextExceedMaxLength {
-            get {
-                return ResourceManager.GetString("PollOptionTextExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string PollOptionTextMustNotBeEmpty {
-            get {
-                return ResourceManager.GetString("PollOptionTextMustNotBeEmpty", resourceCulture);
-            }
-        }
-
-        internal static string PollOptionTextIsRequired {
-            get {
-                return ResourceManager.GetString("PollOptionTextIsRequired", resourceCulture);
-            }
-        }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total jumlah dikembalikan harus lebih dari 0..
+        /// </summary>
         internal static string TotalReturnedQuantityMustBeGreaterThanZero {
             get {
                 return ResourceManager.GetString("TotalReturnedQuantityMustBeGreaterThanZero", resourceCulture);
-            }
-        }
-
-        internal static string LetterDestinationExceedMaxLength {
-            get {
-                return ResourceManager.GetString("LetterDestinationExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string LoanPurposeExceedMaxLength {
-            get {
-                return ResourceManager.GetString("LoanPurposeExceedMaxLength", resourceCulture);
-            }
-        }
-
-        internal static string LoanPurposeIsRequired {
-            get {
-                return ResourceManager.GetString("LoanPurposeIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string EventStartAtIsRequired {
-            get {
-                return ResourceManager.GetString("EventStartAtIsRequired", resourceCulture);
-            }
-        }
-
-        internal static string PollClosesAtMustBeInTheFuture {
-            get {
-                return ResourceManager.GetString("PollClosesAtMustBeInTheFuture", resourceCulture);
-            }
-        }
-
-        internal static string EventEndAtMustBeAfterStartAt {
-            get {
-                return ResourceManager.GetString("EventEndAtMustBeAfterStartAt", resourceCulture);
             }
         }
     }

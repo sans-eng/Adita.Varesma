@@ -68,7 +68,7 @@ namespace Adita.Varesma.Application
             Services.AddScoped<IPatrolScheduleRepository, TRepository>();
             return this;
         }
-        public IApplicationBuilder AddssetLoanRepository<TRepository>() where TRepository : class, IAssetLoanRepository
+        public IApplicationBuilder AddAssetLoanRepository<TRepository>() where TRepository : class, IAssetLoanRepository
         {
             Services.AddScoped<IAssetLoanRepository, TRepository>();
             return this;

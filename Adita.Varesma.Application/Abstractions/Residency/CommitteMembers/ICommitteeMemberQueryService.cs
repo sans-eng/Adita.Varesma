@@ -1,6 +1,6 @@
 ﻿using Adita.Varesma.Application.Residency.ComiteeMembers;
 
-namespace Adita.Varesma.Application.Abstractions.Residency;
+namespace Adita.Varesma.Application.Abstractions.Residency.CommitteMembers;
 
 public interface ICommitteeMemberQueryService
 {

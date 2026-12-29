@@ -24,7 +24,7 @@ namespace Adita.Varesma.Application.Abstractions
 
         IApplicationBuilder AddPollRepository<TRepository>() where TRepository : class, IPollRepository;
         IApplicationBuilder AddPatrolScheduleRepository<TRepository>() where TRepository : class, IPatrolScheduleRepository;
-        IApplicationBuilder AddssetLoanRepository<TRepository>() where TRepository : class, IAssetLoanRepository;
+        IApplicationBuilder AddAssetLoanRepository<TRepository>() where TRepository : class, IAssetLoanRepository;
         #endregion Methods
     }
 }

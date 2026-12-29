@@ -13,7 +13,7 @@ public sealed class PollManager(
     IRepository<PollVote> voteRepository,
     IPollQueryService pollQueryService,
     ICurrentUser currentUser,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : IPollManager
 {
     #region Private Fields
 

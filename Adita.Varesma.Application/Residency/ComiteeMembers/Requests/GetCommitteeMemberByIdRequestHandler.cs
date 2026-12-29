@@ -1,4 +1,4 @@
-﻿using Adita.Varesma.Application.Abstractions.Residency;
+﻿using Adita.Varesma.Application.Abstractions.Residency.CommitteMembers;
 using Adita.Varesma.Application.Common;
 using Adita.Varesma.Application.Residency.ComiteeMembers.Responses;
 using MediatR;

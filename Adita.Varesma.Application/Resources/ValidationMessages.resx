@@ -693,4 +693,22 @@
   <data name="EventEndAtMustBeAfterStartAt" xml:space="preserve">
     <value>Waktu selesai kegiatan harus setelah waktu mulai.</value>
   </data>
+  <data name="NeighborhoodNameIsRequired" xml:space="preserve">
+    <value>Nama RT/RW wajib diisi.</value>
+  </data>
+  <data name="NeighborhoodNameExceedMaxLength" xml:space="preserve">
+    <value>Nama RT/RW maksimal 10 karakter</value>
+  </data>
+  <data name="LogoPathExceedMaxLength" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LogoPathHasInvalidCharacter" xml:space="preserve">
+    <value />
+  </data>
+  <data name="StampPathExceedMaxLength" xml:space="preserve">
+    <value />
+  </data>
+  <data name="StampPathHasInvalidCharacter" xml:space="preserve">
+    <value />
+  </data>
 </root>

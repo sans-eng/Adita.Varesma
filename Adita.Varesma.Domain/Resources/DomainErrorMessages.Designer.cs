@@ -1033,6 +1033,24 @@ namespace Adita.Varesma.Domain.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string NeighborhoodProfileAlreadyExist {
+            get {
+                return ResourceManager.GetString("NeighborhoodProfileAlreadyExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string NeighborhoodProfileNotFound {
+            get {
+                return ResourceManager.GetString("NeighborhoodProfileNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Patrol schedule with ID {0} is already completed..
         /// </summary>
         public static string PatrolAlreadyCompleted {

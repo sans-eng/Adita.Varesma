@@ -23,7 +23,6 @@ public sealed class ApproveLetterCommandHandler(
     {
         return await _letterManager.ApproveAsync(
             request.LetterId,
-            request.RtRwCode,
             request.CustomLetterNumber,
             request.ValidUntil,
             cancellationToken);

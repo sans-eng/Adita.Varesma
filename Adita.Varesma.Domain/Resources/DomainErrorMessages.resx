@@ -582,4 +582,10 @@
   <data name="ResidentHouseholdNotFound" xml:space="preserve">
     <value />
   </data>
+  <data name="NeighborhoodProfileNotFound" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NeighborhoodProfileAlreadyExist" xml:space="preserve">
+    <value />
+  </data>
 </root>

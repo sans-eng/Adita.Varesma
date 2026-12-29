@@ -12,10 +12,6 @@ public sealed class ApproveLetterCommandValidator : AbstractValidator<ApproveLet
         RuleFor(x => x.LetterId)
             .NotEmpty().WithMessage(ValidationMessages.LetterIdIsRequired);
 
-        RuleFor(x => x.RtRwCode)
-            .NotEmpty().WithMessage(ValidationMessages.RtRwCodeIsRequired)
-            .MaximumLength(20).WithMessage(ValidationMessages.RtRwCodeExceedMaxLength);
-
         RuleFor(x => x.CustomLetterNumber)
             .MaximumLength(100).WithMessage(ValidationMessages.CustomLetterNumberExceedMaxLength)
             .When(x => !string.IsNullOrWhiteSpace(x.CustomLetterNumber));

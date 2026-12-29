@@ -17,7 +17,6 @@ namespace Adita.Varesma.Application.Abstractions.Operations.Letters
 
         Task<Outcome<Unit, LetterError>> ApproveAsync(
             Guid letterId,
-            string rtRwCode,
             string? customLetterNumber = null,
             DateOnly? validUntil = null,
             CancellationToken cancellationToken = default);

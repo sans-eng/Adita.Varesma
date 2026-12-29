@@ -158,4 +158,7 @@ public static class DomainErrorCodes
     public const string CommitteeMemberNotFound = "COMMITTEE.MEMBER_NOT_FOUND";
     public const string CommitteeInvalidResident = "COMMITTEE.INVALID_RESIDENT";
     public const string CommitteeResidentInactive = "COMMITTEE.RESIDENT_INACTIVE";
+
+    public const string NeighborhoodProfileNotFound = "NEIGHBORHOOD_PROFILE.NOT_FOUND";
+    public const string NeighborhoodProfileAlreadyExist = "NEIGHBORHOOD_PROFILE.ALREADY_EXIST";
 }

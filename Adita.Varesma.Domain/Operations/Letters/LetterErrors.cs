@@ -47,3 +47,6 @@ public sealed record LetterPurposeTooLongError(int MaxLength)
 
 public sealed record LetterResidentNotInHouseholdError(Guid ResidentId)
     : LetterError(DomainErrorCodes.ResidentNoHousehold, string.Format(DomainErrorMessages.ResidentNoHousehold, ResidentId));
+
+public sealed record LetterNeighborhoodProfileNotFoundError()
+    : LetterError(DomainErrorCodes.NeighborhoodProfileNotFound, DomainErrorMessages.NeighborhoodProfileNotFound);

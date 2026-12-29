@@ -1,5 +1,4 @@
-﻿using Adita.Varesma.Domain.Abstractions;
-using Adita.Varesma.Domain.Common;
+﻿using Adita.Varesma.Domain.Common;
 
 namespace Adita.Varesma.Domain.Finance.Payments
 {
