@@ -7,7 +7,7 @@ namespace Adita.Varesma.Domain.Residency
     {
         #region Constructors
         private Household() { }
-        public Household(string houseNumber, string familyCardNumber, OccupancyStatus occupancyStatus = OccupancyStatus.Permanent)
+        public Household(string houseNumber, string familyCardNumber, OccupancyStatus occupancyStatus = OccupancyStatus.Permanent) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(houseNumber))
                 throw new DomainException(DomainErrorMessages.HouseholdEmptyHouseNumber, DomainErrorCodes.HouseholdEmptyHouseNumber);

@@ -15,7 +15,7 @@ namespace Adita.Varesma.Domain.Finance.Expenses
             decimal amount,
             DateOnly expenseDate,
             Guid recordedByUserId,
-            string? receiptImagePath = null)
+            string? receiptImagePath = null) : base(Guid.CreateVersion7())
         {
             if (cashAccountId == Guid.Empty)
                 throw new DomainException(DomainErrorMessages.ExpenseInvalidCashAccount, DomainErrorCodes.ExpenseInvalidCashAccount);

@@ -14,7 +14,7 @@ namespace Adita.Varesma.Domain.Finance.CashAccounts
             decimal amount,
             decimal balanceAfter,
             string description,
-            string? referenceCode = null)
+            string? referenceCode = null) : base(Guid.CreateVersion7())
         {
             if (cashAccountId == Guid.Empty)
                 throw new DomainException(DomainErrorMessages.CashBookInvalidAccount, DomainErrorCodes.CashBookInvalidAccount);

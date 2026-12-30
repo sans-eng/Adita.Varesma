@@ -19,11 +19,11 @@ namespace Adita.Varesma.Infrastructure.Persistence.Configurations.Organization
             builder.Property(x => x.Id)
                 .ValueGeneratedNever();
 
-            builder.Property(x => x.RtRwCode)
+            builder.Property(x => x.Code)
                 .IsRequired()
-                .HasMaxLength(NeighborhoodProfile.MaxRtRwCodeLength);
+                .HasMaxLength(NeighborhoodProfile.MaxNeighborhoodCodeLength);
 
-            builder.Property(x => x.NeighborhoodName)
+            builder.Property(x => x.Name)
                 .IsRequired()
                 .HasMaxLength(NeighborhoodProfile.MaxNameLength);
 

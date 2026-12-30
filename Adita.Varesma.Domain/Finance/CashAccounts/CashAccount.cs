@@ -12,7 +12,7 @@ namespace Adita.Varesma.Domain.Finance.CashAccounts
         #region Constructors
         private CashAccount() { }
 
-        public CashAccount(string name, decimal initialBalance = 0, string? accountNumber = null)
+        public CashAccount(string name, decimal initialBalance = 0, string? accountNumber = null) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new DomainException(DomainErrorMessages.CashEmptyName, DomainErrorCodes.CashEmptyName);

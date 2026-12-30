@@ -8,7 +8,7 @@ namespace Adita.Varesma.Domain.Finance.Bills
         #region Constructors
         private RecurringBill() { }
 
-        public RecurringBill(string title, decimal defaultAmount, int dueDayOfMonth)
+        public RecurringBill(string title, decimal defaultAmount, int dueDayOfMonth) : base(Guid.CreateVersion7())
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new DomainException(DomainErrorMessages.RecurringBillEmptyTitle, DomainErrorCodes.RecurringBillEmptyTitle);

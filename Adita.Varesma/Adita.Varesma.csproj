@@ -9,6 +9,7 @@
     <Authors>Setya Adi Kurnia</Authors>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>logo-va.png</PackageIcon>
+    <UserSecretsId>5e95dd84-506a-453c-8913-3e45015ea5b5</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,6 +21,10 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Adita.Varesma.Infrastructure\Adita.Varesma.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
